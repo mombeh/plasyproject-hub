@@ -192,7 +192,7 @@ const services = [
                     </div>
 
                     <div class="relative">
-                        <div class="rounded-3xl border border-white/15 bg-white/[0.06] p-7 shadow-2xl backdrop-blur-sm sm:p-10">
+                        <div class="rounded-3xl border border-white/15 bg-white/6 p-7 shadow-2xl backdrop-blur-sm sm:p-10">
                             <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B77A]">
                                 The Hub
                             </span>
@@ -233,7 +233,7 @@ const services = [
                                 </div>
                             </div>
                         </div>
-                        <div class="absolute -bottom-5 -left-5 -z-0 h-24 w-24 rounded-2xl bg-[#B58A45]/30"></div>
+                        <div class="absolute -bottom-5 -left-5 z-0 h-24 w-24 rounded-2xl bg-[#B58A45]/30"></div>
                     </div>
                 </div>
             </section>
