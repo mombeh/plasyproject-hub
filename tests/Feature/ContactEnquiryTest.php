@@ -31,6 +31,11 @@ test('valid contact enquiry is persisted and emailed to configured recipient', f
         ->and($enquiry->emailed_at)->not->toBeNull();
 
     Mail::assertSent(ContactEnquiryReceived::class, function (ContactEnquiryReceived $mail) {
+        $mail->assertSeeInText('Jane Doe');
+        $mail->assertSeeInText('jane@example.com');
+        $mail->assertSeeInText('Consulting');
+        $mail->assertSeeInText('We would like support setting up our weekly task tracker.');
+
         return $mail->hasTo('owner@example.com')
             && $mail->hasReplyTo('jane@example.com', 'Jane Doe');
     });
@@ -103,10 +108,73 @@ test('contact enquiry remains stored in database if mail transport fails', funct
 
     $response
         ->assertRedirect(route('contact'))
-        ->assertSessionHasErrors(['contact']);
+        ->assertSessionHasErrors(['contact'])
+        ->assertSessionMissing('success');
 
     $enquiry = ContactEnquiry::query()->first();
 
     expect($enquiry)->not->toBeNull()
         ->and($enquiry->emailed_at)->toBeNull();
+});
+
+test('contact enquiry rejects whitespace-only fields and strips header newlines', function () {
+    Mail::fake();
+
+    $this->from(route('contact'))
+        ->post(route('contact.store'), [
+            'name' => '   ',
+            'email' => 'valid@example.com',
+            'category' => 'Consulting',
+            'subject' => '   ',
+            'message' => '          ',
+        ])
+        ->assertRedirect(route('contact'))
+        ->assertSessionHasErrors(['name', 'subject', 'message']);
+
+    $this->post(route('contact.store'), [
+        'name' => "Jane\r\nBcc: evil@example.com",
+        'email' => 'jane@example.com',
+        'category' => 'Consulting',
+        'subject' => "Hello\nWorld",
+        'message' => 'Valid message with more than ten characters.',
+    ])->assertRedirect();
+
+    $enquiry = ContactEnquiry::query()->first();
+
+    expect($enquiry)->not->toBeNull()
+        ->and($enquiry->name)->not->toContain("\r")
+        ->and($enquiry->name)->not->toContain("\n")
+        ->and($enquiry->subject)->not->toContain("\n");
+});
+
+test('contact json errors hide sensitive exception details on mail failure', function () {
+    $this->postJson(route('contact.store'), [
+        'name' => '',
+        'email' => 'bad',
+        'category' => 'Unknown',
+        'subject' => '',
+        'message' => 'short',
+    ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['name', 'email', 'category', 'subject', 'message']);
+
+    Mail::shouldReceive('to')
+        ->once()
+        ->andThrow(new RuntimeException('SMTP password secret-123 rejected'));
+
+    $response = $this->postJson(route('contact.store'), [
+        'name' => 'API User',
+        'email' => 'api@example.com',
+        'category' => 'Consulting',
+        'subject' => 'API test',
+        'message' => 'Checking that sensitive exception messages never leak.',
+    ]);
+
+    $response
+        ->assertStatus(503)
+        ->assertJson([
+            'message' => 'Your enquiry could not be sent. Please try again later or contact us directly by email.',
+        ]);
+
+    expect($response->getContent())->not->toContain('secret-123');
 });

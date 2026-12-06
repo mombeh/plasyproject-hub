@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Contact\StoreContactRequest;
 use App\Mail\ContactEnquiryReceived;
 use App\Models\ContactEnquiry;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 class ContactController extends Controller
 {
-    public function store(StoreContactRequest $request): RedirectResponse
+    public function store(StoreContactRequest $request): RedirectResponse|JsonResponse
     {
         $enquiry = ContactEnquiry::create($request->validated());
 
@@ -27,11 +28,24 @@ class ContactController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return back()->withErrors([
-                'contact' => 'Your enquiry could not be sent. Please try again later or contact us directly by email.',
-            ])->withInput();
+            $errorMessage = 'Your enquiry could not be sent. Please try again later or contact us directly by email.';
+
+            if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => $errorMessage], 503);
+            }
+
+            return back()->withErrors(['contact' => $errorMessage])->withInput();
         }
 
-        return back()->with('success', 'Your enquiry has been submitted successfully.');
+        $successMessage = 'Your enquiry has been submitted successfully.';
+
+        if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+            return response()->json([
+                'message' => $successMessage,
+                'enquiry' => $enquiry,
+            ], 201);
+        }
+
+        return back()->with('success', $successMessage);
     }
 }
