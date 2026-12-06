@@ -32,6 +32,9 @@ class ContactEnquiry extends Model
     /** @var list<string> */
     public const array STATUSES = [
         'new',
+        'pending',
+        'reviewed',
+        'resolved',
         'read',
         'replied',
         'archived',

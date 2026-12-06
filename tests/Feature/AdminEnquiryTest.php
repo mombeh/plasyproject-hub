@@ -14,7 +14,7 @@ test('public registration route is disabled for admin-only login', function () {
     ])->assertNotFound();
 });
 
-test('guests cannot update or delete enquiries', function () {
+test('guests cannot view, update or delete enquiries', function () {
     $enquiry = ContactEnquiry::query()->create([
         'name' => 'Visitor',
         'email' => 'visitor@example.com',
@@ -22,6 +22,12 @@ test('guests cannot update or delete enquiries', function () {
         'subject' => 'SOP setup',
         'message' => 'Need help documenting our standard operating procedures.',
     ]);
+
+    $this->get(route('enquiries.index'))
+        ->assertRedirect(route('login'));
+
+    $this->get(route('enquiries.show', $enquiry))
+        ->assertRedirect(route('login'));
 
     $this->patch(route('enquiries.update', $enquiry), ['status' => 'read'])
         ->assertRedirect(route('login'));
@@ -45,12 +51,63 @@ test('non-admin users receive forbidden on admin enquiry routes', function () {
         ->assertForbidden();
 
     $this->actingAs($user)
+        ->get(route('enquiries.index'))
+        ->assertForbidden();
+
+    $this->actingAs($user)
+        ->get(route('enquiries.show', $enquiry))
+        ->assertForbidden();
+
+    $this->actingAs($user)
         ->patch(route('enquiries.update', $enquiry), ['status' => 'read'])
         ->assertForbidden();
 
     $this->actingAs($user)
         ->delete(route('enquiries.destroy', $enquiry))
         ->assertForbidden();
+});
+
+test('authenticated admin can retrieve and view enquiries via endpoints', function () {
+    $admin = User::factory()->admin()->create();
+
+    $pending = ContactEnquiry::query()->create([
+        'name' => 'Pending Sender',
+        'email' => 'pending@example.com',
+        'category' => 'Consulting',
+        'subject' => 'Pending enquiry',
+        'message' => 'Need help documenting operational procedures.',
+        'status' => 'pending',
+    ]);
+
+    $resolved = ContactEnquiry::query()->create([
+        'name' => 'Resolved Sender',
+        'email' => 'resolved@example.com',
+        'category' => 'Training',
+        'subject' => 'Resolved enquiry',
+        'message' => 'Following up on project management training.',
+        'status' => 'resolved',
+    ]);
+
+    $this->actingAs($admin)
+        ->getJson(route('enquiries.index'))
+        ->assertOk()
+        ->assertJsonCount(2, 'data');
+
+    $this->actingAs($admin)
+        ->getJson(route('enquiries.index', ['status' => 'pending']))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $pending->id);
+
+    $this->actingAs($admin)
+        ->getJson(route('enquiries.index', ['status' => 'invalid']))
+        ->assertUnprocessable();
+
+    $this->actingAs($admin)
+        ->getJson(route('enquiries.show', $resolved))
+        ->assertOk()
+        ->assertJsonPath('enquiry.id', $resolved->id)
+        ->assertJsonPath('enquiry.subject', 'Resolved enquiry');
 });
 
 test('authenticated admin sees enquiries on dashboard and can update status or delete', function () {
@@ -74,6 +131,12 @@ test('authenticated admin sees enquiries on dashboard and can update status or d
             ->where('stats.total', 1)
             ->where('stats.new', 1)
         );
+
+    $this->actingAs($admin)
+        ->patch(route('enquiries.update', $enquiry), ['status' => 'reviewed'])
+        ->assertRedirect();
+
+    expect($enquiry->fresh()->status)->toBe('reviewed');
 
     $this->actingAs($admin)
         ->patch(route('enquiries.update', $enquiry), ['status' => 'replied'])

@@ -15,23 +15,20 @@ class DashboardController extends Controller
             ->groupBy('status')
             ->pluck('aggregate', 'status');
 
-        $newCount = (int) ($counts['new'] ?? 0);
-        $readCount = (int) ($counts['read'] ?? 0);
-        $repliedCount = (int) ($counts['replied'] ?? 0);
-        $archivedCount = (int) ($counts['archived'] ?? 0);
+        $stats = ['total' => 0];
+
+        foreach (ContactEnquiry::STATUSES as $status) {
+            $count = (int) ($counts[$status] ?? 0);
+            $stats[$status] = $count;
+            $stats['total'] += $count;
+        }
 
         return Inertia::render('Dashboard', [
             'enquiries' => ContactEnquiry::query()
                 ->latest()
                 ->limit(50)
                 ->get(),
-            'stats' => [
-                'total' => $newCount + $readCount + $repliedCount + $archivedCount,
-                'new' => $newCount,
-                'read' => $readCount,
-                'replied' => $repliedCount,
-                'archived' => $archivedCount,
-            ],
+            'stats' => $stats,
         ]);
     }
 }

@@ -23,6 +23,10 @@ Route::post('/contact', [ContactController::class, 'store'])
 
 Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('dashboard/enquiries', [ContactEnquiryController::class, 'index'])
+        ->name('enquiries.index');
+    Route::get('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'show'])
+        ->name('enquiries.show');
     Route::patch('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'update'])
         ->name('enquiries.update');
     Route::delete('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'destroy'])
