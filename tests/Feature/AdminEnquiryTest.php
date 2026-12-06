@@ -154,3 +154,44 @@ test('authenticated admin sees enquiries on dashboard and can update status or d
 
     expect(ContactEnquiry::query()->find($enquiry->id))->toBeNull();
 });
+
+test('admin privilege cannot be assigned via mass assignment or profile update', function () {
+    $created = User::query()->create([
+        'name' => 'Regular User',
+        'email' => 'regular@example.com',
+        'password' => 'password',
+        'is_admin' => true,
+    ]);
+
+    expect($created->fresh()->is_admin)->toBeFalse();
+
+    $this->actingAs($created)
+        ->patch(route('profile.update'), [
+            'name' => 'Regular User Updated',
+            'email' => 'regular@example.com',
+            'is_admin' => true,
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    expect($created->fresh()->is_admin)->toBeFalse();
+
+    $created->markEmailAsVerified();
+
+    $this->actingAs($created)
+        ->get(route('dashboard'))
+        ->assertForbidden();
+});
+
+test('admin logout revokes access to dashboard and enquiry endpoints', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->post(route('logout'))
+        ->assertRedirect(route('home'));
+
+    $this->assertGuest();
+
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
+    $this->get(route('enquiries.index'))->assertRedirect(route('login'));
+});
