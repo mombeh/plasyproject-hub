@@ -6,6 +6,8 @@ Route::inertia('/', 'Welcome')->name('home');
 
 Route::inertia('/about', 'About')->name('about');
 
+Route::inertia('/portfolio', 'Portfolio')->name('portfolio');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
 });
