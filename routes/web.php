@@ -10,6 +10,8 @@ Route::inertia('/portfolio', 'Portfolio')->name('portfolio');
 
 Route::inertia('/learn', 'Learn')->name('learn');
 
+Route::inertia('/services', 'Services')->name('services');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
 });
