@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers;
@@ -15,10 +14,7 @@ class ContactController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:255'],
-            'category' => [
-                'required',
-                'in:Job Opportunity,Consulting,Training,Mentorship',
-            ],
+            'category' => ['required', 'in:Job Opportunity,Consulting,Training,Mentorship'],
             'subject' => ['required', 'string', 'max:180'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
         ]);
@@ -47,14 +43,4 @@ class ContactController extends Controller
 
         return back()->with('success', 'Your enquiry has been submitted successfully.');
     }
-}
-
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
-class ContactController extends Controller
-{
-    //
 }
