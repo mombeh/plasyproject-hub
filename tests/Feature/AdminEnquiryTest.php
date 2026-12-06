@@ -30,8 +30,31 @@ test('guests cannot update or delete enquiries', function () {
         ->assertRedirect(route('login'));
 });
 
+test('non-admin users receive forbidden on admin enquiry routes', function () {
+    $user = User::factory()->create();
+    $enquiry = ContactEnquiry::query()->create([
+        'name' => 'Visitor',
+        'email' => 'visitor@example.com',
+        'category' => 'Consulting',
+        'subject' => 'SOP setup',
+        'message' => 'Need help documenting our standard operating procedures.',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertForbidden();
+
+    $this->actingAs($user)
+        ->patch(route('enquiries.update', $enquiry), ['status' => 'read'])
+        ->assertForbidden();
+
+    $this->actingAs($user)
+        ->delete(route('enquiries.destroy', $enquiry))
+        ->assertForbidden();
+});
+
 test('authenticated admin sees enquiries on dashboard and can update status or delete', function () {
-    $admin = User::factory()->create();
+    $admin = User::factory()->admin()->create();
 
     $enquiry = ContactEnquiry::query()->create([
         'name' => 'Alice',
