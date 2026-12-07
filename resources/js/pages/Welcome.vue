@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import PublicNavigation from '@/components/PublicNavigation.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { login } from '@/routes';
 
@@ -104,47 +105,7 @@ const services = [
 
     <div class="min-h-screen bg-[#FAF9F6] text-[#17243A]">
         <!-- Navigation -->
-        <header class="sticky top-0 z-50 border-b border-[#17243A]/10 bg-[#FAF9F6]/95 backdrop-blur">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
-                <a href="#home" class="shrink-0">
-                    <span class="block text-xl font-bold tracking-tight">
-                        Plasy<span class="text-[#B58A45]">Project</span>
-                    </span>
-                    <span class="text-[10px] font-medium uppercase tracking-[0.25em] text-[#697386]">
-                        Hub
-                    </span>
-                </a>
-
-                <nav class="hidden items-center gap-7 lg:flex">
-                    <a
-                        v-for="item in navigation"
-                        :key="item.label"
-                        :href="item.href"
-                        class="text-sm font-medium text-[#596579] transition hover:text-[#B58A45]"
-                    >
-                        {{ item.label }}
-                    </a>
-                </nav>
-
-                <Link
-                    :href="login()"
-                    class="rounded-full bg-[#17243A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#263B59]"
-                >
-                    Admin Login
-                </Link>
-            </div>
-
-            <nav class="flex gap-5 overflow-x-auto border-t border-[#17243A]/5 px-5 py-3 lg:hidden">
-                <a
-                    v-for="item in navigation"
-                    :key="item.label"
-                    :href="item.href"
-                    class="shrink-0 text-xs font-medium text-[#596579]"
-                >
-                    {{ item.label }}
-                </a>
-            </nav>
-        </header>
+                <PublicNavigation />
 
         <main>
             <!-- Hero -->

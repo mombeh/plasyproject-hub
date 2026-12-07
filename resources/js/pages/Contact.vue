@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import PublicNavigation from '@/components/PublicNavigation.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
@@ -40,31 +41,7 @@ const contactDetails = [
     <Head title="Contact | PlasyProject Hub" />
 
     <div class="min-h-screen bg-[#FAF9F6] text-[#17233B]">
-        <header class="border-b border-[#17233B]/10">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-                <Link href="/" class="text-xl font-bold tracking-tight">
-                    PlasyProject<span class="text-[#B18A45]">.</span>
-                </Link>
-
-                <div class="hidden items-center gap-8 text-sm font-medium md:flex">
-                    <Link href="/" class="hover:text-[#B18A45]">Home</Link>
-                    <Link href="/about" class="hover:text-[#B18A45]">About</Link>
-                    <Link href="/portfolio" class="hover:text-[#B18A45]">Portfolio</Link>
-                    <Link href="/learn" class="hover:text-[#B18A45]">Learn</Link>
-                    <Link href="/services" class="hover:text-[#B18A45]">Services</Link>
-                    <Link href="/contact" class="text-[#B18A45]">Contact</Link>
-                </div>
-
-                <a
-                    href="https://wa.me/237651302697"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-full bg-[#17233B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#B18A45]"
-                >
-                    WhatsApp
-                </a>
-            </nav>
-        </header>
+                <PublicNavigation />
 
         <main>
             <!-- Hero -->

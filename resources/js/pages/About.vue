@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import PublicNavigation from '@/components/PublicNavigation.vue';
 import { Head, Link } from '@inertiajs/vue3';
 </script>
 
@@ -13,22 +14,7 @@ import { Head, Link } from '@inertiajs/vue3';
 
     <div class="min-h-screen bg-[#F8F7F3] text-[#17243A]">
         <!-- Navigation -->
-        <header class="border-b border-[#E7E3DA] bg-white">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-                <Link href="/" class="text-xl font-bold tracking-tight">
-                    PLASY<span class="text-[#B38B45]">PROJECT</span>
-                </Link>
-
-                <div class="flex items-center gap-6 text-sm font-medium">
-                    <Link href="/" class="hover:text-[#B38B45]">Home</Link>
-                    <Link href="/about" class="text-[#B38B45]">About</Link>
-                    <a href="/#portfolio" class="hover:text-[#B38B45]">Portfolio</a>
-                    <a href="/#learning" class="hover:text-[#B38B45]">Learn</a>
-                    <a href="/#services" class="hover:text-[#B38B45]">Services</a>
-                    <a href="/#contact" class="hover:text-[#B38B45]">Contact</a>
-                </div>
-            </nav>
-        </header>
+                <PublicNavigation />
 
         <main>
             <!-- Hero -->
