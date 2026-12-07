@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'contact_recipient' => env('CONTACT_RECIPIENT', 'plasidussirri@gmail.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
