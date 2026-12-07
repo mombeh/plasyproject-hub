@@ -117,7 +117,7 @@ return [
     'admin' => [
         'name' => env('ADMIN_NAME') ?: 'Sirri Placidus',
         'email' => env('ADMIN_EMAIL') ?: 'plasidussirri@gmail.com',
-        'password' => env('ADMIN_PASSWORD') ?: 'password',
+        'password' => env('ADMIN_PASSWORD'),
     ],
 
 ];

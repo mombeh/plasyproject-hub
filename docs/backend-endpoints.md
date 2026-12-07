@@ -92,3 +92,5 @@ ADMIN_NAME="Sirri Placidus"
 ADMIN_EMAIL=plasidussirri@gmail.com
 ADMIN_PASSWORD=replace-with-strong-password
 ```
+
+`php artisan db:seed` requires a non-empty `ADMIN_PASSWORD` and valid `ADMIN_EMAIL` (otherwise `DatabaseSeeder` throws a `RuntimeException`).
