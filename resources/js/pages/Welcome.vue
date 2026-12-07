@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import PublicNavigation from '@/components/PublicNavigation.vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -105,31 +104,48 @@ const services = [
 
     <div class="min-h-screen bg-[#FAF9F6] text-[#17243A]">
         <!-- Navigation -->
-                <PublicNavigation />
+        <PublicNavigation />
 
         <main>
             <!-- Hero -->
-            <section id="home" class="relative overflow-hidden bg-[#17243A] text-white">
-                <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10"></div>
-                <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"></div>
+            <section
+                id="home"
+                class="relative overflow-hidden bg-[#17243A] text-white"
+            >
+                <div
+                    class="absolute -top-32 -right-32 h-96 w-96 rounded-full border border-white/10"
+                ></div>
+                <div
+                    class="absolute -top-16 -right-16 h-64 w-64 rounded-full border border-white/10"
+                ></div>
 
-                <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-8 lg:py-32">
+                <div
+                    class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-8 lg:py-32"
+                >
                     <div>
-                        <span class="mb-7 inline-flex items-center gap-2 rounded-full border border-[#D6B77A]/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5C58B]">
-                            <span class="h-2 w-2 rounded-full bg-[#D6B77A]"></span>
+                        <span
+                            class="mb-7 inline-flex items-center gap-2 rounded-full border border-[#D6B77A]/40 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-[#E5C58B] uppercase"
+                        >
+                            <span
+                                class="h-2 w-2 rounded-full bg-[#D6B77A]"
+                            ></span>
                             Project Management · Digital Productivity
                         </span>
 
-                        <h1 class="max-w-2xl text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+                        <h1
+                            class="max-w-2xl text-4xl leading-[1.15] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+                        >
                             Turning ideas into
                             <span class="text-[#D6B77A]">structured work</span>
                             and delivered projects.
                         </h1>
 
-                        <p class="mt-7 max-w-xl text-base leading-8 text-white/70">
-                            A professional portfolio and learning hub for practical
-                            project management, workplace productivity and professional
-                            development.
+                        <p
+                            class="mt-7 max-w-xl text-base leading-8 text-white/70"
+                        >
+                            A professional portfolio and learning hub for
+                            practical project management, workplace productivity
+                            and professional development.
                         </p>
 
                         <div class="mt-10 flex flex-wrap gap-4">
@@ -148,79 +164,124 @@ const services = [
                         </div>
 
                         <p class="mt-12 text-sm text-white/50">
-                            Structured Operations. Clear Delivery. Measurable Results.
+                            Structured Operations. Clear Delivery. Measurable
+                            Results.
                         </p>
                     </div>
 
                     <div class="relative">
-                        <div class="rounded-3xl border border-white/15 bg-white/6 p-7 shadow-2xl backdrop-blur-sm sm:p-10">
-                            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B77A]">
+                        <div
+                            class="rounded-3xl border border-white/15 bg-white/6 p-7 shadow-2xl backdrop-blur-sm sm:p-10"
+                        >
+                            <span
+                                class="text-xs font-semibold tracking-[0.2em] text-[#D6B77A] uppercase"
+                            >
                                 The Hub
                             </span>
 
-                            <h2 class="mt-5 text-3xl font-semibold leading-snug">
+                            <h2
+                                class="mt-5 text-3xl leading-snug font-semibold"
+                            >
                                 Knowledge, experience and practical tools.
                             </h2>
 
                             <div class="mt-9 space-y-5">
-                                <div class="flex items-start gap-4 border-t border-white/10 pt-5">
-                                    <span class="text-xl text-[#D6B77A]">01</span>
+                                <div
+                                    class="flex items-start gap-4 border-t border-white/10 pt-5"
+                                >
+                                    <span class="text-xl text-[#D6B77A]"
+                                        >01</span
+                                    >
                                     <div>
-                                        <h3 class="font-semibold">Professional Portfolio</h3>
-                                        <p class="mt-1 text-sm leading-6 text-white/60">
-                                            Experience, credentials and selected project work.
+                                        <h3 class="font-semibold">
+                                            Professional Portfolio
+                                        </h3>
+                                        <p
+                                            class="mt-1 text-sm leading-6 text-white/60"
+                                        >
+                                            Experience, credentials and selected
+                                            project work.
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-start gap-4 border-t border-white/10 pt-5">
-                                    <span class="text-xl text-[#D6B77A]">02</span>
+                                <div
+                                    class="flex items-start gap-4 border-t border-white/10 pt-5"
+                                >
+                                    <span class="text-xl text-[#D6B77A]"
+                                        >02</span
+                                    >
                                     <div>
-                                        <h3 class="font-semibold">Learning Resources</h3>
-                                        <p class="mt-1 text-sm leading-6 text-white/60">
-                                            Accessible educational content and practical tools.
+                                        <h3 class="font-semibold">
+                                            Learning Resources
+                                        </h3>
+                                        <p
+                                            class="mt-1 text-sm leading-6 text-white/60"
+                                        >
+                                            Accessible educational content and
+                                            practical tools.
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-start gap-4 border-t border-white/10 pt-5">
-                                    <span class="text-xl text-[#D6B77A]">03</span>
+                                <div
+                                    class="flex items-start gap-4 border-t border-white/10 pt-5"
+                                >
+                                    <span class="text-xl text-[#D6B77A]"
+                                        >03</span
+                                    >
                                     <div>
-                                        <h3 class="font-semibold">Consulting & Mentorship</h3>
-                                        <p class="mt-1 text-sm leading-6 text-white/60">
-                                            Guidance, training and operational support.
+                                        <h3 class="font-semibold">
+                                            Consulting & Mentorship
+                                        </h3>
+                                        <p
+                                            class="mt-1 text-sm leading-6 text-white/60"
+                                        >
+                                            Guidance, training and operational
+                                            support.
                                         </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="absolute -bottom-5 -left-5 z-0 h-24 w-24 rounded-2xl bg-[#B58A45]/30"></div>
+                        <div
+                            class="absolute -bottom-5 -left-5 z-0 h-24 w-24 rounded-2xl bg-[#B58A45]/30"
+                        ></div>
                     </div>
                 </div>
             </section>
 
             <!-- About -->
-            <section id="about" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+            <section
+                id="about"
+                class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28"
+            >
                 <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#B58A45]">
+                        <span
+                            class="text-xs font-bold tracking-[0.22em] text-[#B58A45] uppercase"
+                        >
                             About PlasyProject Hub
                         </span>
-                        <h2 class="mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                        <h2
+                            class="mt-5 max-w-xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+                        >
                             Bringing structure, knowledge and people together.
                         </h2>
                     </div>
 
                     <div>
                         <p class="text-base leading-8 text-[#697386]">
-                            PlasyProject Hub is the professional portfolio and learning
-                            platform of Sirri Placidus, a Project Manager and Operations
-                            Coordinator based in Yaoundé, Cameroon.
+                            PlasyProject Hub is the professional portfolio and
+                            learning platform of Sirri Placidus, a Project
+                            Manager and Operations Coordinator based in Yaoundé,
+                            Cameroon.
                         </p>
                         <p class="mt-5 text-base leading-8 text-[#697386]">
-                            It brings together practical project experience, educational
-                            resources and professional support to help individuals and
-                            organizations improve how they plan, organize and deliver work.
+                            It brings together practical project experience,
+                            educational resources and professional support to
+                            help individuals and organizations improve how they
+                            plan, organize and deliver work.
                         </p>
                         <a
                             href="#contact"
@@ -235,17 +296,23 @@ const services = [
             <!-- Portfolio -->
             <section id="portfolio" class="bg-white py-24 lg:py-28">
                 <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                    <div
+                        class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+                    >
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#B58A45]">
+                            <span
+                                class="text-xs font-bold tracking-[0.22em] text-[#B58A45] uppercase"
+                            >
                                 Selected Experience
                             </span>
-                            <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                            <h2
+                                class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+                            >
                                 Projects & Portfolio
                             </h2>
                             <p class="mt-4 max-w-xl leading-7 text-[#697386]">
-                                Examples of project coordination, process organization
-                                and operational support.
+                                Examples of project coordination, process
+                                organization and operational support.
                             </p>
                         </div>
                         <span class="text-sm font-medium text-[#697386]">
@@ -260,20 +327,26 @@ const services = [
                             class="group rounded-2xl border border-[#17243A]/10 bg-[#FAF9F6] p-7 transition hover:-translate-y-1 hover:border-[#B58A45]/60 hover:shadow-lg sm:p-9"
                         >
                             <div class="flex items-center justify-between">
-                                <span class="text-sm font-semibold text-[#B58A45]">
+                                <span
+                                    class="text-sm font-semibold text-[#B58A45]"
+                                >
                                     {{ project.number }}
                                 </span>
-                                <span class="rounded-full bg-[#17243A]/5 px-3 py-1.5 text-xs text-[#596579]">
+                                <span
+                                    class="rounded-full bg-[#17243A]/5 px-3 py-1.5 text-xs text-[#596579]"
+                                >
                                     {{ project.category }}
                                 </span>
                             </div>
-                            <h3 class="mt-8 text-xl font-semibold leading-snug">
+                            <h3 class="mt-8 text-xl leading-snug font-semibold">
                                 {{ project.title }}
                             </h3>
                             <p class="mt-4 text-sm leading-7 text-[#697386]">
                                 {{ project.description }}
                             </p>
-                            <span class="mt-7 inline-block text-sm font-semibold text-[#17243A] transition group-hover:text-[#B58A45]">
+                            <span
+                                class="mt-7 inline-block text-sm font-semibold text-[#17243A] transition group-hover:text-[#B58A45]"
+                            >
                                 Case study preview →
                             </span>
                         </article>
@@ -285,15 +358,20 @@ const services = [
             <section id="learn" class="bg-[#F0EEE8] py-24 lg:py-28">
                 <div class="mx-auto max-w-7xl px-5 lg:px-8">
                     <div class="max-w-2xl">
-                        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#B58A45]">
+                        <span
+                            class="text-xs font-bold tracking-[0.22em] text-[#B58A45] uppercase"
+                        >
                             Open Learning Hub
                         </span>
-                        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                        <h2
+                            class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+                        >
                             Build practical knowledge. Improve everyday work.
                         </h2>
                         <p class="mt-5 leading-7 text-[#697386]">
                             Explore accessible learning topics covering project
-                            management and the digital tools used in modern workplaces.
+                            management and the digital tools used in modern
+                            workplaces.
                         </p>
                     </div>
 
@@ -306,7 +384,9 @@ const services = [
                             <span class="text-sm font-semibold text-[#B58A45]">
                                 {{ topic.number }}
                             </span>
-                            <h3 class="mt-6 text-lg font-semibold">{{ topic.title }}</h3>
+                            <h3 class="mt-6 text-lg font-semibold">
+                                {{ topic.title }}
+                            </h3>
                             <p class="mt-3 text-sm leading-7 text-[#697386]">
                                 {{ topic.description }}
                             </p>
@@ -316,12 +396,19 @@ const services = [
             </section>
 
             <!-- Services -->
-            <section id="services" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+            <section
+                id="services"
+                class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28"
+            >
                 <div class="max-w-2xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#B58A45]">
+                    <span
+                        class="text-xs font-bold tracking-[0.22em] text-[#B58A45] uppercase"
+                    >
                         Work Together
                     </span>
-                    <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                    <h2
+                        class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+                    >
                         Practical support for people and organizations.
                     </h2>
                 </div>
@@ -336,23 +423,33 @@ const services = [
                             0{{ index + 1 }}
                         </span>
                         <div>
-                            <h3 class="text-xl font-semibold">{{ service.title }}</h3>
-                            <p class="mt-3 max-w-md text-sm leading-7 text-[#697386]">
+                            <h3 class="text-xl font-semibold">
+                                {{ service.title }}
+                            </h3>
+                            <p
+                                class="mt-3 max-w-md text-sm leading-7 text-[#697386]"
+                            >
                                 {{ service.description }}
                             </p>
                         </div>
                     </article>
                 </div>
 
-                <div class="mt-10 rounded-3xl bg-[#17243A] px-7 py-12 text-white sm:px-12">
-                    <div class="flex flex-col justify-between gap-7 md:flex-row md:items-center">
+                <div
+                    class="mt-10 rounded-3xl bg-[#17243A] px-7 py-12 text-white sm:px-12"
+                >
+                    <div
+                        class="flex flex-col justify-between gap-7 md:flex-row md:items-center"
+                    >
                         <div>
                             <h3 class="text-2xl font-semibold">
                                 Have a project or learning goal?
                             </h3>
-                            <p class="mt-3 max-w-xl text-sm leading-7 text-white/65">
-                                Let's discuss how consulting, training or mentorship
-                                can support your next step.
+                            <p
+                                class="mt-3 max-w-xl text-sm leading-7 text-white/65"
+                            >
+                                Let's discuss how consulting, training or
+                                mentorship can support your next step.
                             </p>
                         </div>
                         <a
@@ -366,33 +463,47 @@ const services = [
             </section>
 
             <!-- Contact -->
-            <section id="contact" class="border-t border-[#17243A]/10 bg-white py-24 lg:py-28">
-                <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
+            <section
+                id="contact"
+                class="border-t border-[#17243A]/10 bg-white py-24 lg:py-28"
+            >
+                <div
+                    class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8"
+                >
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#B58A45]">
+                        <span
+                            class="text-xs font-bold tracking-[0.22em] text-[#B58A45] uppercase"
+                        >
                             Contact
                         </span>
-                        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                        <h2
+                            class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+                        >
                             Let's start a conversation.
                         </h2>
                         <p class="mt-5 max-w-lg leading-8 text-[#697386]">
-                            Whether you are interested in a professional opportunity,
-                            consulting, training or mentorship, get in touch to discuss
-                            how we can work together.
+                            Whether you are interested in a professional
+                            opportunity, consulting, training or mentorship, get
+                            in touch to discuss how we can work together.
                         </p>
                     </div>
 
                     <div class="rounded-2xl bg-[#FAF9F6] p-8 sm:p-10">
-                        <h3 class="text-xl font-semibold">What would you like to discuss?</h3>
+                        <h3 class="text-xl font-semibold">
+                            What would you like to discuss?
+                        </h3>
                         <ul class="mt-7 space-y-4 text-sm text-[#596579]">
                             <li>— Job opportunity</li>
                             <li>— Consulting</li>
                             <li>— Training</li>
                             <li>— Mentorship</li>
                         </ul>
-                        <p class="mt-8 border-t border-[#17243A]/10 pt-6 text-sm leading-7 text-[#697386]">
-                            Contact details and the enquiry form will be available here.
-                            You can also use the admin area to manage website enquiries.
+                        <p
+                            class="mt-8 border-t border-[#17243A]/10 pt-6 text-sm leading-7 text-[#697386]"
+                        >
+                            Contact details and the enquiry form will be
+                            available here. You can also use the admin area to
+                            manage website enquiries.
                         </p>
                     </div>
                 </div>
@@ -401,17 +512,21 @@ const services = [
 
         <!-- Footer -->
         <footer class="bg-[#111C2D] py-10 text-white">
-            <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8">
+            <div
+                class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center lg:px-8"
+            >
                 <div>
                     <span class="text-lg font-bold">
                         Plasy<span class="text-[#D6B77A]">Project</span> Hub
                     </span>
                     <p class="mt-2 text-xs text-white/50">
-                        Structured Operations. Clear Delivery. Measurable Results.
+                        Structured Operations. Clear Delivery. Measurable
+                        Results.
                     </p>
                 </div>
                 <p class="text-xs text-white/50">
-                    © {{ new Date().getFullYear() }} PlasyProject Hub. All rights reserved.
+                    © {{ new Date().getFullYear() }} PlasyProject Hub. All
+                    rights reserved.
                 </p>
             </div>
         </footer>

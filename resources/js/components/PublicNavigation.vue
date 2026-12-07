@@ -17,13 +17,21 @@ const currentPath = computed(() => page.url.split('?')[0]);
 </script>
 
 <template>
-    <header class="sticky top-0 z-50 border-b border-[#17233B]/10 bg-[#FAF9F6]/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+    <header
+        class="sticky top-0 z-50 border-b border-[#17233B]/10 bg-[#FAF9F6]/95 backdrop-blur"
+    >
+        <div
+            class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8"
+        >
             <Link href="/" class="shrink-0">
-                <span class="block text-xl font-bold tracking-tight text-[#17233B]">
+                <span
+                    class="block text-xl font-bold tracking-tight text-[#17233B]"
+                >
                     Plasy<span class="text-[#B18A45]">Project</span>
                 </span>
-                <span class="text-[10px] font-medium uppercase tracking-[0.25em] text-[#697386]">
+                <span
+                    class="text-[10px] font-medium tracking-[0.25em] text-[#697386] uppercase"
+                >
                     Hub
                 </span>
             </Link>
@@ -33,7 +41,9 @@ const currentPath = computed(() => page.url.split('?')[0]);
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
-                    :aria-current="currentPath === item.href ? 'page' : undefined"
+                    :aria-current="
+                        currentPath === item.href ? 'page' : undefined
+                    "
                     :class="[
                         'text-sm font-medium transition',
                         currentPath === item.href
@@ -53,7 +63,9 @@ const currentPath = computed(() => page.url.split('?')[0]);
             </Link>
         </div>
 
-        <nav class="flex gap-5 overflow-x-auto border-t border-[#17233B]/5 px-5 py-3 lg:hidden">
+        <nav
+            class="flex gap-5 overflow-x-auto border-t border-[#17233B]/5 px-5 py-3 lg:hidden"
+        >
             <Link
                 v-for="item in navigation"
                 :key="item.href"

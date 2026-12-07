@@ -10,27 +10,27 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
-    switch (true) {
-        case [
-            'Welcome',
-            'About',
-            'Portfolio',
-            'Learn',
-            'Services',
-            'Contact',
-        ].includes(name):
-            return null;
+        switch (true) {
+            case [
+                'Welcome',
+                'About',
+                'Portfolio',
+                'Learn',
+                'Services',
+                'Contact',
+            ].includes(name):
+                return null;
 
-        case name.startsWith('auth/'):
-            return AuthLayout;
+            case name.startsWith('auth/'):
+                return AuthLayout;
 
-        case name.startsWith('settings/'):
-            return [AppLayout, SettingsLayout];
+            case name.startsWith('settings/'):
+                return [AppLayout, SettingsLayout];
 
-        default:
-            return AppLayout;
-    }
-},
+            default:
+                return AppLayout;
+        }
+    },
     withApp: (app) => {
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
