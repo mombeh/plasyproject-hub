@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { dashboard } from '@/routes';
 import {
     BookOpen,
@@ -9,6 +10,36 @@ import {
     Mail,
     ArrowUpRight,
 } from '@lucide/vue';
+
+type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
+
+interface Enquiry {
+    id: number;
+    name: string;
+    email: string;
+    category: string;
+    subject: string;
+    message: string;
+    status: EnquiryStatus;
+    emailed_at: string | null;
+    created_at: string;
+}
+
+interface DashboardStats {
+    total: number;
+    new: number;
+    read: number;
+    replied: number;
+    archived: number;
+}
+
+const props = defineProps<{
+    enquiries: Enquiry[];
+    stats: DashboardStats;
+    flash?: {
+        success?: string | null;
+    };
+}>();
 
 defineOptions({
     layout: {
@@ -51,6 +82,109 @@ const quickLinks = [
         icon: Mail,
     },
 ];
+
+const search = ref('');
+const selectedStatus = ref('all');
+const selectedEnquiry = ref<Enquiry | null>(null);
+const updatingId = ref<number | null>(null);
+const deletingId = ref<number | null>(null);
+
+const statuses: { value: EnquiryStatus; label: string }[] = [
+    { value: 'new', label: 'New' },
+    { value: 'read', label: 'Read' },
+    { value: 'replied', label: 'Replied' },
+    { value: 'archived', label: 'Archived' },
+];
+
+const filteredEnquiries = computed(() => {
+    const query = search.value.trim().toLowerCase();
+
+    return props.enquiries.filter((enquiry) => {
+        const matchesStatus =
+            selectedStatus.value === 'all' ||
+            enquiry.status === selectedStatus.value;
+
+        const matchesSearch =
+            !query ||
+            [
+                enquiry.name,
+                enquiry.email,
+                enquiry.category,
+                enquiry.subject,
+                enquiry.message,
+            ].some((value) => value.toLowerCase().includes(query));
+
+        return matchesStatus && matchesSearch;
+    });
+});
+
+const statisticCards = computed(() => [
+    { label: 'Total enquiries', value: props.stats.total },
+    { label: 'New', value: props.stats.new },
+    { label: 'Read', value: props.stats.read },
+    { label: 'Replied', value: props.stats.replied },
+    { label: 'Archived', value: props.stats.archived },
+]);
+
+function formatDate(date: string | null): string {
+    if (!date) return 'Not available';
+
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) return 'Not available';
+
+    return new Intl.DateTimeFormat('en-GB', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    }).format(parsed);
+}
+
+function statusLabel(status: EnquiryStatus): string {
+    return statuses.find((item) => item.value === status)?.label ?? status;
+}
+
+function updateStatus(enquiry: Enquiry, event: Event) {
+    const target = event.target as HTMLSelectElement;
+    const status = target.value as EnquiryStatus;
+
+    if (!statuses.some((item) => item.value === status)) return;
+    if (status === enquiry.status) return;
+
+    updatingId.value = enquiry.id;
+
+    router.patch(
+        `/dashboard/enquiries/${enquiry.id}`,
+        { status },
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                updatingId.value = null;
+            },
+        },
+    );
+}
+
+function deleteEnquiry(enquiry: Enquiry) {
+    const confirmed = window.confirm(
+        `Delete the enquiry from ${enquiry.name}? This action cannot be undone.`,
+    );
+
+    if (!confirmed) return;
+
+    deletingId.value = enquiry.id;
+
+    router.delete(`/dashboard/enquiries/${enquiry.id}`, {
+        preserveScroll: true,
+        onSuccess: () => {
+            if (selectedEnquiry.value?.id === enquiry.id) {
+                selectedEnquiry.value = null;
+            }
+        },
+        onFinish: () => {
+            deletingId.value = null;
+        },
+    });
+}
 </script>
 
 <template>
@@ -69,9 +203,18 @@ const quickLinks = [
 
             <p class="mt-2 max-w-2xl text-sm text-muted-foreground md:text-base">
                 Manage and monitor the professional website, portfolio,
-                learning resources and services from one place.
+                learning resources, services and enquiries.
             </p>
         </section>
+
+        <!-- Success message -->
+        <div
+            v-if="flash?.success"
+            role="status"
+            class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-900 dark:bg-green-950 dark:text-green-300"
+        >
+            {{ flash.success }}
+        </div>
 
         <!-- Website preview -->
         <section class="rounded-xl border border-border bg-card p-5 md:p-6">
@@ -90,6 +233,251 @@ const quickLinks = [
                     Visit website
                     <ArrowUpRight class="size-4" />
                 </Link>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-lg font-semibold">Enquiry overview</h2>
+                <p class="mt-1 text-sm text-muted-foreground">
+                    A summary of messages submitted through your contact page.
+                </p>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div
+                    v-for="item in statisticCards"
+                    :key="item.label"
+                    class="rounded-xl border border-border bg-card p-4"
+                >
+                    <p class="text-sm text-muted-foreground">{{ item.label }}</p>
+                    <p class="mt-2 text-2xl font-semibold tabular-nums">
+                        {{ item.value }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enquiries -->
+        <section class="overflow-hidden rounded-xl border border-border bg-card">
+            <div class="flex flex-col gap-4 border-b border-border p-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold">Contact enquiries</h2>
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Review messages and update their status.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-2 sm:flex-row">
+                    <input
+                        v-model="search"
+                        type="search"
+                        placeholder="Search enquiries..."
+                        aria-label="Search enquiries"
+                        class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring sm:w-56"
+                    />
+
+                    <select
+                        v-model="selectedStatus"
+                        aria-label="Filter by status"
+                        class="rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+                    >
+                        <option value="all">All statuses</option>
+                        <option
+                            v-for="status in statuses"
+                            :key="status.value"
+                            :value="status.value"
+                        >
+                            {{ status.label }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Enquiry detail -->
+            <div
+                v-if="selectedEnquiry"
+                class="border-b border-border bg-muted/30 p-5"
+            >
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                            Enquiry details
+                        </p>
+                        <h3 class="mt-1 text-lg font-semibold">
+                            {{ selectedEnquiry.subject }}
+                        </h3>
+                    </div>
+
+                    <button
+                        type="button"
+                        @click="selectedEnquiry = null"
+                        class="rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted"
+                    >
+                        Close
+                    </button>
+                </div>
+
+                <div class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                    <div>
+                        <p class="text-muted-foreground">Sender</p>
+                        <p class="font-medium">{{ selectedEnquiry.name }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-muted-foreground">Email</p>
+                        <a
+                            :href="`mailto:${selectedEnquiry.email}`"
+                            class="font-medium text-primary hover:underline"
+                        >
+                            {{ selectedEnquiry.email }}
+                        </a>
+                    </div>
+
+                    <div>
+                        <p class="text-muted-foreground">Category</p>
+                        <p class="font-medium">{{ selectedEnquiry.category }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-muted-foreground">Submitted</p>
+                        <p class="font-medium">
+                            {{ formatDate(selectedEnquiry.created_at) }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-muted-foreground">Email notification</p>
+                        <p class="font-medium">
+                            {{ selectedEnquiry.emailed_at
+                                ? `Sent ${formatDate(selectedEnquiry.emailed_at)}`
+                                : 'Not confirmed as sent' }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-muted-foreground">Status</p>
+                        <p class="font-medium">
+                            {{ statusLabel(selectedEnquiry.status) }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <p class="text-sm font-medium">Message</p>
+                    <p class="mt-2 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
+                        {{ selectedEnquiry.message }}
+                    </p>
+                </div>
+
+                <a
+                    :href="`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(`Re: ${selectedEnquiry.subject}`)}`"
+                    class="mt-5 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                >
+                    Reply by email
+                </a>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[850px] text-left text-sm">
+                    <thead class="bg-muted/50 text-muted-foreground">
+                        <tr>
+                            <th class="px-5 py-3 font-medium">Sender</th>
+                            <th class="px-5 py-3 font-medium">Subject</th>
+                            <th class="px-5 py-3 font-medium">Category</th>
+                            <th class="px-5 py-3 font-medium">Date</th>
+                            <th class="px-5 py-3 font-medium">Status</th>
+                            <th class="px-5 py-3 text-right font-medium">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-border">
+                        <tr
+                            v-for="enquiry in filteredEnquiries"
+                            :key="enquiry.id"
+                            class="hover:bg-muted/30"
+                        >
+                            <td class="px-5 py-4">
+                                <p class="font-medium">{{ enquiry.name }}</p>
+                                <p class="mt-1 text-xs text-muted-foreground">
+                                    {{ enquiry.email }}
+                                </p>
+                            </td>
+
+                            <td class="max-w-64 px-5 py-4">
+                                <p class="truncate font-medium">
+                                    {{ enquiry.subject }}
+                                </p>
+                            </td>
+
+                            <td class="px-5 py-4 text-muted-foreground">
+                                {{ enquiry.category }}
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4 text-muted-foreground">
+                                {{ formatDate(enquiry.created_at) }}
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <select
+                                    :value="enquiry.status"
+                                    :disabled="updatingId === enquiry.id"
+                                    @change="updateStatus(enquiry, $event)"
+                                    :aria-label="`Update status for ${enquiry.subject}`"
+                                    class="rounded-lg border border-input bg-background px-2 py-1.5 text-xs disabled:opacity-50"
+                                >
+                                    <option
+                                        v-for="status in statuses"
+                                        :key="status.value"
+                                        :value="status.value"
+                                    >
+                                        {{ status.label }}
+                                    </option>
+                                </select>
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <div class="flex justify-end gap-2">
+                                    <button
+                                        type="button"
+                                        @click="selectedEnquiry = enquiry"
+                                        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+                                    >
+                                        View
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        @click="deleteEnquiry(enquiry)"
+                                        :disabled="deletingId === enquiry.id"
+                                        class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:hover:bg-red-950"
+                                    >
+                                        {{ deletingId === enquiry.id ? 'Deleting...' : 'Delete' }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr v-if="filteredEnquiries.length === 0">
+                            <td
+                                colspan="6"
+                                class="px-5 py-12 text-center text-muted-foreground"
+                            >
+                                <p class="font-medium">No enquiries found</p>
+                                <p class="mt-1 text-xs">
+                                    Try changing your search or status filter.
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="border-t border-border px-5 py-3 text-xs text-muted-foreground">
+                Showing {{ filteredEnquiries.length }} of
+                {{ props.enquiries.length }} recently loaded enquiries.
             </div>
         </section>
 
@@ -130,18 +518,6 @@ const quickLinks = [
                     </p>
                 </Link>
             </div>
-        </section>
-
-        <!-- Development status -->
-        <section class="rounded-xl border border-border bg-card p-5 md:p-6">
-            <h2 class="font-semibold">Administration workspace</h2>
-
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">
-                Portfolio management, learning content management and enquiry
-                management are not yet connected to this dashboard. These
-                features will be added as their backend functionality becomes
-                available.
-            </p>
         </section>
     </div>
 </template>
