@@ -1,17 +1,16 @@
-
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { dashboard } from '@/routes';
+import { computed, ref } from "vue";
+import { Head, Link, router } from "@inertiajs/vue3";
+import { dashboard } from "@/routes";
 import {
     BookOpen,
     BriefcaseBusiness,
     Globe,
     Mail,
     ArrowUpRight,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
-type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
+type EnquiryStatus = "new" | "read" | "replied" | "archived";
 
 interface Enquiry {
     id: number;
@@ -45,7 +44,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Dashboard',
+                title: "Dashboard",
                 href: dashboard(),
             },
         ],
@@ -54,46 +53,48 @@ defineOptions({
 
 const quickLinks = [
     {
-        title: 'Portfolio',
-        description: 'Preview the professional projects and case studies.',
-        href: '/portfolio',
-        action: 'View portfolio',
+        title: "Portfolio",
+        description: "Preview the professional projects and case studies.",
+        href: "/portfolio",
+        action: "View portfolio",
         icon: BriefcaseBusiness,
     },
     {
-        title: 'Learning Hub',
-        description: 'Preview the educational content and learning resources.',
-        href: '/learn',
-        action: 'View learning hub',
+        title: "Learning Hub",
+        description: "Preview the educational content and learning resources.",
+        href: "/learn",
+        action: "View learning hub",
         icon: BookOpen,
     },
     {
-        title: 'Services',
-        description: 'Review the services offered to individuals and organizations.',
-        href: '/services',
-        action: 'View services',
+        title: "Services",
+        description:
+            "Review the services offered to individuals and organizations.",
+        href: "/services",
+        action: "View services",
         icon: Globe,
     },
     {
-        title: 'Contact',
-        description: 'Preview the public contact page and enquiry form.',
-        href: '/contact',
-        action: 'View contact page',
+        title: "Contact",
+        description: "Preview the public contact page and enquiry form.",
+        href: "/contact",
+        action: "View contact page",
         icon: Mail,
     },
 ];
 
-const search = ref('');
-const selectedStatus = ref('all');
+const search = ref("");
+const selectedStatus = ref("all");
 const selectedEnquiry = ref<Enquiry | null>(null);
 const updatingId = ref<number | null>(null);
 const deletingId = ref<number | null>(null);
+const enquiryToDelete = ref<Enquiry | null>(null);
 
 const statuses: { value: EnquiryStatus; label: string }[] = [
-    { value: 'new', label: 'New' },
-    { value: 'read', label: 'Read' },
-    { value: 'replied', label: 'Replied' },
-    { value: 'archived', label: 'Archived' },
+    { value: "new", label: "New" },
+    { value: "read", label: "Read" },
+    { value: "replied", label: "Replied" },
+    { value: "archived", label: "Archived" },
 ];
 
 const filteredEnquiries = computed(() => {
@@ -101,7 +102,7 @@ const filteredEnquiries = computed(() => {
 
     return props.enquiries.filter((enquiry) => {
         const matchesStatus =
-            selectedStatus.value === 'all' ||
+            selectedStatus.value === "all" ||
             enquiry.status === selectedStatus.value;
 
         const matchesSearch =
@@ -119,23 +120,23 @@ const filteredEnquiries = computed(() => {
 });
 
 const statisticCards = computed(() => [
-    { label: 'Total enquiries', value: props.stats.total },
-    { label: 'New', value: props.stats.new },
-    { label: 'Read', value: props.stats.read },
-    { label: 'Replied', value: props.stats.replied },
-    { label: 'Archived', value: props.stats.archived },
+    { label: "Total enquiries", value: props.stats.total },
+    { label: "New", value: props.stats.new },
+    { label: "Read", value: props.stats.read },
+    { label: "Replied", value: props.stats.replied },
+    { label: "Archived", value: props.stats.archived },
 ]);
 
 function formatDate(date: string | null): string {
-    if (!date) return 'Not available';
+    if (!date) return "Not available";
 
     const parsed = new Date(date);
 
-    if (Number.isNaN(parsed.getTime())) return 'Not available';
+    if (Number.isNaN(parsed.getTime())) return "Not available";
 
-    return new Intl.DateTimeFormat('en-GB', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
+    return new Intl.DateTimeFormat("en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
     }).format(parsed);
 }
 
@@ -165,12 +166,13 @@ function updateStatus(enquiry: Enquiry, event: Event) {
 }
 
 function deleteEnquiry(enquiry: Enquiry) {
-    const confirmed = window.confirm(
-        `Delete the enquiry from ${enquiry.name}? This action cannot be undone.`,
-    );
+    enquiryToDelete.value = enquiry;
+}
 
-    if (!confirmed) return;
+function confirmDeleteEnquiry() {
+    if (!enquiryToDelete.value) return;
 
+    const enquiry = enquiryToDelete.value;
     deletingId.value = enquiry.id;
 
     router.delete(`/dashboard/enquiries/${enquiry.id}`, {
@@ -179,6 +181,8 @@ function deleteEnquiry(enquiry: Enquiry) {
             if (selectedEnquiry.value?.id === enquiry.id) {
                 selectedEnquiry.value = null;
             }
+
+            enquiryToDelete.value = null;
         },
         onFinish: () => {
             deletingId.value = null;
@@ -193,7 +197,9 @@ function deleteEnquiry(enquiry: Enquiry) {
     <div class="flex flex-1 flex-col gap-8 p-4 md:p-8">
         <!-- Welcome -->
         <section>
-            <p class="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            <p
+                class="text-sm font-medium uppercase tracking-widest text-muted-foreground"
+            >
                 Administration
             </p>
 
@@ -201,9 +207,11 @@ function deleteEnquiry(enquiry: Enquiry) {
                 Welcome to PlasyProject Hub
             </h1>
 
-            <p class="mt-2 max-w-2xl text-sm text-muted-foreground md:text-base">
-                Manage and monitor the professional website, portfolio,
-                learning resources, services and enquiries.
+            <p
+                class="mt-2 max-w-2xl text-sm text-muted-foreground md:text-base"
+            >
+                Manage and monitor the professional website, portfolio, learning
+                resources, services and enquiries.
             </p>
         </section>
 
@@ -218,7 +226,9 @@ function deleteEnquiry(enquiry: Enquiry) {
 
         <!-- Website preview -->
         <section class="rounded-xl border border-border bg-card p-5 md:p-6">
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div
+                class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+            >
                 <div>
                     <h2 class="text-lg font-semibold">Your website</h2>
                     <p class="mt-1 text-sm text-muted-foreground">
@@ -251,7 +261,9 @@ function deleteEnquiry(enquiry: Enquiry) {
                     :key="item.label"
                     class="rounded-xl border border-border bg-card p-4"
                 >
-                    <p class="text-sm text-muted-foreground">{{ item.label }}</p>
+                    <p class="text-sm text-muted-foreground">
+                        {{ item.label }}
+                    </p>
                     <p class="mt-2 text-2xl font-semibold tabular-nums">
                         {{ item.value }}
                     </p>
@@ -260,8 +272,12 @@ function deleteEnquiry(enquiry: Enquiry) {
         </section>
 
         <!-- Enquiries -->
-        <section class="overflow-hidden rounded-xl border border-border bg-card">
-            <div class="flex flex-col gap-4 border-b border-border p-5 md:flex-row md:items-center md:justify-between">
+        <section
+            class="overflow-hidden rounded-xl border border-border bg-card"
+        >
+            <div
+                class="flex flex-col gap-4 border-b border-border p-5 md:flex-row md:items-center md:justify-between"
+            >
                 <div>
                     <h2 class="text-lg font-semibold">Contact enquiries</h2>
                     <p class="mt-1 text-sm text-muted-foreground">
@@ -302,7 +318,9 @@ function deleteEnquiry(enquiry: Enquiry) {
             >
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        <p
+                            class="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+                        >
                             Enquiry details
                         </p>
                         <h3 class="mt-1 text-lg font-semibold">
@@ -337,7 +355,9 @@ function deleteEnquiry(enquiry: Enquiry) {
 
                     <div>
                         <p class="text-muted-foreground">Category</p>
-                        <p class="font-medium">{{ selectedEnquiry.category }}</p>
+                        <p class="font-medium">
+                            {{ selectedEnquiry.category }}
+                        </p>
                     </div>
 
                     <div>
@@ -350,9 +370,11 @@ function deleteEnquiry(enquiry: Enquiry) {
                     <div>
                         <p class="text-muted-foreground">Email notification</p>
                         <p class="font-medium">
-                            {{ selectedEnquiry.emailed_at
-                                ? `Sent ${formatDate(selectedEnquiry.emailed_at)}`
-                                : 'Not confirmed as sent' }}
+                            {{
+                                selectedEnquiry.emailed_at
+                                    ? `Sent ${formatDate(selectedEnquiry.emailed_at)}`
+                                    : "Not confirmed as sent"
+                            }}
                         </p>
                     </div>
 
@@ -366,7 +388,9 @@ function deleteEnquiry(enquiry: Enquiry) {
 
                 <div class="mt-5">
                     <p class="text-sm font-medium">Message</p>
-                    <p class="mt-2 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
+                    <p
+                        class="mt-2 whitespace-pre-wrap text-sm leading-7 text-muted-foreground"
+                    >
                         {{ selectedEnquiry.message }}
                     </p>
                 </div>
@@ -389,7 +413,9 @@ function deleteEnquiry(enquiry: Enquiry) {
                             <th class="px-5 py-3 font-medium">Category</th>
                             <th class="px-5 py-3 font-medium">Date</th>
                             <th class="px-5 py-3 font-medium">Status</th>
-                            <th class="px-5 py-3 text-right font-medium">Actions</th>
+                            <th class="px-5 py-3 text-right font-medium">
+                                Actions
+                            </th>
                         </tr>
                     </thead>
 
@@ -416,7 +442,9 @@ function deleteEnquiry(enquiry: Enquiry) {
                                 {{ enquiry.category }}
                             </td>
 
-                            <td class="whitespace-nowrap px-5 py-4 text-muted-foreground">
+                            <td
+                                class="whitespace-nowrap px-5 py-4 text-muted-foreground"
+                            >
                                 {{ formatDate(enquiry.created_at) }}
                             </td>
 
@@ -454,7 +482,11 @@ function deleteEnquiry(enquiry: Enquiry) {
                                         :disabled="deletingId === enquiry.id"
                                         class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:hover:bg-red-950"
                                     >
-                                        {{ deletingId === enquiry.id ? 'Deleting...' : 'Delete' }}
+                                        {{
+                                            deletingId === enquiry.id
+                                                ? "Deleting..."
+                                                : "Delete"
+                                        }}
                                     </button>
                                 </div>
                             </td>
@@ -475,7 +507,9 @@ function deleteEnquiry(enquiry: Enquiry) {
                 </table>
             </div>
 
-            <div class="border-t border-border px-5 py-3 text-xs text-muted-foreground">
+            <div
+                class="border-t border-border px-5 py-3 text-xs text-muted-foreground"
+            >
                 Showing {{ filteredEnquiries.length }} of
                 {{ props.enquiries.length }} recently loaded enquiries.
             </div>
@@ -499,7 +533,10 @@ function deleteEnquiry(enquiry: Enquiry) {
                 >
                     <div class="flex items-center justify-between">
                         <div class="rounded-lg bg-muted p-3">
-                            <component :is="item.icon" class="size-5 text-foreground" />
+                            <component
+                                :is="item.icon"
+                                class="size-5 text-foreground"
+                            />
                         </div>
 
                         <ArrowUpRight
@@ -509,7 +546,9 @@ function deleteEnquiry(enquiry: Enquiry) {
 
                     <h3 class="mt-5 font-semibold">{{ item.title }}</h3>
 
-                    <p class="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">
+                    <p
+                        class="mt-2 min-h-12 text-sm leading-6 text-muted-foreground"
+                    >
                         {{ item.description }}
                     </p>
 
@@ -519,5 +558,72 @@ function deleteEnquiry(enquiry: Enquiry) {
                 </Link>
             </div>
         </section>
+        <!-- Delete confirmation modal -->
+        <div
+            v-if="enquiryToDelete"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+            @click.self="enquiryToDelete = null"
+        >
+            <div
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="delete-dialog-title"
+                aria-describedby="delete-dialog-description"
+                class="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl"
+            >
+                <div class="flex items-start gap-4">
+                    <div
+                        class="flex size-11 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950"
+                    >
+                        <span class="text-xl font-semibold">!</span>
+                    </div>
+
+                    <div>
+                        <h2
+                            id="delete-dialog-title"
+                            class="text-lg font-semibold"
+                        >
+                            Delete enquiry?
+                        </h2>
+
+                        <p
+                            id="delete-dialog-description"
+                            class="mt-2 text-sm leading-6 text-muted-foreground"
+                        >
+                            Are you sure you want to delete the enquiry from
+                            <strong class="text-foreground">
+                                {{ enquiryToDelete.name }} </strong
+                            >? This action cannot be undone.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"
+                >
+                    <button
+                        type="button"
+                        @click="enquiryToDelete = null"
+                        :disabled="deletingId !== null"
+                        class="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted disabled:opacity-50"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="confirmDeleteEnquiry"
+                        :disabled="deletingId !== null"
+                        class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {{
+                            deletingId !== null
+                                ? "Deleting..."
+                                : "Yes, delete enquiry"
+                        }}
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
