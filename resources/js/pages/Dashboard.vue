@@ -381,7 +381,7 @@ function deleteEnquiry(enquiry: Enquiry) {
 
             <!-- Table -->
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[850px] text-left text-sm">
+                <table class="w-full min-w-212.5 text-left text-sm">
                     <thead class="bg-muted/50 text-muted-foreground">
                         <tr>
                             <th class="px-5 py-3 font-medium">Sender</th>
