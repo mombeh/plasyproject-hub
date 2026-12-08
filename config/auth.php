@@ -114,4 +114,10 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    'admin' => [
+        'name' => env('ADMIN_NAME') ?: 'Sirri Placidus',
+        'email' => env('ADMIN_EMAIL') ?: 'plasidussirri@gmail.com',
+        'password' => env('ADMIN_PASSWORD') ?: 'password',
+    ],
+
 ];
