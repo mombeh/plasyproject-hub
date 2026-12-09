@@ -5,25 +5,33 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         $name = config('auth.admin.name');
         $email = config('auth.admin.email');
         $password = config('auth.admin.password');
 
+        if (! is_string($password) || $password === '') {
+            throw new RuntimeException(
+                'ADMIN_PASSWORD must be configured before seeding the administrator.'
+            );
+        }
+
+        if (! is_string($email) || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new RuntimeException('A valid ADMIN_EMAIL must be configured.');
+        }
+
         $user = User::query()->firstOrCreate(
-            ['email' => is_string($email) && $email !== '' ? $email : 'plasidussirri@gmail.com'],
+            ['email' => $email],
             [
                 'name' => is_string($name) && $name !== '' ? $name : 'Sirri Placidus',
-                'password' => is_string($password) && $password !== '' ? $password : 'password',
+                'password' => $password,
                 'email_verified_at' => now(),
             ],
         );
