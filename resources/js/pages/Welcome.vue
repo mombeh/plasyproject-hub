@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import PublicNavigation from "@/components/PublicNavigation.vue";
-import { Head, Link } from "@inertiajs/vue3";
-import { login } from "@/routes";
+import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link } from '@inertiajs/vue3';
+import { login } from '@/routes';
 
 interface LatestArticle {
     id: number;
@@ -18,92 +18,92 @@ defineProps<{
 }>();
 
 const navigation = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Portfolio", href: "#portfolio" },
-    { label: "Learn", href: "#learn" },
-    { label: "Services", href: "#services" },
-    { label: "Contact", href: "#contact" },
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'Learn', href: '#learn' },
+    { label: 'Services', href: '#services' },
+    { label: 'Contact', href: '#contact' },
 ];
 
 const projects = [
     {
-        number: "01",
-        category: "Operations & Coordination",
-        title: "Weekly Master Task Tracker & Executive Dashboard",
+        number: '01',
+        category: 'Operations & Coordination',
+        title: 'Weekly Master Task Tracker & Executive Dashboard',
         description:
-            "A structured task-tracking and reporting workflow designed to coordinate staff and interns.",
+            'A structured task-tracking and reporting workflow designed to coordinate staff and interns.',
     },
     {
-        number: "02",
-        category: "Process Documentation",
-        title: "SOPs, Center Handbook & Attendance Control",
+        number: '02',
+        category: 'Process Documentation',
+        title: 'SOPs, Center Handbook & Attendance Control',
         description:
-            "Organized operational documentation and attendance-control workflows for a training center.",
+            'Organized operational documentation and attendance-control workflows for a training center.',
     },
     {
-        number: "03",
-        category: "Event Management",
-        title: "Open Door Day & Knowledge-Sharing Event",
+        number: '03',
+        category: 'Event Management',
+        title: 'Open Door Day & Knowledge-Sharing Event',
         description:
-            "Planning and coordination of an event combining in-person and online participation.",
+            'Planning and coordination of an event combining in-person and online participation.',
     },
     {
-        number: "04",
-        category: "Telecom Operations",
-        title: "Secretariat & Client Follow-Up Management",
+        number: '04',
+        category: 'Telecom Operations',
+        title: 'Secretariat & Client Follow-Up Management',
         description:
-            "Administrative coordination, sales support and client follow-up in a telecom environment.",
+            'Administrative coordination, sales support and client follow-up in a telecom environment.',
     },
 ];
 
 const learningTopics = [
     {
-        number: "01",
-        title: "Project Management",
+        number: '01',
+        title: 'Project Management',
         description:
-            "Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.",
+            'Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.',
     },
     {
-        number: "02",
-        title: "Computer Fundamentals",
+        number: '02',
+        title: 'Computer Fundamentals',
         description:
-            "Build confidence with computer basics, digital concepts and everyday computer operations.",
+            'Build confidence with computer basics, digital concepts and everyday computer operations.',
     },
     {
-        number: "03",
-        title: "Digital Productivity",
+        number: '03',
+        title: 'Digital Productivity',
         description:
-            "Explore Google Workspace, Trello, Canva and practical workplace productivity tools.",
+            'Explore Google Workspace, Trello, Canva and practical workplace productivity tools.',
     },
     {
-        number: "04",
-        title: "Networks & Webmaster Basics",
+        number: '04',
+        title: 'Networks & Webmaster Basics',
         description:
-            "Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.",
+            'Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.',
     },
 ];
 
 const services = [
     {
-        title: "Career Coaching",
+        title: 'Career Coaching',
         description:
-            "Practical CV, cover letter and internship-readiness guidance.",
+            'Practical CV, cover letter and internship-readiness guidance.',
     },
     {
-        title: "Project Management Training",
+        title: 'Project Management Training',
         description:
-            "Learn practical project management concepts and tools through guided sessions.",
+            'Learn practical project management concepts and tools through guided sessions.',
     },
     {
-        title: "Consulting & Operations",
+        title: 'Consulting & Operations',
         description:
-            "Support with SOPs, task trackers, coordination and operational workflows.",
+            'Support with SOPs, task trackers, coordination and operational workflows.',
     },
     {
-        title: "Mentorship",
+        title: 'Mentorship',
         description:
-            "One-on-one guidance to develop practical skills and professional confidence.",
+            'One-on-one guidance to develop practical skills and professional confidence.',
     },
 ];
 </script>
@@ -417,7 +417,7 @@ const services = [
                     >
                         <div>
                             <p
-                                class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B58A45]"
+                                class="mb-3 text-sm font-semibold tracking-[0.2em] text-[#B58A45] uppercase"
                             >
                                 From the Blog
                             </p>
@@ -467,9 +467,9 @@ const services = [
 
                                 <div class="p-6">
                                     <p
-                                        class="mb-3 text-xs font-semibold uppercase tracking-wider text-[#B58A45]"
+                                        class="mb-3 text-xs font-semibold tracking-wider text-[#B58A45] uppercase"
                                     >
-                                        {{ article.category || "Article" }}
+                                        {{ article.category || 'Article' }}
                                     </p>
 
                                     <h3
@@ -492,10 +492,10 @@ const services = [
                                         {{
                                             new Date(
                                                 article.published_at,
-                                            ).toLocaleDateString("en-US", {
-                                                month: "long",
-                                                day: "numeric",
-                                                year: "numeric",
+                                            ).toLocaleDateString('en-US', {
+                                                month: 'long',
+                                                day: 'numeric',
+                                                year: 'numeric',
                                             })
                                         }}
                                     </time>

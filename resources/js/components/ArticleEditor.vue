@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { watch } from 'vue';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
@@ -97,9 +96,24 @@ function addImage() {
         >
             <button
                 v-for="tool in [
-                    { label: 'B', action: () => editor?.chain().focus().toggleBold().run(), active: editor.isActive('bold') },
-                    { label: 'I', action: () => editor?.chain().focus().toggleItalic().run(), active: editor.isActive('italic') },
-                    { label: 'U', action: () => editor?.chain().focus().toggleUnderline().run(), active: editor.isActive('underline') },
+                    {
+                        label: 'B',
+                        action: () =>
+                            editor?.chain().focus().toggleBold().run(),
+                        active: editor.isActive('bold'),
+                    },
+                    {
+                        label: 'I',
+                        action: () =>
+                            editor?.chain().focus().toggleItalic().run(),
+                        active: editor.isActive('italic'),
+                    },
+                    {
+                        label: 'U',
+                        action: () =>
+                            editor?.chain().focus().toggleUnderline().run(),
+                        active: editor.isActive('underline'),
+                    },
                 ]"
                 :key="tool.label"
                 type="button"
@@ -115,7 +129,9 @@ function addImage() {
             <button
                 type="button"
                 class="rounded px-3 py-2 text-sm hover:bg-muted"
-                @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
+                @click="
+                    editor.chain().focus().toggleHeading({ level: 2 }).run()
+                "
             >
                 H2
             </button>
@@ -123,7 +139,9 @@ function addImage() {
             <button
                 type="button"
                 class="rounded px-3 py-2 text-sm hover:bg-muted"
-                @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
+                @click="
+                    editor.chain().focus().toggleHeading({ level: 3 }).run()
+                "
             >
                 H3
             </button>

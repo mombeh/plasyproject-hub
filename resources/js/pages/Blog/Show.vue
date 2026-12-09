@@ -36,7 +36,7 @@ function formatDate(date: string | null): string {
 
     <main>
         <article>
-            <header class="px-6 pb-12 pt-16 sm:pt-24">
+            <header class="px-6 pt-16 pb-12 sm:pt-24">
                 <div class="mx-auto max-w-4xl">
                     <Link
                         href="/blog"
@@ -66,7 +66,7 @@ function formatDate(date: string | null): string {
                     </div>
 
                     <h1
-                        class="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+                        class="text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
                     >
                         {{ article.title }}
                     </h1>
@@ -80,10 +80,7 @@ function formatDate(date: string | null): string {
                 </div>
             </header>
 
-            <div
-                v-if="article.cover_image"
-                class="px-6 pb-12"
-            >
+            <div v-if="article.cover_image" class="px-6 pb-12">
                 <img
                     :src="article.cover_image"
                     :alt="article.title"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { Head, Link, router } from "@inertiajs/vue3";
-import { dashboard } from "@/routes";
+import { computed, ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { dashboard } from '@/routes';
 import {
     BookOpen,
     BriefcaseBusiness,
@@ -9,9 +9,9 @@ import {
     Mail,
     ArrowUpRight,
     Newspaper,
-} from "@lucide/vue";
+} from '@lucide/vue';
 
-type EnquiryStatus = "new" | "read" | "replied" | "archived";
+type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
 
 interface Enquiry {
     id: number;
@@ -45,7 +45,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: "Dashboard",
+                title: 'Dashboard',
                 href: dashboard(),
             },
         ],
@@ -54,55 +54,55 @@ defineOptions({
 
 const quickLinks = [
     {
-        title: "Portfolio",
-        description: "Preview the professional projects and case studies.",
-        href: "/portfolio",
-        action: "View portfolio",
+        title: 'Portfolio',
+        description: 'Preview the professional projects and case studies.',
+        href: '/portfolio',
+        action: 'View portfolio',
         icon: BriefcaseBusiness,
     },
     {
-        title: "Learning Hub",
-        description: "Preview the educational content and learning resources.",
-        href: "/learn",
-        action: "View learning hub",
+        title: 'Learning Hub',
+        description: 'Preview the educational content and learning resources.',
+        href: '/learn',
+        action: 'View learning hub',
         icon: BookOpen,
     },
     {
-        title: "Services",
+        title: 'Services',
         description:
-            "Review the services offered to individuals and organizations.",
-        href: "/services",
-        action: "View services",
+            'Review the services offered to individuals and organizations.',
+        href: '/services',
+        action: 'View services',
         icon: Globe,
     },
     {
-        title: "Contact",
-        description: "Preview the public contact page and enquiry form.",
-        href: "/contact",
-        action: "View contact page",
+        title: 'Contact',
+        description: 'Preview the public contact page and enquiry form.',
+        href: '/contact',
+        action: 'View contact page',
         icon: Mail,
-    },    {
-        title: "Blog Management",
-        description: "Create, edit, publish, and manage articles.",
-        href: "/dashboard/blog",
-        action: "Manage articles",
+    },
+    {
+        title: 'Blog Management',
+        description: 'Create, edit, publish, and manage articles.',
+        href: '/dashboard/blog',
+        action: 'Manage articles',
         icon: Newspaper,
     },
-
 ];
 
-const search = ref("");
-const selectedStatus = ref("all");
+const search = ref('');
+const selectedStatus = ref('all');
 const selectedEnquiry = ref<Enquiry | null>(null);
 const updatingId = ref<number | null>(null);
 const deletingId = ref<number | null>(null);
 const enquiryToDelete = ref<Enquiry | null>(null);
 
 const statuses: { value: EnquiryStatus; label: string }[] = [
-    { value: "new", label: "New" },
-    { value: "read", label: "Read" },
-    { value: "replied", label: "Replied" },
-    { value: "archived", label: "Archived" },
+    { value: 'new', label: 'New' },
+    { value: 'read', label: 'Read' },
+    { value: 'replied', label: 'Replied' },
+    { value: 'archived', label: 'Archived' },
 ];
 
 const filteredEnquiries = computed(() => {
@@ -110,7 +110,7 @@ const filteredEnquiries = computed(() => {
 
     return props.enquiries.filter((enquiry) => {
         const matchesStatus =
-            selectedStatus.value === "all" ||
+            selectedStatus.value === 'all' ||
             enquiry.status === selectedStatus.value;
 
         const matchesSearch =
@@ -128,23 +128,23 @@ const filteredEnquiries = computed(() => {
 });
 
 const statisticCards = computed(() => [
-    { label: "Total enquiries", value: props.stats.total },
-    { label: "New", value: props.stats.new },
-    { label: "Read", value: props.stats.read },
-    { label: "Replied", value: props.stats.replied },
-    { label: "Archived", value: props.stats.archived },
+    { label: 'Total enquiries', value: props.stats.total },
+    { label: 'New', value: props.stats.new },
+    { label: 'Read', value: props.stats.read },
+    { label: 'Replied', value: props.stats.replied },
+    { label: 'Archived', value: props.stats.archived },
 ]);
 
 function formatDate(date: string | null): string {
-    if (!date) return "Not available";
+    if (!date) return 'Not available';
 
     const parsed = new Date(date);
 
-    if (Number.isNaN(parsed.getTime())) return "Not available";
+    if (Number.isNaN(parsed.getTime())) return 'Not available';
 
-    return new Intl.DateTimeFormat("en-GB", {
-        dateStyle: "medium",
-        timeStyle: "short",
+    return new Intl.DateTimeFormat('en-GB', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
     }).format(parsed);
 }
 
@@ -206,7 +206,7 @@ function confirmDeleteEnquiry() {
         <!-- Welcome -->
         <section>
             <p
-                class="text-sm font-medium uppercase tracking-widest text-muted-foreground"
+                class="text-sm font-medium tracking-widest text-muted-foreground uppercase"
             >
                 Administration
             </p>
@@ -327,7 +327,7 @@ function confirmDeleteEnquiry() {
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <p
-                            class="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+                            class="text-xs font-medium tracking-wider text-muted-foreground uppercase"
                         >
                             Enquiry details
                         </p>
@@ -381,7 +381,7 @@ function confirmDeleteEnquiry() {
                             {{
                                 selectedEnquiry.emailed_at
                                     ? `Sent ${formatDate(selectedEnquiry.emailed_at)}`
-                                    : "Not confirmed as sent"
+                                    : 'Not confirmed as sent'
                             }}
                         </p>
                     </div>
@@ -397,7 +397,7 @@ function confirmDeleteEnquiry() {
                 <div class="mt-5">
                     <p class="text-sm font-medium">Message</p>
                     <p
-                        class="mt-2 whitespace-pre-wrap text-sm leading-7 text-muted-foreground"
+                        class="mt-2 text-sm leading-7 whitespace-pre-wrap text-muted-foreground"
                     >
                         {{ selectedEnquiry.message }}
                     </p>
@@ -451,7 +451,7 @@ function confirmDeleteEnquiry() {
                             </td>
 
                             <td
-                                class="whitespace-nowrap px-5 py-4 text-muted-foreground"
+                                class="px-5 py-4 whitespace-nowrap text-muted-foreground"
                             >
                                 {{ formatDate(enquiry.created_at) }}
                             </td>
@@ -492,8 +492,8 @@ function confirmDeleteEnquiry() {
                                     >
                                         {{
                                             deletingId === enquiry.id
-                                                ? "Deleting..."
-                                                : "Delete"
+                                                ? 'Deleting...'
+                                                : 'Delete'
                                         }}
                                     </button>
                                 </div>
@@ -548,7 +548,7 @@ function confirmDeleteEnquiry() {
                         </div>
 
                         <ArrowUpRight
-                            class="size-4 text-muted-foreground transition group-hover:-translate-y-1 group-hover:translate-x-1"
+                            class="size-4 text-muted-foreground transition group-hover:translate-x-1 group-hover:-translate-y-1"
                         />
                     </div>
 
@@ -626,8 +626,8 @@ function confirmDeleteEnquiry() {
                     >
                         {{
                             deletingId !== null
-                                ? "Deleting..."
-                                : "Yes, delete enquiry"
+                                ? 'Deleting...'
+                                : 'Yes, delete enquiry'
                         }}
                     </button>
                 </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from "@/components/PublicNavigation.vue";
-import { Head, Link, useForm } from "@inertiajs/vue3";
+import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm<{
     name: string;
@@ -10,15 +10,15 @@ const form = useForm<{
     message: string;
     contact?: string;
 }>({
-    name: "",
-    email: "",
-    category: "Job Opportunity",
-    subject: "",
-    message: "",
+    name: '',
+    email: '',
+    category: 'Job Opportunity',
+    subject: '',
+    message: '',
 });
 
 const submit = () => {
-    form.post("/contact", {
+    form.post('/contact', {
         preserveScroll: true,
         onSuccess: () => form.reset(),
     });
@@ -26,18 +26,18 @@ const submit = () => {
 
 const contactDetails = [
     {
-        label: "Email",
-        value: "plasidussirri@gmail.com",
-        href: "mailto:plasidussirri@gmail.com",
+        label: 'Email',
+        value: 'plasidussirri@gmail.com',
+        href: 'mailto:plasidussirri@gmail.com',
     },
     {
-        label: "Phone / WhatsApp",
-        value: "651 302 697",
-        href: "https://wa.me/237651302697",
+        label: 'Phone / WhatsApp',
+        value: '651 302 697',
+        href: 'https://wa.me/237651302697',
     },
     {
-        label: "Location",
-        value: "Yaoundé, Cameroon",
+        label: 'Location',
+        value: 'Yaoundé, Cameroon',
         href: null,
     },
 ];
@@ -308,8 +308,8 @@ const contactDetails = [
                             >
                                 {{
                                     form.processing
-                                        ? "Submitting..."
-                                        : "Submit Enquiry"
+                                        ? 'Submitting...'
+                                        : 'Submit Enquiry'
                                 }}
                             </button>
 

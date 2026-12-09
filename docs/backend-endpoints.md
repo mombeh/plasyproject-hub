@@ -7,30 +7,41 @@ All admin endpoints require `auth`, `verified`, and `App\Http\Middleware\EnsureU
 ## 1. Public Contact Form
 
 ### `POST /contact` (`contact.store`)
+
 - **Middleware:** `web`, `throttle:5,1` (`5` requests per minute).
 - **Request Body (`StoreContactRequest`):**
-  - `name` — required, string, max `120` (CR/LF stripped)
-  - `email` — required, valid email, max `255` (CR/LF stripped)
-  - `category` — required, one of: `Job Opportunity`, `Consulting`, `Training`, `Mentorship`
-  - `subject` — required, string, max `180` (CR/LF stripped)
-  - `message` — required, string, min `10`, max `5000`
+    - `name` — required, string, max `120` (CR/LF stripped)
+    - `email` — required, valid email, max `255` (CR/LF stripped)
+    - `category` — required, one of: `Job Opportunity`, `Consulting`, `Training`, `Mentorship`
+    - `subject` — required, string, max `180` (CR/LF stripped)
+    - `message` — required, string, min `10`, max `5000`
 - **Behavior:**
-  - Persists a `ContactEnquiry` row in `contact_enquiries` (default `status`: `new`).
-  - Then sends `App\Mail\ContactEnquiryReceived` (via `App\Actions\SendContactEnquiryEmail`) to `config('mail.contact_recipient')` (default `plasidussirri@gmail.com`) with `Reply-To` set to the visitor's email and name, and sets `emailed_at` on success.
+    - Persists a `ContactEnquiry` row in `contact_enquiries` (default `status`: `new`).
+    - Then sends `App\Mail\ContactEnquiryReceived` (via `App\Actions\SendContactEnquiryEmail`) to `config('mail.contact_recipient')` (default `plasidussirri@gmail.com`) with `Reply-To` set to the visitor's email and name, and sets `emailed_at` on success.
 - **Responses:**
-  - **Web / Inertia success:** Redirect back (`302`) with session flash `success`: `"Your enquiry has been submitted successfully."`
-  - **JSON success (`Accept: application/json`):** `201 Created`
-    ```json
-    {
-      "message": "Your enquiry has been submitted successfully.",
-      "enquiry": { "id": 1, "name": "...", "email": "...", "category": "...", "subject": "...", "message": "...", "status": "new", "created_at": "..." }
-    }
-    ```
-  - **Validation error:** `302` with field errors (Web/Inertia) or `422 Unprocessable Entity` (JSON).
-  - **Rate limit exceeded:** `429 Too Many Requests`.
-  - **Mail transport failure:** The enquiry is already stored, so the visitor gets the **same success response** (asking them to retry would only create duplicates). The exception is logged (`report()`), never shown to the visitor, and the enquiry keeps `emailed_at = null`: the dashboard shows it as "Not confirmed as sent". Once mail works, send the backlog with `php artisan enquiries:send-pending`. SMTP connections time out after `MAIL_TIMEOUT` seconds (default `10`) so a hanging mail server cannot exceed PHP's execution limit.
+    - **Web / Inertia success:** Redirect back (`302`) with session flash `success`: `"Your enquiry has been submitted successfully."`
+    - **JSON success (`Accept: application/json`):** `201 Created`
+        ```json
+        {
+            "message": "Your enquiry has been submitted successfully.",
+            "enquiry": {
+                "id": 1,
+                "name": "...",
+                "email": "...",
+                "category": "...",
+                "subject": "...",
+                "message": "...",
+                "status": "new",
+                "created_at": "..."
+            }
+        }
+        ```
+    - **Validation error:** `302` with field errors (Web/Inertia) or `422 Unprocessable Entity` (JSON).
+    - **Rate limit exceeded:** `429 Too Many Requests`.
+    - **Mail transport failure:** The enquiry is already stored, so the visitor gets the **same success response** (asking them to retry would only create duplicates). The exception is logged (`report()`), never shown to the visitor, and the enquiry keeps `emailed_at = null`: the dashboard shows it as "Not confirmed as sent". Once mail works, send the backlog with `php artisan enquiries:send-pending`. SMTP connections time out after `MAIL_TIMEOUT` seconds (default `10`) so a hanging mail server cannot exceed PHP's execution limit.
 
 ### `php artisan enquiries:send-pending` (console)
+
 - Emails every enquiry with `emailed_at = null`, oldest first, and sets `emailed_at` for each one sent.
 - Prints `Sent X of Y pending enquiries.` and exits non-zero if any could not be sent (they stay pending). Prints `No pending enquiries.` when there is nothing to do.
 
@@ -39,40 +50,45 @@ All admin endpoints require `auth`, `verified`, and `App\Http\Middleware\EnsureU
 ## 2. Admin Dashboard & Enquiries
 
 ### `GET /dashboard` (`dashboard`)
+
 - **Response:** Inertia `Dashboard` page with props:
-  - `enquiries`: latest `50` `ContactEnquiry` records
-  - `stats`: `{ "total": int, "new": int, "pending": int, "reviewed": int, "resolved": int, "read": int, "replied": int, "archived": int }`
+    - `enquiries`: latest `50` `ContactEnquiry` records
+    - `stats`: `{ "total": int, "new": int, "pending": int, "reviewed": int, "resolved": int, "read": int, "replied": int, "archived": int }`
 
 ### `GET /dashboard/enquiries` (`enquiries.index`)
+
 - **Query Parameters:**
-  - `status` (optional) — one of: `new`, `pending`, `reviewed`, `resolved`, `read`, `replied`, `archived`
+    - `status` (optional) — one of: `new`, `pending`, `reviewed`, `resolved`, `read`, `replied`, `archived`
 - **Response (`200 OK` JSON):** Laravel paginated `ContactEnquiry` list (`20` per page, ordered newest first). Invalid `status` returns `422`.
 
 ### `GET /dashboard/enquiries/{contactEnquiry}` (`enquiries.show`)
+
 - **Response (`200 OK` JSON):**
-  ```json
-  {
-    "enquiry": {
-      "id": 1,
-      "name": "Jane Doe",
-      "email": "jane@example.com",
-      "category": "Consulting",
-      "subject": "Workflow setup enquiry",
-      "message": "...",
-      "status": "new",
-      "emailed_at": "2026-12-06T23:00:00.000000Z",
-      "created_at": "2026-12-06T23:00:00.000000Z",
-      "updated_at": "2026-12-06T23:00:00.000000Z"
+    ```json
+    {
+        "enquiry": {
+            "id": 1,
+            "name": "Jane Doe",
+            "email": "jane@example.com",
+            "category": "Consulting",
+            "subject": "Workflow setup enquiry",
+            "message": "...",
+            "status": "new",
+            "emailed_at": "2026-12-06T23:00:00.000000Z",
+            "created_at": "2026-12-06T23:00:00.000000Z",
+            "updated_at": "2026-12-06T23:00:00.000000Z"
+        }
     }
-  }
-  ```
+    ```
 
 ### `PATCH /dashboard/enquiries/{contactEnquiry}` (`enquiries.update`)
+
 - **Request Body (`UpdateContactEnquiryRequest`):**
-  - `status` — required, one of: `new`, `pending`, `reviewed`, `resolved`, `read`, `replied`, `archived`
+    - `status` — required, one of: `new`, `pending`, `reviewed`, `resolved`, `read`, `replied`, `archived`
 - **Response:** Redirect back (`302`) with session flash `success`: `"Enquiry status updated."` (`422` on invalid `status`).
 
 ### `DELETE /dashboard/enquiries/{contactEnquiry}` (`enquiries.destroy`)
+
 - **Response:** Deletes the enquiry and redirects back (`302`) with session flash `success`: `"Enquiry deleted."`
 
 ---
