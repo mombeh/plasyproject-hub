@@ -1,21 +1,32 @@
-
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { computed, ref } from "vue";
+import { Link, usePage } from "@inertiajs/vue3";
 
 const page = usePage();
+const isAdmin = computed(() => {
+    const props = page.props as {
+        auth?: {
+            user?: {
+                is_admin?: boolean;
+            } | null;
+        };
+    };
+
+    return Boolean(props.auth?.user?.is_admin);
+});
+
 const isMenuOpen = ref(false);
 
 const navigation = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Portfolio', href: '/portfolio' },
-    { label: 'Learn', href: '/learn' },
-    { label: 'Services', href: '/services' },
-    { label: 'Contact', href: '/contact' },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Learn", href: "/learn" },
+    { label: "Services", href: "/services" },
+    { label: "Contact", href: "/contact" },
 ];
 
-const currentPath = computed(() => page.url.split('?')[0]);
+const currentPath = computed(() => page.url.split("?")[0]);
 
 const closeMenu = () => {
     isMenuOpen.value = false;
@@ -48,7 +59,9 @@ const closeMenu = () => {
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
-                    :aria-current="currentPath === item.href ? 'page' : undefined"
+                    :aria-current="
+                        currentPath === item.href ? 'page' : undefined
+                    "
                     :class="[
                         'text-sm font-medium transition',
                         currentPath === item.href
@@ -62,10 +75,10 @@ const closeMenu = () => {
 
             <!-- Desktop admin login -->
             <Link
-                href="/login"
+                :href="isAdmin ? '/dashboard' : '/login'"
                 class="hidden shrink-0 rounded-full bg-[#17233B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B18A45] lg:inline-flex"
             >
-                Admin Login
+                {{ isAdmin ? "Dashboard" : "Admin Login" }}
             </Link>
 
             <!-- Mobile menu toggle -->
@@ -74,7 +87,11 @@ const closeMenu = () => {
                 class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#17233B]/15 text-[#17233B] transition hover:bg-[#17233B]/5 lg:hidden"
                 :aria-expanded="isMenuOpen"
                 aria-controls="mobile-navigation"
-                :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+                :aria-label="
+                    isMenuOpen
+                        ? 'Close navigation menu'
+                        : 'Open navigation menu'
+                "
                 @click="isMenuOpen = !isMenuOpen"
             >
                 <svg
@@ -122,7 +139,9 @@ const closeMenu = () => {
                     v-for="item in navigation"
                     :key="item.href"
                     :href="item.href"
-                    :aria-current="currentPath === item.href ? 'page' : undefined"
+                    :aria-current="
+                        currentPath === item.href ? 'page' : undefined
+                    "
                     :class="[
                         'rounded-lg px-4 py-3 text-sm font-medium transition',
                         currentPath === item.href
@@ -136,11 +155,11 @@ const closeMenu = () => {
 
                 <div class="mt-3 border-t border-[#17233B]/10 pt-4">
                     <Link
-                        href="/login"
+                        :href="isAdmin ? '/dashboard' : '/login'"
                         class="flex items-center justify-center rounded-full bg-[#17233B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#B18A45]"
                         @click="closeMenu"
                     >
-                        Admin Login
+                        {{ isAdmin ? "Dashboard" : "Admin Login" }}
                     </Link>
                 </div>
             </div>
