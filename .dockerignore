@@ -5,6 +5,7 @@
 !.env.example
 node_modules
 vendor
+database/*.sqlite*
 public/build
 public/hot
 public/fonts-manifest.dev.json

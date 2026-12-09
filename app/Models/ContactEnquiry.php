@@ -40,6 +40,15 @@ class ContactEnquiry extends Model
         'archived',
     ];
 
+    /**
+     * Mirror the column default so a freshly created enquiry reports its status.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'status' => 'new',
+    ];
+
     /** @return array<string, string> */
     protected function casts(): array
     {

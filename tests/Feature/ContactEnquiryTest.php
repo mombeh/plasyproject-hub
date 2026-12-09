@@ -2,6 +2,7 @@
 
 use App\Mail\ContactEnquiryReceived;
 use App\Models\ContactEnquiry;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Mail;
 
 test('valid contact enquiry is persisted and emailed to configured recipient', function () {
@@ -93,7 +94,8 @@ test('contact enquiry is rate limited after five submissions per minute', functi
     $this->post(route('contact.store'), $payload)->assertTooManyRequests();
 });
 
-test('contact enquiry remains stored in database if mail transport fails', function () {
+test('mail failure keeps the enquiry, reports the error and still confirms receipt once', function () {
+    Exceptions::fake();
     Mail::shouldReceive('to')
         ->once()
         ->andThrow(new RuntimeException('SMTP connection failed'));
@@ -106,15 +108,71 @@ test('contact enquiry remains stored in database if mail transport fails', funct
         'message' => 'We have an opening and would love to speak with you.',
     ]);
 
+    // The enquiry is stored, so the visitor must not be asked to resubmit (that creates duplicates).
     $response
         ->assertRedirect(route('contact'))
-        ->assertSessionHasErrors(['contact'])
-        ->assertSessionMissing('success');
+        ->assertSessionHas('success', 'Your enquiry has been submitted successfully.')
+        ->assertSessionHasNoErrors();
 
-    $enquiry = ContactEnquiry::query()->first();
+    expect(ContactEnquiry::query()->count())->toBe(1)
+        ->and(ContactEnquiry::query()->sole()->emailed_at)->toBeNull();
 
-    expect($enquiry)->not->toBeNull()
-        ->and($enquiry->emailed_at)->toBeNull();
+    Exceptions::assertReported(fn (RuntimeException $e) => $e->getMessage() === 'SMTP connection failed');
+});
+
+test('pending enquiries are resent by the artisan command once mail works again', function () {
+    Mail::fake();
+    config()->set('mail.contact_recipient', 'owner@example.com');
+
+    $unsent = ContactEnquiry::query()->create([
+        'name' => 'Unsent Visitor',
+        'email' => 'unsent@example.com',
+        'category' => 'Training',
+        'subject' => 'Was not emailed',
+        'message' => 'This enquiry was stored while SMTP was down.',
+    ]);
+    $alreadySent = ContactEnquiry::query()->create([
+        'name' => 'Sent Visitor',
+        'email' => 'sent@example.com',
+        'category' => 'Consulting',
+        'subject' => 'Already emailed',
+        'message' => 'This enquiry was emailed at submission time.',
+    ]);
+    $alreadySent->forceFill(['emailed_at' => now()->subDay()])->save();
+
+    $this->artisan('enquiries:send-pending')
+        ->expectsOutput('Sent 1 of 1 pending enquiries.')
+        ->assertSuccessful();
+
+    Mail::assertSentCount(1);
+    Mail::assertSent(ContactEnquiryReceived::class, fn (ContactEnquiryReceived $mail) => $mail->enquiry->is($unsent)
+        && $mail->hasTo('owner@example.com')
+        && $mail->hasReplyTo('unsent@example.com', 'Unsent Visitor'));
+
+    expect($unsent->fresh()->emailed_at)->not->toBeNull();
+
+    $this->artisan('enquiries:send-pending')
+        ->expectsOutput('No pending enquiries.')
+        ->assertSuccessful();
+});
+
+test('resend command fails and keeps enquiries pending when mail is still broken', function () {
+    Exceptions::fake();
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('SMTP still down'));
+
+    $enquiry = ContactEnquiry::query()->create([
+        'name' => 'Pending Visitor',
+        'email' => 'pending@example.com',
+        'category' => 'Mentorship',
+        'subject' => 'Still pending',
+        'message' => 'This enquiry cannot be emailed yet.',
+    ]);
+
+    $this->artisan('enquiries:send-pending')
+        ->expectsOutput('Sent 0 of 1 pending enquiries.')
+        ->assertFailed();
+
+    expect($enquiry->fresh()->emailed_at)->toBeNull();
 });
 
 test('contact enquiry rejects whitespace-only fields and strips header newlines', function () {
@@ -158,6 +216,7 @@ test('contact json errors hide sensitive exception details on mail failure', fun
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['name', 'email', 'category', 'subject', 'message']);
 
+    Exceptions::fake();
     Mail::shouldReceive('to')
         ->once()
         ->andThrow(new RuntimeException('SMTP password secret-123 rejected'));
@@ -171,10 +230,11 @@ test('contact json errors hide sensitive exception details on mail failure', fun
     ]);
 
     $response
-        ->assertStatus(503)
-        ->assertJson([
-            'message' => 'Your enquiry could not be sent. Please try again later or contact us directly by email.',
-        ]);
+        ->assertCreated()
+        ->assertJsonPath('message', 'Your enquiry has been submitted successfully.')
+        ->assertJsonPath('enquiry.status', 'new')
+        ->assertJsonMissingPath('enquiry.emailed_at');
 
-    expect($response->getContent())->not->toContain('secret-123');
+    expect($response->getContent())->not->toContain('secret-123')
+        ->and($response->getContent())->not->toContain('SMTP');
 });

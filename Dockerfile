@@ -51,6 +51,11 @@ ENV LOG_CHANNEL=stderr
 ENV PHP_OPCACHE_ENABLE=1
 ENV NGINX_HTTP_PORT=10000
 
+# On start: storage:link, wait for the database (up to 30s), migrate --force, then optimize.
+# A failed step stops the container before Nginx starts, so a broken deploy never serves traffic.
+# The admin account is NOT seeded automatically: run `php artisan db:seed --force` once.
+ENV AUTORUN_ENABLED=true
+
 EXPOSE 10000
 
 USER www-data

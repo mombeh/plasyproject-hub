@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class DatabaseSeeder extends Seeder
@@ -26,6 +27,9 @@ class DatabaseSeeder extends Seeder
         if (! is_string($email) || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new RuntimeException('A valid ADMIN_EMAIL must be configured.');
         }
+
+        // Fortify lowercases the login email (fortify.lowercase_usernames), so store it the same way.
+        $email = Str::lower($email);
 
         $user = User::query()->firstOrCreate(
             ['email' => $email],
