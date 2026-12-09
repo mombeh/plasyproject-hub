@@ -102,7 +102,7 @@ class ArticleController extends Controller
                 ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
                 ->exists()
         ) {
-            $slug = $base . '-' . $suffix++;
+            $slug = $base.'-'.$suffix++;
         }
 
         return $slug;

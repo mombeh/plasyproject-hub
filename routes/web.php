@@ -1,15 +1,13 @@
-
 <?php
 
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-
 
 Route::get('/', HomeController::class)->name('home');
 Route::inertia('/about', 'About')->name('about');
