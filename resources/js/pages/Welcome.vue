@@ -1,95 +1,109 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
-import { login } from '@/routes';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
+import { login } from "@/routes";
+
+interface LatestArticle {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    cover_image: string | null;
+    category: string | null;
+    published_at: string;
+}
+
+defineProps<{
+    latestArticles: LatestArticle[];
+}>();
 
 const navigation = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Portfolio', href: '#portfolio' },
-    { label: 'Learn', href: '#learn' },
-    { label: 'Services', href: '#services' },
-    { label: 'Contact', href: '#contact' },
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Portfolio", href: "#portfolio" },
+    { label: "Learn", href: "#learn" },
+    { label: "Services", href: "#services" },
+    { label: "Contact", href: "#contact" },
 ];
 
 const projects = [
     {
-        number: '01',
-        category: 'Operations & Coordination',
-        title: 'Weekly Master Task Tracker & Executive Dashboard',
+        number: "01",
+        category: "Operations & Coordination",
+        title: "Weekly Master Task Tracker & Executive Dashboard",
         description:
-            'A structured task-tracking and reporting workflow designed to coordinate staff and interns.',
+            "A structured task-tracking and reporting workflow designed to coordinate staff and interns.",
     },
     {
-        number: '02',
-        category: 'Process Documentation',
-        title: 'SOPs, Center Handbook & Attendance Control',
+        number: "02",
+        category: "Process Documentation",
+        title: "SOPs, Center Handbook & Attendance Control",
         description:
-            'Organized operational documentation and attendance-control workflows for a training center.',
+            "Organized operational documentation and attendance-control workflows for a training center.",
     },
     {
-        number: '03',
-        category: 'Event Management',
-        title: 'Open Door Day & Knowledge-Sharing Event',
+        number: "03",
+        category: "Event Management",
+        title: "Open Door Day & Knowledge-Sharing Event",
         description:
-            'Planning and coordination of an event combining in-person and online participation.',
+            "Planning and coordination of an event combining in-person and online participation.",
     },
     {
-        number: '04',
-        category: 'Telecom Operations',
-        title: 'Secretariat & Client Follow-Up Management',
+        number: "04",
+        category: "Telecom Operations",
+        title: "Secretariat & Client Follow-Up Management",
         description:
-            'Administrative coordination, sales support and client follow-up in a telecom environment.',
+            "Administrative coordination, sales support and client follow-up in a telecom environment.",
     },
 ];
 
 const learningTopics = [
     {
-        number: '01',
-        title: 'Project Management',
+        number: "01",
+        title: "Project Management",
         description:
-            'Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.',
+            "Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.",
     },
     {
-        number: '02',
-        title: 'Computer Fundamentals',
+        number: "02",
+        title: "Computer Fundamentals",
         description:
-            'Build confidence with computer basics, digital concepts and everyday computer operations.',
+            "Build confidence with computer basics, digital concepts and everyday computer operations.",
     },
     {
-        number: '03',
-        title: 'Digital Productivity',
+        number: "03",
+        title: "Digital Productivity",
         description:
-            'Explore Google Workspace, Trello, Canva and practical workplace productivity tools.',
+            "Explore Google Workspace, Trello, Canva and practical workplace productivity tools.",
     },
     {
-        number: '04',
-        title: 'Networks & Webmaster Basics',
+        number: "04",
+        title: "Networks & Webmaster Basics",
         description:
-            'Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.',
+            "Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.",
     },
 ];
 
 const services = [
     {
-        title: 'Career Coaching',
+        title: "Career Coaching",
         description:
-            'Practical CV, cover letter and internship-readiness guidance.',
+            "Practical CV, cover letter and internship-readiness guidance.",
     },
     {
-        title: 'Project Management Training',
+        title: "Project Management Training",
         description:
-            'Learn practical project management concepts and tools through guided sessions.',
+            "Learn practical project management concepts and tools through guided sessions.",
     },
     {
-        title: 'Consulting & Operations',
+        title: "Consulting & Operations",
         description:
-            'Support with SOPs, task trackers, coordination and operational workflows.',
+            "Support with SOPs, task trackers, coordination and operational workflows.",
     },
     {
-        title: 'Mentorship',
+        title: "Mentorship",
         description:
-            'One-on-one guidance to develop practical skills and professional confidence.',
+            "One-on-one guidance to develop practical skills and professional confidence.",
     },
 ];
 </script>
@@ -391,6 +405,112 @@ const services = [
                                 {{ topic.description }}
                             </p>
                         </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latest Articles -->
+            <section id="latest-articles" class="bg-[#FAF9F6] py-24 lg:py-28">
+                <div class="mx-auto max-w-7xl px-5 lg:px-8">
+                    <div
+                        class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+                    >
+                        <div>
+                            <p
+                                class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B58A45]"
+                            >
+                                From the Blog
+                            </p>
+                            <h2
+                                class="text-3xl font-bold text-[#17243A] sm:text-4xl"
+                            >
+                                Latest Articles
+                            </h2>
+                            <p class="mt-4 max-w-xl text-[#697386]">
+                                Insights, ideas, and practical knowledge to
+                                support your learning and growth.
+                            </p>
+                        </div>
+
+                        <Link
+                            href="/blog"
+                            class="inline-flex items-center gap-2 font-semibold text-[#17243A] transition hover:text-[#B58A45]"
+                        >
+                            Explore all articles
+                            <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
+
+                    <div
+                        v-if="latestArticles.length"
+                        class="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+                    >
+                        <article
+                            v-for="article in latestArticles"
+                            :key="article.id"
+                            class="overflow-hidden rounded-2xl border border-[#E8E5DE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                        >
+                            <Link :href="`/blog/${article.slug}`" class="block">
+                                <img
+                                    v-if="article.cover_image"
+                                    :src="article.cover_image"
+                                    :alt="article.title"
+                                    class="h-52 w-full object-cover"
+                                    loading="lazy"
+                                />
+                                <div
+                                    v-else
+                                    class="flex h-52 items-center justify-center bg-[#F0EEE8] text-[#B58A45]"
+                                >
+                                    <span class="text-4xl font-bold">PS</span>
+                                </div>
+
+                                <div class="p-6">
+                                    <p
+                                        class="mb-3 text-xs font-semibold uppercase tracking-wider text-[#B58A45]"
+                                    >
+                                        {{ article.category || "Article" }}
+                                    </p>
+
+                                    <h3
+                                        class="text-xl font-bold text-[#17243A] transition hover:text-[#B58A45]"
+                                    >
+                                        {{ article.title }}
+                                    </h3>
+
+                                    <p
+                                        v-if="article.excerpt"
+                                        class="mt-3 line-clamp-3 text-sm leading-7 text-[#697386]"
+                                    >
+                                        {{ article.excerpt }}
+                                    </p>
+
+                                    <time
+                                        :datetime="article.published_at"
+                                        class="mt-5 block text-xs text-[#697386]"
+                                    >
+                                        {{
+                                            new Date(
+                                                article.published_at,
+                                            ).toLocaleDateString("en-US", {
+                                                month: "long",
+                                                day: "numeric",
+                                                year: "numeric",
+                                            })
+                                        }}
+                                    </time>
+                                </div>
+                            </Link>
+                        </article>
+                    </div>
+
+                    <div
+                        v-else
+                        class="rounded-2xl border border-dashed border-[#D8D3C8] py-12 text-center"
+                    >
+                        <p class="text-[#697386]">
+                            New articles are coming soon. Check back later.
+                        </p>
                     </div>
                 </div>
             </section>

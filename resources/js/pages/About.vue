@@ -243,13 +243,13 @@ import { Head, Link } from '@inertiajs/vue3';
 
                     <div class="mt-8 flex flex-wrap justify-center gap-4">
                         <Link
-                            href="/#portfolio"
+                            href="/portfolio"
                             class="rounded-md bg-[#17243A] px-7 py-3 font-semibold text-white"
                         >
                             Explore Portfolio
                         </Link>
                         <Link
-                            href="/#contact"
+                            href="/contact"
                             class="rounded-md border border-[#17243A] px-7 py-3 font-semibold"
                         >
                             Contact Me

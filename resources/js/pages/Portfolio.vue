@@ -223,7 +223,7 @@ const projects = [
                     </p>
 
                     <a
-                        href="/#contact"
+                        href="/contact"
                         class="mt-8 inline-flex rounded-full bg-[#17233B] px-8 py-4 font-semibold text-white transition hover:bg-[#B18A45]"
                     >
                         Get in Touch
