@@ -18,6 +18,8 @@ void createInertiaApp({
                 'Learn',
                 'Services',
                 'Contact',
+                'Blog/Index',
+                'Blog/Show',
             ].includes(name):
                 return null;
 

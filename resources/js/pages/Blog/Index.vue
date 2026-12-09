@@ -1,6 +1,6 @@
-
 <script setup lang="ts">
-import { Head, Link } from "@inertiajs/vue3";
+import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from '@/components/PublicNavigation.vue';
 
 interface Article {
     id: number;
@@ -35,12 +35,12 @@ defineProps<{
 }>();
 
 function formatDate(date: string | null): string {
-    if (!date) return "";
+    if (!date) return '';
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
     });
 }
 </script>
@@ -48,20 +48,30 @@ function formatDate(date: string | null): string {
 <template>
     <Head title="Blog" />
 
+    <PublicNavigation />
+
     <main>
-        <section class="border-b border-sidebar-border bg-muted/30 px-6 py-20 sm:py-28">
+        <section
+            class="border-b border-sidebar-border bg-muted/30 px-6 py-20 sm:py-28"
+        >
             <div class="mx-auto max-w-5xl text-center">
-                <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+                <p
+                    class="mb-4 text-sm font-semibold tracking-[0.2em] text-primary uppercase"
+                >
                     Insights & Perspectives
                 </p>
 
-                <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                <h1
+                    class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+                >
                     The Blog
                 </h1>
 
-                <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-                    Ideas, experiences, knowledge and perspectives on technology,
-                    professional growth, innovation and more.
+                <p
+                    class="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
+                >
+                    Ideas, experiences, knowledge and perspectives on
+                    technology, professional growth, innovation and more.
                 </p>
             </div>
         </section>
@@ -80,17 +90,16 @@ function formatDate(date: string | null): string {
                     </p>
                 </div>
 
-                <div
-                    v-else
-                    class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
-                >
+                <div v-else class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     <article
                         v-for="article in articles.data"
                         :key="article.id"
                         class="group flex flex-col overflow-hidden rounded-2xl border border-sidebar-border bg-card transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                     >
                         <Link :href="`/blog/${article.slug}`">
-                            <div class="aspect-[16/10] overflow-hidden bg-muted">
+                            <div
+                                class="aspect-[16/10] overflow-hidden bg-muted"
+                            >
                                 <img
                                     v-if="article.cover_image"
                                     :src="article.cover_image"
@@ -108,7 +117,9 @@ function formatDate(date: string | null): string {
                         </Link>
 
                         <div class="flex flex-1 flex-col p-6">
-                            <div class="mb-4 flex flex-wrap items-center gap-3 text-xs">
+                            <div
+                                class="mb-4 flex flex-wrap items-center gap-3 text-xs"
+                            >
                                 <span
                                     v-if="article.category"
                                     class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
@@ -122,7 +133,9 @@ function formatDate(date: string | null): string {
                             </div>
 
                             <Link :href="`/blog/${article.slug}`">
-                                <h2 class="text-xl font-semibold leading-snug text-foreground transition group-hover:text-primary">
+                                <h2
+                                    class="text-xl leading-snug font-semibold text-foreground transition group-hover:text-primary"
+                                >
                                     {{ article.title }}
                                 </h2>
                             </Link>
@@ -134,9 +147,11 @@ function formatDate(date: string | null): string {
                                 {{ article.excerpt }}
                             </p>
 
-                            <div class="mt-auto flex items-center justify-between pt-6">
+                            <div
+                                class="mt-auto flex items-center justify-between pt-6"
+                            >
                                 <span class="text-xs text-muted-foreground">
-                                    {{ article.author?.name || "Author" }}
+                                    {{ article.author?.name || 'Author' }}
                                 </span>
 
                                 <Link
