@@ -50,4 +50,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'is_admin' => 'boolean',
         ];
     }
+
+    public function articles(): HasMany
+{
+    return $this->hasMany(Article::class);
+}
 }
