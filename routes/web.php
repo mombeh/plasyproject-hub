@@ -8,8 +8,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
-Route::inertia('/', 'Welcome')->name('home');
+
+Route::get('/', HomeController::class)->name('home');
 Route::inertia('/about', 'About')->name('about');
 Route::inertia('/portfolio', 'Portfolio')->name('portfolio');
 Route::inertia('/learn', 'Learn')->name('learn');

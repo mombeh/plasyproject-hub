@@ -22,6 +22,7 @@ const navigation = [
     { label: "About", href: "/about" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Learn", href: "/learn" },
+    { label: "Blog", href: "/blog" },
     { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },
 ];
