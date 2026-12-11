@@ -81,14 +81,14 @@ const quickLinks = [
         href: "/contact",
         action: "View contact page",
         icon: Mail,
-    },    {
+    },
+    {
         title: "Blog Management",
         description: "Create, edit, publish, and manage articles.",
         href: "/dashboard/blog",
         action: "Manage articles",
         icon: Newspaper,
     },
-
 ];
 
 const search = ref("");

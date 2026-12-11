@@ -1,105 +1,105 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 const learningAreas = [
     {
-        number: '01',
-        category: 'PROJECT MANAGEMENT',
-        title: 'Project Management Fundamentals',
+        number: "01",
+        category: "PROJECT MANAGEMENT",
+        title: "Project Management Fundamentals",
         description:
-            'Understand what projects are, the project life cycle, the project manager’s role, and how to manage stakeholders.',
+            "Understand what projects are, the project life cycle, the project manager’s role, and how to manage stakeholders.",
         topics: [
-            'Project initiation',
-            'Needs analysis',
-            'Scope definition',
-            'Stakeholder management',
+            "Project initiation",
+            "Needs analysis",
+            "Scope definition",
+            "Stakeholder management",
         ],
     },
     {
-        number: '02',
-        category: 'PLANNING & CONTROL',
-        title: 'Planning, Scheduling & Monitoring',
+        number: "02",
+        category: "PLANNING & CONTROL",
+        title: "Planning, Scheduling & Monitoring",
         description:
-            'Learn how to turn project objectives into structured activities, timelines, budgets, and manageable work.',
+            "Learn how to turn project objectives into structured activities, timelines, budgets, and manageable work.",
         topics: [
-            'Work Breakdown Structure',
-            'Scheduling',
-            'Resource allocation',
-            'Budgeting and risk management',
+            "Work Breakdown Structure",
+            "Scheduling",
+            "Resource allocation",
+            "Budgeting and risk management",
         ],
     },
     {
-        number: '03',
-        category: 'COMPUTER BASICS',
-        title: 'Computer Fundamentals & Networking',
+        number: "03",
+        category: "COMPUTER BASICS",
+        title: "Computer Fundamentals & Networking",
         description:
-            'Build a foundation in computer use, digital concepts, and the basics of how computer networks connect.',
+            "Build a foundation in computer use, digital concepts, and the basics of how computer networks connect.",
         topics: [
-            'Computer fundamentals',
-            'Hardware and software',
-            'PAN, LAN, MAN and WAN',
-            'Internet basics',
+            "Computer fundamentals",
+            "Hardware and software",
+            "PAN, LAN, MAN and WAN",
+            "Internet basics",
         ],
     },
     {
-        number: '04',
-        category: 'WEB TECHNOLOGY',
-        title: 'Webmaster Basics',
+        number: "04",
+        category: "WEB TECHNOLOGY",
+        title: "Webmaster Basics",
         description:
-            'Explore the fundamentals of websites, website management, and the responsibilities involved in maintaining a web presence.',
+            "Explore the fundamentals of websites, website management, and the responsibilities involved in maintaining a web presence.",
         topics: [
-            'How websites work',
-            'Domains and hosting',
-            'Website management',
-            'Basic web concepts',
+            "How websites work",
+            "Domains and hosting",
+            "Website management",
+            "Basic web concepts",
         ],
     },
     {
-        number: '05',
-        category: 'DIGITAL PRODUCTIVITY',
-        title: 'Google Workspace',
+        number: "05",
+        category: "DIGITAL PRODUCTIVITY",
+        title: "Google Workspace",
         description:
-            'Use everyday digital tools to organize information, collaborate, communicate, and manage documents.',
+            "Use everyday digital tools to organize information, collaborate, communicate, and manage documents.",
         topics: [
-            'Google Docs',
-            'Google Sheets',
-            'Google Drive',
-            'Google Calendar',
+            "Google Docs",
+            "Google Sheets",
+            "Google Drive",
+            "Google Calendar",
         ],
     },
     {
-        number: '06',
-        category: 'WORKFLOW TOOLS',
-        title: 'Trello & Canva',
+        number: "06",
+        category: "WORKFLOW TOOLS",
+        title: "Trello & Canva",
         description:
-            'Discover practical tools for organizing tasks, tracking work, and creating clear visual communication materials.',
+            "Discover practical tools for organizing tasks, tracking work, and creating clear visual communication materials.",
         topics: [
-            'Trello boards and cards',
-            'Task organization',
-            'Canva fundamentals',
-            'Visual communication',
+            "Trello boards and cards",
+            "Task organization",
+            "Canva fundamentals",
+            "Visual communication",
         ],
     },
 ];
 
 const learningApproach = [
     {
-        number: '01',
-        title: 'Understand',
-        description: 'Start with the concepts and the reason they matter.',
+        number: "01",
+        title: "Understand",
+        description: "Start with the concepts and the reason they matter.",
     },
     {
-        number: '02',
-        title: 'Apply',
+        number: "02",
+        title: "Apply",
         description:
-            'Connect what you learn to practical examples and activities.',
+            "Connect what you learn to practical examples and activities.",
     },
     {
-        number: '03',
-        title: 'Improve',
+        number: "03",
+        title: "Improve",
         description:
-            'Build confidence through practice and continuous learning.',
+            "Build confidence through practice and continuous learning.",
     },
 ];
 </script>

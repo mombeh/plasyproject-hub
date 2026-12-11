@@ -1,47 +1,47 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 const projects = [
     {
-        number: '01',
-        category: 'Planning & Performance Tracking',
-        title: 'Weekly Master Task Tracker & Executive Dashboard System',
+        number: "01",
+        category: "Planning & Performance Tracking",
+        title: "Weekly Master Task Tracker & Executive Dashboard System",
         context:
-            'Coordinating the work of more than 10 staff members and interns requires a clear way to organize tasks and monitor progress.',
-        action: 'Developed a weekly master task-tracking and executive dashboard approach to make responsibilities and ongoing work easier to follow.',
-        result: 'A centralized view of assigned tasks and progress, supporting clearer coordination and visibility.',
-        tags: ['Task Tracking', 'Coordination', 'Reporting'],
+            "Coordinating the work of more than 10 staff members and interns requires a clear way to organize tasks and monitor progress.",
+        action: "Developed a weekly master task-tracking and executive dashboard approach to make responsibilities and ongoing work easier to follow.",
+        result: "A centralized view of assigned tasks and progress, supporting clearer coordination and visibility.",
+        tags: ["Task Tracking", "Coordination", "Reporting"],
     },
     {
-        number: '02',
-        category: 'Operations & Process Management',
-        title: 'SOPs, Center Handbook & Attendance Control Workflows',
+        number: "02",
+        category: "Operations & Process Management",
+        title: "SOPs, Center Handbook & Attendance Control Workflows",
         context:
-            'Training-center operations need consistent procedures, clear guidance, and organized attendance processes.',
-        action: 'Worked on Standard Operating Procedures, a center handbook, and attendance-control workflows.',
-        result: 'Documented procedures and structured workflows to support more consistent day-to-day operations.',
-        tags: ['SOPs', 'Documentation', 'Attendance'],
+            "Training-center operations need consistent procedures, clear guidance, and organized attendance processes.",
+        action: "Worked on Standard Operating Procedures, a center handbook, and attendance-control workflows.",
+        result: "Documented procedures and structured workflows to support more consistent day-to-day operations.",
+        tags: ["SOPs", "Documentation", "Attendance"],
     },
     {
-        number: '03',
-        category: 'Event Planning & Coordination',
-        title: 'Open Door Day & Hybrid Knowledge-Sharing Event',
+        number: "03",
+        category: "Event Planning & Coordination",
+        title: "Open Door Day & Hybrid Knowledge-Sharing Event",
         context:
-            'An Open Door Day and knowledge-sharing event requires planning and coordination across activities and participants.',
-        action: 'Contributed to the planning and coordination of an Open Door Day and a hybrid knowledge-sharing event.',
-        result: 'Event planning and coordination activities organized around the knowledge-sharing objectives.',
-        tags: ['Event Planning', 'Coordination', 'Communication'],
+            "An Open Door Day and knowledge-sharing event requires planning and coordination across activities and participants.",
+        action: "Contributed to the planning and coordination of an Open Door Day and a hybrid knowledge-sharing event.",
+        result: "Event planning and coordination activities organized around the knowledge-sharing objectives.",
+        tags: ["Event Planning", "Coordination", "Communication"],
     },
     {
-        number: '04',
-        category: 'Telecom Operations',
-        title: 'Telecom Operations, Secretariat & Client Follow-Up',
+        number: "04",
+        category: "Telecom Operations",
+        title: "Telecom Operations, Secretariat & Client Follow-Up",
         context:
-            'The work involved project management, secretariat, and sales responsibilities in a telecom business environment.',
-        action: 'Handled responsibilities across project management, secretariat activities, sales, and client follow-up at Stanlo Telecom.',
-        result: 'Supported the organization of operational and client-facing responsibilities.',
-        tags: ['Operations', 'Secretariat', 'Client Follow-Up'],
+            "The work involved project management, secretariat, and sales responsibilities in a telecom business environment.",
+        action: "Handled responsibilities across project management, secretariat activities, sales, and client follow-up at Stanlo Telecom.",
+        result: "Supported the organization of operational and client-facing responsibilities.",
+        tags: ["Operations", "Secretariat", "Client Follow-Up"],
     },
 ];
 </script>
