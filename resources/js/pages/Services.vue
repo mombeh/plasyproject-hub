@@ -1,106 +1,106 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 const individualServices = [
     {
-        number: '01',
-        title: 'CV & Cover Letter Coaching',
+        number: "01",
+        title: "CV & Cover Letter Coaching",
         description:
-            'Get practical guidance on presenting your qualifications, experience, and skills clearly when applying for opportunities.',
+            "Get practical guidance on presenting your qualifications, experience, and skills clearly when applying for opportunities.",
         items: [
-            'CV improvement guidance',
-            'Cover letter preparation',
-            'Professional presentation',
+            "CV improvement guidance",
+            "Cover letter preparation",
+            "Professional presentation",
         ],
     },
     {
-        number: '02',
-        title: 'Project Management Tool Training',
+        number: "02",
+        title: "Project Management Tool Training",
         description:
-            'Develop practical skills in using tools that help organize tasks, track progress, and manage everyday project activities.',
+            "Develop practical skills in using tools that help organize tasks, track progress, and manage everyday project activities.",
         items: [
-            'Task organization',
-            'Project tracking',
-            'Digital productivity tools',
+            "Task organization",
+            "Project tracking",
+            "Digital productivity tools",
         ],
     },
     {
-        number: '03',
-        title: 'Internship Readiness Mentorship',
+        number: "03",
+        title: "Internship Readiness Mentorship",
         description:
-            'Prepare for professional environments by developing workplace awareness, organization, and practical working habits.',
+            "Prepare for professional environments by developing workplace awareness, organization, and practical working habits.",
         items: [
-            'Workplace readiness',
-            'Professional communication',
-            'Task management',
+            "Workplace readiness",
+            "Professional communication",
+            "Task management",
         ],
     },
 ];
 
 const organizationalServices = [
     {
-        number: '01',
-        title: 'SOP Design & Documentation',
+        number: "01",
+        title: "SOP Design & Documentation",
         description:
-            'Structure organizational procedures into clear documentation that supports consistent operations.',
+            "Structure organizational procedures into clear documentation that supports consistent operations.",
         items: [
-            'Standard Operating Procedures',
-            'Process documentation',
-            'Operational guidelines',
+            "Standard Operating Procedures",
+            "Process documentation",
+            "Operational guidelines",
         ],
     },
     {
-        number: '02',
-        title: 'Master Task Trackers',
+        number: "02",
+        title: "Master Task Trackers",
         description:
-            'Set up structured task-tracking systems that help teams organize responsibilities and monitor ongoing work.',
+            "Set up structured task-tracking systems that help teams organize responsibilities and monitor ongoing work.",
         items: [
-            'Task tracking templates',
-            'Responsibility organization',
-            'Progress monitoring',
+            "Task tracking templates",
+            "Responsibility organization",
+            "Progress monitoring",
         ],
     },
     {
-        number: '03',
-        title: 'Training Center Coordination',
+        number: "03",
+        title: "Training Center Coordination",
         description:
-            'Support the organization of training activities, administrative workflows, and day-to-day coordination.',
+            "Support the organization of training activities, administrative workflows, and day-to-day coordination.",
         items: [
-            'Activity coordination',
-            'Administrative workflows',
-            'Attendance organization',
+            "Activity coordination",
+            "Administrative workflows",
+            "Attendance organization",
         ],
     },
     {
-        number: '04',
-        title: 'Digital Workflow Setup',
+        number: "04",
+        title: "Digital Workflow Setup",
         description:
-            'Help vocational centers, schools, and SMEs organize basic digital processes using practical tools.',
+            "Help vocational centers, schools, and SMEs organize basic digital processes using practical tools.",
         items: [
-            'Digital record organization',
-            'Google Workspace setup',
-            'Workflow improvement',
+            "Digital record organization",
+            "Google Workspace setup",
+            "Workflow improvement",
         ],
     },
 ];
 
 const process = [
     {
-        number: '01',
-        title: 'Discuss',
-        description: 'Share your needs, challenges, and objectives.',
+        number: "01",
+        title: "Discuss",
+        description: "Share your needs, challenges, and objectives.",
     },
     {
-        number: '02',
-        title: 'Understand',
+        number: "02",
+        title: "Understand",
         description:
-            'Identify the support or service that fits your situation.',
+            "Identify the support or service that fits your situation.",
     },
     {
-        number: '03',
-        title: 'Plan',
-        description: 'Agree on the scope and practical next steps.',
+        number: "03",
+        title: "Plan",
+        description: "Agree on the scope and practical next steps.",
     },
 ];
 </script>
