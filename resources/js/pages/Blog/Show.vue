@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import ArticleContent from '@/components/ArticleContent.vue';
 import PublicNavigation from '@/components/PublicNavigation.vue';
@@ -39,45 +38,51 @@ function formatDate(date: string | null): string {
         <main>
             <article>
                 <!-- Article heading -->
-                <header class="px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-20">
+                <header class="px-6 pt-12 pb-12 lg:px-10 lg:pt-20 lg:pb-16">
                     <div class="mx-auto max-w-4xl">
                         <Link
                             href="/blog"
-                            class="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#697386] transition hover:text-[#B18A45]"
+                            class="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#17233B]/60 transition hover:text-[#B18A45]"
                         >
                             <span aria-hidden="true">←</span>
                             Back to all articles
                         </Link>
 
-                        <div class="mb-6 flex flex-wrap items-center gap-3 text-xs">
+                        <div
+                            class="mb-6 flex flex-wrap items-center gap-3 text-xs"
+                        >
                             <span
                                 v-if="article.category"
-                                class="rounded-full bg-[#B18A45]/10 px-4 py-2 font-bold uppercase tracking-wider text-[#9A7133]"
+                                class="rounded-full bg-[#F4F0E7] px-4 py-2 text-xs font-semibold text-[#8B6B32]"
                             >
                                 {{ article.category }}
                             </span>
 
-                            <span class="text-[#697386]">
+                            <span class="text-[#17233B]/60">
                                 {{ formatDate(article.published_at) }}
                             </span>
 
                             <span
                                 v-if="article.author"
-                                class="text-[#697386]"
+                                class="text-[#17233B]/60"
                             >
                                 By {{ article.author.name }}
                             </span>
                         </div>
 
-                        <div class="mb-7 h-1 w-14 rounded-full bg-[#B18A45]"></div>
+                        <div
+                            class="mb-7 h-1 w-14 rounded-full bg-[#B18A45]"
+                        ></div>
 
-                        <h1 class="text-3xl font-bold leading-tight tracking-tight text-[#17233B] sm:text-5xl lg:text-6xl">
+                        <h1
+                            class="text-4xl leading-tight font-bold md:text-6xl"
+                        >
                             {{ article.title }}
                         </h1>
 
                         <p
                             v-if="article.excerpt"
-                            class="mt-7 max-w-3xl text-base leading-8 text-[#697386] sm:text-xl"
+                            class="mt-7 max-w-3xl text-lg leading-8 text-[#17233B]/70"
                         >
                             {{ article.excerpt }}
                         </p>
@@ -87,7 +92,7 @@ function formatDate(date: string | null): string {
                 <!-- Cover image -->
                 <div
                     v-if="article.cover_image"
-                    class="px-5 pb-12 sm:px-8 sm:pb-16"
+                    class="px-6 pb-12 lg:px-10 lg:pb-16"
                 >
                     <img
                         :src="article.cover_image"
@@ -97,10 +102,12 @@ function formatDate(date: string | null): string {
                 </div>
 
                 <!-- Article body -->
-                <section class="px-5 pb-20 sm:px-8 sm:pb-28">
+                <section class="px-6 pb-20 lg:px-10 lg:pb-28">
                     <div class="mx-auto max-w-3xl">
                         <div class="mb-10 border-b border-[#17233B]/10 pb-6">
-                            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#B18A45]">
+                            <p
+                                class="text-sm font-semibold tracking-[0.2em] text-[#B18A45] uppercase"
+                            >
                                 PlasyProject Hub · Insights
                             </p>
                         </div>
@@ -111,23 +118,28 @@ function formatDate(date: string | null): string {
             </article>
 
             <!-- More articles -->
-            <section class="border-t border-white/10 bg-[#17233B] px-5 py-16 text-center sm:px-8 sm:py-20">
-                <div class="mx-auto max-w-2xl">
-                    <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#D6B875]">
+            <section class="bg-[#F0EDE5] px-6 py-20 text-center lg:px-10">
+                <div class="mx-auto max-w-4xl">
+                    <p
+                        class="text-sm font-semibold tracking-[0.2em] text-[#B18A45] uppercase"
+                    >
                         Keep exploring
                     </p>
 
-                    <h2 class="text-3xl font-bold text-white sm:text-4xl">
+                    <h2 class="mt-4 text-3xl font-bold md:text-4xl">
                         More ideas. More perspectives.
                     </h2>
 
-                    <p class="mt-5 text-sm leading-7 text-white/70 sm:text-base">
-                        Discover more articles, experiences and insights from PlasyProject Hub.
+                    <p
+                        class="mx-auto mt-5 max-w-2xl leading-8 text-[#17233B]/70"
+                    >
+                        Discover more articles, experiences and insights from
+                        PlasyProject Hub.
                     </p>
 
                     <Link
                         href="/blog"
-                        class="mt-8 inline-flex items-center gap-2 rounded-full bg-[#B18A45] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#C49A51]"
+                        class="mt-8 inline-flex items-center gap-2 rounded-full bg-[#17233B] px-8 py-4 font-semibold text-white transition hover:bg-[#B18A45]"
                     >
                         Explore all articles
                         <span aria-hidden="true">→</span>
@@ -136,14 +148,16 @@ function formatDate(date: string | null): string {
             </section>
         </main>
 
-        <footer class="bg-white px-6 py-8">
-            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-                <p class="text-sm font-bold text-[#17233B]">
-                    Plasy<span class="text-[#B18A45]">Project</span> Hub
+        <footer class="bg-[#17233B] px-6 py-8 text-white/70 lg:px-10">
+            <div
+                class="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm md:flex-row"
+            >
+                <p>
+                    © {{ new Date().getFullYear() }} PlasyProject Hub. All
+                    rights reserved.
                 </p>
-
-                <p class="text-xs text-[#697386]">
-                    Ideas, learning and growth.
+                <p>
+                    Structured Operations. Clear Delivery. Measurable Results.
                 </p>
             </div>
         </footer>
