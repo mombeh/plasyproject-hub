@@ -1,44 +1,60 @@
-
 <script setup lang="ts">
-import { ref } from "vue";
-import { Head, Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft, Save, Send } from "@lucide/vue";
-import type { JSONContent } from "@tiptap/core";
-import ArticleEditor from "@/components/ArticleEditor.vue";
+import { ref } from 'vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft, Save, Send, X, Image as ImageIcon } from '@lucide/vue';
+import type { JSONContent } from '@tiptap/core';
+import ArticleEditor from '@/components/ArticleEditor.vue';
 
-const tagsInput = ref("");
+const tagsInput = ref('');
 
 const form = useForm<{
     title: string;
     slug: string;
     excerpt: string;
-    cover_image: string;
+    cover_image: File | null;
     category: string;
     tags: string[];
     content: JSONContent;
-    status: "draft" | "published";
+    status: 'draft' | 'published';
 }>({
-    title: "",
-    slug: "",
-    excerpt: "",
-    cover_image: "",
-    category: "",
+    title: '',
+    slug: '',
+    excerpt: '',
+    cover_image: null,
+    category: '',
     tags: [],
     content: {
-        type: "doc",
-        content: [{ type: "paragraph" }],
+        type: 'doc',
+        content: [{ type: 'paragraph' }],
     },
-    status: "draft",
+    status: 'draft',
 });
 
-function submit(status: "draft" | "published") {
+const coverImagePreview = ref<string | null>(null);
+
+function handleCoverImageChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+        form.cover_image = input.files[0];
+        coverImagePreview.value = URL.createObjectURL(input.files[0]);
+    }
+}
+
+function removeCoverImage() {
+    form.cover_image = null;
+    coverImagePreview.value = null;
+}
+
+function submit(status: 'draft' | 'published') {
     form.status = status;
     form.tags = tagsInput.value
-        .split(",")
+        .split(',')
         .map((tag) => tag.trim())
         .filter(Boolean);
 
-    form.post("/dashboard/blog");
+    form.post('/dashboard/blog', {
+        forceFormData: true,
+    });
 }
 </script>
 
@@ -63,18 +79,20 @@ function submit(status: "draft" | "published") {
             </p>
         </div>
 
-        <form
-            @submit.prevent="submit('draft')"
-            class="space-y-6"
-        >
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6">
+        <form @submit.prevent="submit('draft')" class="space-y-6">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6"
+            >
                 <h2 class="mb-5 font-semibold text-foreground">
                     Article information
                 </h2>
 
                 <div class="space-y-5">
                     <div>
-                        <label for="title" class="mb-2 block text-sm font-medium">
+                        <label
+                            for="title"
+                            class="mb-2 block text-sm font-medium"
+                        >
                             Article title *
                         </label>
                         <input
@@ -86,13 +104,19 @@ function submit(status: "draft" | "published") {
                             placeholder="Enter your article title"
                             class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                         />
-                        <p v-if="form.errors.title" class="mt-1 text-sm text-destructive">
+                        <p
+                            v-if="form.errors.title"
+                            class="mt-1 text-sm text-destructive"
+                        >
                             {{ form.errors.title }}
                         </p>
                     </div>
 
                     <div>
-                        <label for="slug" class="mb-2 block text-sm font-medium">
+                        <label
+                            for="slug"
+                            class="mb-2 block text-sm font-medium"
+                        >
                             URL slug
                         </label>
                         <input
@@ -104,15 +128,22 @@ function submit(status: "draft" | "published") {
                             class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                         />
                         <p class="mt-1 text-xs text-muted-foreground">
-                            Used in the article URL. Leave blank to generate it from the title.
+                            Used in the article URL. Leave blank to generate it
+                            from the title.
                         </p>
-                        <p v-if="form.errors.slug" class="mt-1 text-sm text-destructive">
+                        <p
+                            v-if="form.errors.slug"
+                            class="mt-1 text-sm text-destructive"
+                        >
                             {{ form.errors.slug }}
                         </p>
                     </div>
 
                     <div>
-                        <label for="excerpt" class="mb-2 block text-sm font-medium">
+                        <label
+                            for="excerpt"
+                            class="mb-2 block text-sm font-medium"
+                        >
                             Short description
                         </label>
                         <textarea
@@ -123,14 +154,20 @@ function submit(status: "draft" | "published") {
                             placeholder="Write a short introduction to the article..."
                             class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                         />
-                        <p v-if="form.errors.excerpt" class="mt-1 text-sm text-destructive">
+                        <p
+                            v-if="form.errors.excerpt"
+                            class="mt-1 text-sm text-destructive"
+                        >
                             {{ form.errors.excerpt }}
                         </p>
                     </div>
 
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
-                            <label for="category" class="mb-2 block text-sm font-medium">
+                            <label
+                                for="category"
+                                class="mb-2 block text-sm font-medium"
+                            >
                                 Category
                             </label>
                             <input
@@ -141,13 +178,19 @@ function submit(status: "draft" | "published") {
                                 placeholder="e.g. Technology"
                                 class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                             />
-                            <p v-if="form.errors.category" class="mt-1 text-sm text-destructive">
+                            <p
+                                v-if="form.errors.category"
+                                class="mt-1 text-sm text-destructive"
+                            >
                                 {{ form.errors.category }}
                             </p>
                         </div>
 
                         <div>
-                            <label for="tags" class="mb-2 block text-sm font-medium">
+                            <label
+                                for="tags"
+                                class="mb-2 block text-sm font-medium"
+                            >
                                 Tags
                             </label>
                             <input
@@ -160,35 +203,84 @@ function submit(status: "draft" | "published") {
                             <p class="mt-1 text-xs text-muted-foreground">
                                 Separate tags with commas. Maximum 10 tags.
                             </p>
-                            <p v-if="form.errors.tags" class="mt-1 text-sm text-destructive">
+                            <p
+                                v-if="form.errors.tags"
+                                class="mt-1 text-sm text-destructive"
+                            >
                                 {{ form.errors.tags }}
                             </p>
                         </div>
                     </div>
 
                     <div>
-                        <label for="cover_image" class="mb-2 block text-sm font-medium">
-                            Cover image URL
+                        <label
+                            for="cover_image"
+                            class="mb-2 block text-sm font-medium"
+                        >
+                            Cover image
                         </label>
-                        <input
-                            id="cover_image"
-                            v-model="form.cover_image"
-                            type="url"
-                            maxlength="2048"
-                            placeholder="https://example.com/image.jpg"
-                            class="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                        />
-                        <p class="mt-1 text-xs text-muted-foreground">
-                            Provide a publicly accessible image URL.
-                        </p>
-                        <p v-if="form.errors.cover_image" class="mt-1 text-sm text-destructive">
-                            {{ form.errors.cover_image }}
-                        </p>
+                        <div class="space-y-3">
+                            <div
+                                v-if="coverImagePreview"
+                                class="relative aspect-video overflow-hidden rounded-lg bg-muted"
+                            >
+                                <img
+                                    :src="coverImagePreview"
+                                    alt="Cover image preview"
+                                    class="h-full w-full object-cover"
+                                />
+                                <button
+                                    type="button"
+                                    @click="removeCoverImage"
+                                    class="absolute top-2 right-2 rounded-full bg-black/50 p-1 text-white transition hover:bg-black/70"
+                                    aria-label="Remove cover image"
+                                >
+                                    <X class="size-4" />
+                                </button>
+                            </div>
+
+                            <label
+                                v-else
+                                for="cover_image"
+                                class="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-border bg-muted/50 px-6 py-8 text-center transition hover:border-primary hover:bg-primary/5"
+                            >
+                                <ImageIcon
+                                    class="size-8 text-muted-foreground"
+                                />
+                                <div>
+                                    <p
+                                        class="text-sm font-medium text-foreground"
+                                    >
+                                        Click to upload or drag and drop
+                                    </p>
+                                    <p class="text-xs text-muted-foreground">
+                                        PNG, JPG, GIF up to 2MB
+                                    </p>
+                                </div>
+                                <input
+                                    id="cover_image"
+                                    type="file"
+                                    accept="image/*"
+                                    @change="handleCoverImageChange"
+                                    class="sr-only"
+                                    :disabled="form.processing"
+                                />
+                            </label>
+
+                            <p
+                                v-if="form.errors.cover_image"
+                                class="text-sm text-destructive"
+                            >
+                                {{ form.errors.cover_image }}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6"
+            >
                 <div class="mb-5">
                     <h2 class="font-semibold text-foreground">
                         Article content *
@@ -200,12 +292,17 @@ function submit(status: "draft" | "published") {
 
                 <ArticleEditor v-model="form.content" />
 
-                <p v-if="form.errors.content" class="mt-2 text-sm text-destructive">
+                <p
+                    v-if="form.errors.content"
+                    class="mt-2 text-sm text-destructive"
+                >
                     {{ form.errors.content }}
                 </p>
             </div>
 
-            <div class="flex flex-col-reverse justify-between gap-3 sm:flex-row sm:items-center">
+            <div
+                class="flex flex-col-reverse justify-between gap-3 sm:flex-row sm:items-center"
+            >
                 <Link
                     href="/dashboard/blog"
                     class="inline-flex items-center justify-center rounded-lg border border-sidebar-border px-4 py-2.5 text-sm font-medium transition hover:bg-muted"
