@@ -20,7 +20,7 @@ class StoreArticleRequest extends FormRequest
             'title' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:200', 'unique:articles,slug'],
             'excerpt' => ['nullable', 'string', 'max:1000'],
-            'cover_image' => ['nullable', 'string', 'max:2048'],
+            'cover_image' => ['nullable', 'file', 'image', 'max:2048'],
             'content' => ['required', 'array'],
             'content.type' => ['required', Rule::in(['doc'])],
             'content.content' => ['nullable', 'array'],

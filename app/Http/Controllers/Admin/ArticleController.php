@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\StoreArticleRequest;
 use App\Http\Requests\Admin\UpdateArticleRequest;
 use App\Models\Article;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -42,6 +43,10 @@ class ArticleController extends Controller
             ? ($data['published_at'] ?? now())
             : null;
 
+        if ($request->hasFile('cover_image')) {
+            $data['cover_image'] = $request->file('cover_image')->store('articles', 'public');
+        }
+
         Article::create($data);
 
         return redirect()
@@ -71,6 +76,14 @@ class ArticleController extends Controller
             ? ($data['published_at'] ?? $article->published_at ?? now())
             : null;
 
+        if ($request->hasFile('cover_image')) {
+            // Delete old image if exists
+            if ($article->cover_image && Storage::disk('public')->exists($article->cover_image)) {
+                Storage::disk('public')->delete($article->cover_image);
+            }
+            $data['cover_image'] = $request->file('cover_image')->store('articles', 'public');
+        }
+
         $article->update($data);
 
         return redirect()
@@ -80,6 +93,11 @@ class ArticleController extends Controller
 
     public function destroy(Article $article): RedirectResponse
     {
+        // Delete cover image if exists
+        if ($article->cover_image && Storage::disk('public')->exists($article->cover_image)) {
+            Storage::disk('public')->delete($article->cover_image);
+        }
+
         $article->delete();
 
         return back()->with('success', 'Article deleted successfully.');
