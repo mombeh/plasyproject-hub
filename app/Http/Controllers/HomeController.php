@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Project;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -26,8 +27,38 @@ class HomeController extends Controller
                 'published_at',
             ]);
 
+        $featuredProjects = Project::query()
+            ->published()
+            ->where('is_featured', true)
+            ->latest('published_at')
+            ->limit(4)
+            ->get([
+                'id',
+                'title',
+                'slug',
+                'excerpt',
+                'description',
+                'category',
+            ]);
+
+        if ($featuredProjects->isEmpty()) {
+            $featuredProjects = Project::query()
+                ->published()
+                ->latest('published_at')
+                ->limit(4)
+                ->get([
+                    'id',
+                    'title',
+                    'slug',
+                    'excerpt',
+                    'description',
+                    'category',
+                ]);
+        }
+
         return Inertia::render('Welcome', [
             'latestArticles' => $articles,
+            'featuredProjects' => $featuredProjects,
         ]);
     }
 }

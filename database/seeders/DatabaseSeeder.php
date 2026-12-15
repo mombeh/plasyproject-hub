@@ -37,5 +37,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $user->forceFill(['is_admin' => true])->save();
+
+        $this->call(ProjectSeeder::class);
     }
 }

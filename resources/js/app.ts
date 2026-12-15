@@ -1,33 +1,36 @@
-import { createInertiaApp } from "@inertiajs/vue3";
-import { initializeTheme } from "@/composables/useAppearance";
-import AppLayout from "@/layouts/AppLayout.vue";
-import AuthLayout from "@/layouts/AuthLayout.vue";
-import SettingsLayout from "@/layouts/settings/Layout.vue";
-import { initializeFlashToast } from "@/lib/flashToast";
+import { createInertiaApp } from '@inertiajs/vue3';
+import { initializeTheme } from '@/composables/useAppearance';
+import AppLayout from '@/layouts/AppLayout.vue';
+import AuthLayout from '@/layouts/AuthLayout.vue';
+import SettingsLayout from '@/layouts/settings/Layout.vue';
+import { initializeFlashToast } from '@/lib/flashToast';
 
-const appName = import.meta.env.VITE_APP_NAME || "Laravel";
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
             case [
-                "Welcome",
-                "About",
-                "Portfolio",
-                "Learn",
-                "Services",
-                "Contact",
+                'Welcome',
+                'About',
+                'Portfolio',
+                'Learn',
+                'Services',
+                'Contact',
             ].includes(name):
                 return null;
 
-            case name.startsWith("Blog/"):
+            case name.startsWith('Blog/'):
                 return null;
 
-            case name.startsWith("auth/"):
+            case name.startsWith('Portfolio/'):
+                return null;
+
+            case name.startsWith('auth/'):
                 return AuthLayout;
 
-            case name.startsWith("settings/"):
+            case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
 
             default:
@@ -35,7 +38,7 @@ void createInertiaApp({
         }
     },
     withApp: (app) => {
-        app.directive("focus", {
+        app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
                 if (shouldFocus.value !== false) {
                     el.focus();
@@ -44,7 +47,7 @@ void createInertiaApp({
         });
     },
     progress: {
-        color: "#4B5563",
+        color: '#4B5563',
     },
 });
 
