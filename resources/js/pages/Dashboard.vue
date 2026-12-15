@@ -4,7 +4,6 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { dashboard } from '@/routes';
 import {
     BookOpen,
-    BriefcaseBusiness,
     Globe,
     Mail,
     ArrowUpRight,
@@ -84,8 +83,8 @@ const quickLinks = [
         icon: Newspaper,
     },
     {
-        title: 'Portfolio Management',
-        description: 'Create, edit, publish, and showcase portfolio projects.',
+        title: 'Portfolio',
+        description: 'Create, edit, publish, and manage portfolio projects.',
         href: '/dashboard/portfolio',
         action: 'Manage projects',
         icon: FolderKanban,

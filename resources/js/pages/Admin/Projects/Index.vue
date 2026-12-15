@@ -107,7 +107,7 @@ function toggleFeatured(project: Project) {
         >
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-foreground">
-                    Portfolio Management
+                    Portfolio
                 </h1>
                 <p class="mt-1 text-sm text-muted-foreground">
                     Create, edit, publish and manage portfolio projects.
