@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import PublicNavigation from "@/components/PublicNavigation.vue";
-import { Head, Link } from "@inertiajs/vue3";
-import { login } from "@/routes";
+import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link } from '@inertiajs/vue3';
+import { login } from '@/routes';
 
 interface LatestArticle {
     id: number;
@@ -13,97 +13,76 @@ interface LatestArticle {
     published_at: string;
 }
 
+interface PortfolioProject {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    description: string | null;
+    category: string | null;
+}
+
 defineProps<{
     latestArticles: LatestArticle[];
+    portfolioProjects: PortfolioProject[];
 }>();
 
 const navigation = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Portfolio", href: "#portfolio" },
-    { label: "Learn", href: "#learn" },
-    { label: "Services", href: "#services" },
-    { label: "Contact", href: "#contact" },
-];
-
-const projects = [
-    {
-        number: "01",
-        category: "Operations & Coordination",
-        title: "Weekly Master Task Tracker & Executive Dashboard",
-        description:
-            "A structured task-tracking and reporting workflow designed to coordinate staff and interns.",
-    },
-    {
-        number: "02",
-        category: "Process Documentation",
-        title: "SOPs, Center Handbook & Attendance Control",
-        description:
-            "Organized operational documentation and attendance-control workflows for a training center.",
-    },
-    {
-        number: "03",
-        category: "Event Management",
-        title: "Open Door Day & Knowledge-Sharing Event",
-        description:
-            "Planning and coordination of an event combining in-person and online participation.",
-    },
-    {
-        number: "04",
-        category: "Telecom Operations",
-        title: "Secretariat & Client Follow-Up Management",
-        description:
-            "Administrative coordination, sales support and client follow-up in a telecom environment.",
-    },
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'Learn', href: '#learn' },
+    { label: 'Services', href: '#services' },
+    { label: 'Contact', href: '#contact' },
 ];
 
 const learningTopics = [
     {
-        number: "01",
-        title: "Project Management",
+        number: '01',
+        title: 'Project Management',
         description:
-            "Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.",
+            'Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.',
     },
     {
-        number: "02",
-        title: "Computer Fundamentals",
+        number: '02',
+        title: 'Computer Fundamentals',
         description:
-            "Build confidence with computer basics, digital concepts and everyday computer operations.",
+            'Build confidence with computer basics, digital concepts and everyday computer operations.',
     },
     {
-        number: "03",
-        title: "Digital Productivity",
+        number: '03',
+        title: 'Digital Productivity',
         description:
-            "Explore Google Workspace, Trello, Canva and practical workplace productivity tools.",
+            'Explore Google Workspace, Trello, Canva and practical workplace productivity tools.',
     },
     {
-        number: "04",
-        title: "Networks & Webmaster Basics",
+        number: '04',
+        title: 'Networks & Webmaster Basics',
         description:
-            "Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.",
+            'Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.',
     },
 ];
 
 const services = [
     {
-        title: "Career Coaching",
+        title: 'Career Coaching',
         description:
-            "Practical CV, cover letter and internship-readiness guidance.",
+            'Practical CV, cover letter and internship-readiness guidance.',
     },
     {
-        title: "Project Management Training",
+        title: 'Project Management Training',
         description:
-            "Learn practical project management concepts and tools through guided sessions.",
+            'Learn practical project management concepts and tools through guided sessions.',
     },
     {
-        title: "Consulting & Operations",
+        title: 'Consulting & Operations',
         description:
-            "Support with SOPs, task trackers, coordination and operational workflows.",
+            'Support with SOPs, task trackers, coordination and operational workflows.',
     },
     {
-        title: "Mentorship",
+        title: 'Mentorship',
         description:
-            "One-on-one guidance to develop practical skills and professional confidence.",
+            'One-on-one guidance to develop practical skills and professional confidence.',
     },
 ];
 </script>
@@ -330,40 +309,85 @@ const services = [
                             </p>
                         </div>
                         <span class="text-sm font-medium text-[#697386]">
-                            04 Featured Case Studies
+                            {{
+                                String(portfolioProjects.length).padStart(
+                                    2,
+                                    '0',
+                                )
+                            }}
+                            Case Studies
                         </span>
                     </div>
 
-                    <div class="mt-12 grid gap-5 md:grid-cols-2">
+                    <div
+                        v-if="portfolioProjects.length"
+                        class="mt-12 grid gap-5 md:grid-cols-2"
+                    >
                         <article
-                            v-for="project in projects"
-                            :key="project.number"
+                            v-for="(project, index) in portfolioProjects"
+                            :key="project.id"
                             class="group rounded-2xl border border-[#17243A]/10 bg-[#FAF9F6] p-7 transition hover:-translate-y-1 hover:border-[#B58A45]/60 hover:shadow-lg sm:p-9"
                         >
-                            <div class="flex items-center justify-between">
-                                <span
-                                    class="text-sm font-semibold text-[#B58A45]"
-                                >
-                                    {{ project.number }}
-                                </span>
-                                <span
-                                    class="rounded-full bg-[#17243A]/5 px-3 py-1.5 text-xs text-[#596579]"
-                                >
-                                    {{ project.category }}
-                                </span>
-                            </div>
-                            <h3 class="mt-8 text-xl leading-snug font-semibold">
-                                {{ project.title }}
-                            </h3>
-                            <p class="mt-4 text-sm leading-7 text-[#697386]">
-                                {{ project.description }}
-                            </p>
-                            <span
-                                class="mt-7 inline-block text-sm font-semibold text-[#17243A] transition group-hover:text-[#B58A45]"
+                            <Link
+                                :href="`/portfolio/${project.slug}`"
+                                class="block"
                             >
-                                Case study preview →
-                            </span>
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class="text-sm font-semibold text-[#B58A45]"
+                                    >
+                                        {{ String(index + 1).padStart(2, '0') }}
+                                    </span>
+                                    <span
+                                        v-if="project.category"
+                                        class="rounded-full bg-[#17243A]/5 px-3 py-1.5 text-xs text-[#596579]"
+                                    >
+                                        {{ project.category }}
+                                    </span>
+                                </div>
+                                <h3
+                                    class="mt-8 text-xl leading-snug font-semibold"
+                                >
+                                    {{ project.title }}
+                                </h3>
+                                <p
+                                    class="mt-4 line-clamp-3 text-sm leading-7 text-[#697386]"
+                                >
+                                    {{
+                                        project.excerpt ??
+                                        project.description ??
+                                        ''
+                                    }}
+                                </p>
+                                <span
+                                    class="mt-7 inline-block text-sm font-semibold text-[#17243A] transition group-hover:text-[#B58A45]"
+                                >
+                                    Case study preview →
+                                </span>
+                            </Link>
                         </article>
+                    </div>
+
+                    <div
+                        v-else
+                        class="mt-12 rounded-2xl border border-dashed border-[#D8D3C8] py-12 text-center"
+                    >
+                        <p class="text-[#697386]">
+                            Portfolio projects are coming soon. Check back
+                            later.
+                        </p>
+                    </div>
+
+                    <div
+                        v-if="portfolioProjects.length"
+                        class="mt-10 text-center"
+                    >
+                        <Link
+                            href="/portfolio"
+                            class="inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
+                        >
+                            View the complete portfolio →
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -417,7 +441,7 @@ const services = [
                     >
                         <div>
                             <p
-                                class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B58A45]"
+                                class="mb-3 text-sm font-semibold tracking-[0.2em] text-[#B58A45] uppercase"
                             >
                                 From the Blog
                             </p>
@@ -467,9 +491,9 @@ const services = [
 
                                 <div class="p-6">
                                     <p
-                                        class="mb-3 text-xs font-semibold uppercase tracking-wider text-[#B58A45]"
+                                        class="mb-3 text-xs font-semibold tracking-wider text-[#B58A45] uppercase"
                                     >
-                                        {{ article.category || "Article" }}
+                                        {{ article.category || 'Article' }}
                                     </p>
 
                                     <h3
@@ -492,10 +516,10 @@ const services = [
                                         {{
                                             new Date(
                                                 article.published_at,
-                                            ).toLocaleDateString("en-US", {
-                                                month: "long",
-                                                day: "numeric",
-                                                year: "numeric",
+                                            ).toLocaleDateString('en-US', {
+                                                month: 'long',
+                                                day: 'numeric',
+                                                year: 'numeric',
                                             })
                                         }}
                                     </time>

@@ -1,49 +1,27 @@
 <script setup lang="ts">
-import PublicNavigation from "@/components/PublicNavigation.vue";
-import { Head, Link } from "@inertiajs/vue3";
+import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link } from '@inertiajs/vue3';
 
-const projects = [
-    {
-        number: "01",
-        category: "Planning & Performance Tracking",
-        title: "Weekly Master Task Tracker & Executive Dashboard System",
-        context:
-            "Coordinating the work of more than 10 staff members and interns requires a clear way to organize tasks and monitor progress.",
-        action: "Developed a weekly master task-tracking and executive dashboard approach to make responsibilities and ongoing work easier to follow.",
-        result: "A centralized view of assigned tasks and progress, supporting clearer coordination and visibility.",
-        tags: ["Task Tracking", "Coordination", "Reporting"],
-    },
-    {
-        number: "02",
-        category: "Operations & Process Management",
-        title: "SOPs, Center Handbook & Attendance Control Workflows",
-        context:
-            "Training-center operations need consistent procedures, clear guidance, and organized attendance processes.",
-        action: "Worked on Standard Operating Procedures, a center handbook, and attendance-control workflows.",
-        result: "Documented procedures and structured workflows to support more consistent day-to-day operations.",
-        tags: ["SOPs", "Documentation", "Attendance"],
-    },
-    {
-        number: "03",
-        category: "Event Planning & Coordination",
-        title: "Open Door Day & Hybrid Knowledge-Sharing Event",
-        context:
-            "An Open Door Day and knowledge-sharing event requires planning and coordination across activities and participants.",
-        action: "Contributed to the planning and coordination of an Open Door Day and a hybrid knowledge-sharing event.",
-        result: "Event planning and coordination activities organized around the knowledge-sharing objectives.",
-        tags: ["Event Planning", "Coordination", "Communication"],
-    },
-    {
-        number: "04",
-        category: "Telecom Operations",
-        title: "Telecom Operations, Secretariat & Client Follow-Up",
-        context:
-            "The work involved project management, secretariat, and sales responsibilities in a telecom business environment.",
-        action: "Handled responsibilities across project management, secretariat activities, sales, and client follow-up at Stanlo Telecom.",
-        result: "Supported the organization of operational and client-facing responsibilities.",
-        tags: ["Operations", "Secretariat", "Client Follow-Up"],
-    },
-];
+interface Project {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    description: string | null;
+    featured_image: string | null;
+    featured_image_url: string | null;
+    category: string | null;
+    technologies: string[] | null;
+    problem: string | null;
+    approach: string | null;
+    results: string | null;
+    is_featured: boolean;
+    published_at: string | null;
+}
+
+defineProps<{
+    projects: Project[];
+}>();
 </script>
 
 <template>
@@ -128,74 +106,156 @@ const projects = [
                         </h2>
                     </div>
 
-                    <div class="grid gap-7 lg:grid-cols-2">
+                    <div
+                        v-if="projects.length === 0"
+                        class="rounded-2xl border border-[#17233B]/10 bg-white px-6 py-20 text-center"
+                    >
+                        <div
+                            class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F4F0E7] text-2xl text-[#B18A45]"
+                        >
+                            ✦
+                        </div>
+
+                        <h3 class="mt-6 text-2xl font-bold">
+                            Portfolio projects are coming soon.
+                        </h3>
+
+                        <p
+                            class="mx-auto mt-4 max-w-md leading-7 text-[#17233B]/70"
+                        >
+                            There are no published projects yet. Please check
+                            back soon for case studies from PlasyProject Hub.
+                        </p>
+
+                        <Link
+                            href="/"
+                            class="mt-8 inline-flex rounded-full bg-[#17233B] px-8 py-4 font-semibold text-white transition hover:bg-[#B18A45]"
+                        >
+                            Back to Home
+                        </Link>
+                    </div>
+
+                    <div v-else class="grid gap-7 lg:grid-cols-2">
                         <article
-                            v-for="project in projects"
-                            :key="project.number"
+                            v-for="(project, index) in projects"
+                            :key="project.id"
                             class="flex flex-col rounded-2xl border border-[#17233B]/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg md:p-9"
                         >
-                            <div class="flex items-center justify-between">
+                            <div
+                                v-if="project.featured_image_url"
+                                class="mb-7 aspect-[16/10] overflow-hidden rounded-xl bg-[#F0EDE5]"
+                            >
+                                <img
+                                    :src="project.featured_image_url"
+                                    :alt="project.title"
+                                    class="h-full w-full object-cover"
+                                    loading="lazy"
+                                />
+                            </div>
+
+                            <div
+                                class="flex items-center justify-between gap-3"
+                            >
                                 <span
                                     class="text-3xl font-bold text-[#B18A45]/60"
                                 >
-                                    {{ project.number }}
+                                    {{ String(index + 1).padStart(2, '0') }}
                                 </span>
-                                <span
-                                    class="rounded-full bg-[#F4F0E7] px-4 py-2 text-xs font-semibold text-[#8B6B32]"
-                                >
-                                    {{ project.category }}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span
+                                        v-if="project.is_featured"
+                                        class="rounded-full bg-[#17233B] px-4 py-2 text-xs font-semibold text-white"
+                                    >
+                                        Featured
+                                    </span>
+                                    <span
+                                        v-if="project.category"
+                                        class="rounded-full bg-[#F4F0E7] px-4 py-2 text-xs font-semibold text-[#8B6B32]"
+                                    >
+                                        {{ project.category }}
+                                    </span>
+                                </div>
                             </div>
 
-                            <h3 class="mt-7 text-2xl leading-snug font-bold">
-                                {{ project.title }}
-                            </h3>
+                            <Link :href="`/portfolio/${project.slug}`">
+                                <h3
+                                    class="mt-7 text-2xl leading-snug font-bold transition hover:text-[#B18A45]"
+                                >
+                                    {{ project.title }}
+                                </h3>
+                            </Link>
 
-                            <div class="mt-8 space-y-6">
-                                <div>
+                            <div
+                                v-if="
+                                    project.problem ||
+                                    project.approach ||
+                                    project.results
+                                "
+                                class="mt-8 space-y-6"
+                            >
+                                <div v-if="project.problem">
                                     <h4
                                         class="text-xs font-bold tracking-[0.18em] text-[#B18A45] uppercase"
                                     >
                                         Context
                                     </h4>
                                     <p class="mt-2 leading-7 text-[#17233B]/70">
-                                        {{ project.context }}
+                                        {{ project.problem }}
                                     </p>
                                 </div>
 
-                                <div>
+                                <div v-if="project.approach">
                                     <h4
                                         class="text-xs font-bold tracking-[0.18em] text-[#B18A45] uppercase"
                                     >
                                         Action
                                     </h4>
                                     <p class="mt-2 leading-7 text-[#17233B]/70">
-                                        {{ project.action }}
+                                        {{ project.approach }}
                                     </p>
                                 </div>
 
-                                <div>
+                                <div v-if="project.results">
                                     <h4
                                         class="text-xs font-bold tracking-[0.18em] text-[#B18A45] uppercase"
                                     >
                                         Contribution
                                     </h4>
                                     <p class="mt-2 leading-7 text-[#17233B]/70">
-                                        {{ project.result }}
+                                        {{ project.results }}
                                     </p>
                                 </div>
                             </div>
 
-                            <div
-                                class="mt-auto flex flex-wrap gap-2 border-t border-[#17233B]/10 pt-7"
+                            <p
+                                v-else-if="
+                                    project.excerpt || project.description
+                                "
+                                class="mt-8 line-clamp-4 leading-7 text-[#17233B]/70"
                             >
-                                <span
-                                    v-for="tag in project.tags"
-                                    :key="tag"
-                                    class="rounded-full border border-[#17233B]/10 px-3 py-2 text-xs font-medium text-[#17233B]/70"
+                                {{ project.excerpt ?? project.description }}
+                            </p>
+
+                            <div class="mt-auto">
+                                <div
+                                    class="mt-8 flex flex-wrap items-center gap-2 border-t border-[#17233B]/10 pt-7"
                                 >
-                                    {{ tag }}
-                                </span>
+                                    <span
+                                        v-for="technology in project.technologies ??
+                                        []"
+                                        :key="technology"
+                                        class="rounded-full border border-[#17233B]/10 px-3 py-2 text-xs font-medium text-[#17233B]/70"
+                                    >
+                                        {{ technology }}
+                                    </span>
+                                    <Link
+                                        :href="`/portfolio/${project.slug}`"
+                                        class="ml-auto inline-flex items-center gap-2 text-sm font-bold text-[#B18A45] transition hover:gap-3"
+                                    >
+                                        View case study
+                                        <span aria-hidden="true">→</span>
+                                    </Link>
+                                </div>
                             </div>
                         </article>
                     </div>

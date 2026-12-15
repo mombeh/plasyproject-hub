@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Project;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -26,8 +27,22 @@ class HomeController extends Controller
                 'published_at',
             ]);
 
+        $portfolioProjects = Project::query()
+            ->published()
+            ->latest('published_at')
+            ->limit(4)
+            ->get([
+                'id',
+                'title',
+                'slug',
+                'excerpt',
+                'description',
+                'category',
+            ]);
+
         return Inertia::render('Welcome', [
             'latestArticles' => $articles,
+            'portfolioProjects' => $portfolioProjects,
         ]);
     }
 }
