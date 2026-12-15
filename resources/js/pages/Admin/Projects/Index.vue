@@ -99,7 +99,7 @@ function toggleFeatured(project: Project) {
 </script>
 
 <template>
-    <Head title="Portfolio Management" />
+    <Head title="Portfolio" />
 
     <div class="space-y-8 p-4 sm:p-6 lg:p-8">
         <div

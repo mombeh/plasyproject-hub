@@ -55,13 +55,6 @@ defineOptions({
 
 const quickLinks = [
     {
-        title: 'Portfolio',
-        description: 'Preview the professional projects and case studies.',
-        href: '/portfolio',
-        action: 'View portfolio',
-        icon: BriefcaseBusiness,
-    },
-    {
         title: 'Learning Hub',
         description: 'Preview the educational content and learning resources.',
         href: '/learn',

@@ -390,27 +390,30 @@ test('published projects can be opened by slug', function () {
         );
 });
 
-test('featured projects appear in the homepage featured section', function () {
-    $featured = Project::factory()->published()->featured()->create();
-    Project::factory()->published()->create();
+test('homepage shows the latest published projects like the blog section', function () {
+    $featured = Project::factory()->published()->featured()->create([
+        'published_at' => now()->subDays(30),
+    ]);
+    $latest = Project::factory()->published()->create();
 
     $this->get('/')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Welcome')
-            ->has('featuredProjects', 1)
-            ->where('featuredProjects.0.slug', $featured->slug)
+            ->has('portfolioProjects', 2)
+            ->where('portfolioProjects.0.slug', $latest->slug)
+            ->where('portfolioProjects.1.slug', $featured->slug)
         );
 });
 
-test('homepage falls back to latest published projects when none are featured', function () {
+test('published projects appear on the homepage even when none are featured', function () {
     $published = Project::factory()->published()->create();
 
     $this->get('/')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Welcome')
-            ->has('featuredProjects', 1)
-            ->where('featuredProjects.0.slug', $published->slug)
+            ->has('portfolioProjects', 1)
+            ->where('portfolioProjects.0.slug', $published->slug)
         );
 });

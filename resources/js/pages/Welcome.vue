@@ -13,7 +13,7 @@ interface LatestArticle {
     published_at: string;
 }
 
-interface FeaturedProject {
+interface PortfolioProject {
     id: number;
     title: string;
     slug: string;
@@ -24,7 +24,7 @@ interface FeaturedProject {
 
 defineProps<{
     latestArticles: LatestArticle[];
-    featuredProjects: FeaturedProject[];
+    portfolioProjects: PortfolioProject[];
 }>();
 
 const navigation = [
@@ -310,18 +310,21 @@ const services = [
                         </div>
                         <span class="text-sm font-medium text-[#697386]">
                             {{
-                                String(featuredProjects.length).padStart(2, '0')
+                                String(portfolioProjects.length).padStart(
+                                    2,
+                                    '0',
+                                )
                             }}
-                            Featured Case Studies
+                            Case Studies
                         </span>
                     </div>
 
                     <div
-                        v-if="featuredProjects.length"
+                        v-if="portfolioProjects.length"
                         class="mt-12 grid gap-5 md:grid-cols-2"
                     >
                         <article
-                            v-for="(project, index) in featuredProjects"
+                            v-for="(project, index) in portfolioProjects"
                             :key="project.id"
                             class="group rounded-2xl border border-[#17243A]/10 bg-[#FAF9F6] p-7 transition hover:-translate-y-1 hover:border-[#B58A45]/60 hover:shadow-lg sm:p-9"
                         >
@@ -376,7 +379,7 @@ const services = [
                     </div>
 
                     <div
-                        v-if="featuredProjects.length"
+                        v-if="portfolioProjects.length"
                         class="mt-10 text-center"
                     >
                         <Link
