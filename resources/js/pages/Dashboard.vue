@@ -70,6 +70,14 @@ const quickLinks = [
         icon: Globe,
     },
     {
+        title: 'Service Management',
+        description:
+            'Create, edit, publish, and manage services and categories.',
+        href: '/dashboard/services',
+        action: 'Manage services',
+        icon: Globe,
+    },
+    {
         title: 'Contact',
         description: 'Preview the public contact page and enquiry form.',
         href: '/contact',

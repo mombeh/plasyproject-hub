@@ -32,10 +32,21 @@ interface FeaturedCourse {
     category: { id: number; name: string } | null;
 }
 
-defineProps<{
+interface FeaturedService {
+    id: number;
+    title: string;
+    slug: string;
+    short_description: string | null;
+    cover_image_url: string | null;
+    starting_price: string | null;
+    estimated_duration: string | null;
+}
+
+const props = defineProps<{
     latestArticles: LatestArticle[];
     portfolioProjects: PortfolioProject[];
     featuredCourses: FeaturedCourse[];
+    featuredServices: FeaturedService[];
 }>();
 
 const navigation = [
@@ -47,28 +58,7 @@ const navigation = [
     { label: 'Contact', href: '#contact' },
 ];
 
-const services = [
-    {
-        title: 'Career Coaching',
-        description:
-            'Practical CV, cover letter and internship-readiness guidance.',
-    },
-    {
-        title: 'Project Management Training',
-        description:
-            'Learn practical project management concepts and tools through guided sessions.',
-    },
-    {
-        title: 'Consulting & Operations',
-        description:
-            'Support with SOPs, task trackers, coordination and operational workflows.',
-    },
-    {
-        title: 'Mentorship',
-        description:
-            'One-on-one guidance to develop practical skills and professional confidence.',
-    },
-];
+const featuredServicesList = props.featuredServices;
 </script>
 
 <template>
@@ -573,8 +563,8 @@ const services = [
 
                 <div class="mt-12 grid gap-5 sm:grid-cols-2">
                     <article
-                        v-for="(service, index) in services"
-                        :key="service.title"
+                        v-for="(service, index) in featuredServicesList"
+                        :key="service.id"
                         class="flex gap-5 border-t border-[#17243A]/15 py-7"
                     >
                         <span class="text-sm font-semibold text-[#B58A45]">
@@ -585,9 +575,10 @@ const services = [
                                 {{ service.title }}
                             </h3>
                             <p
+                                v-if="service.short_description"
                                 class="mt-3 max-w-md text-sm leading-7 text-[#697386]"
                             >
-                                {{ service.description }}
+                                {{ service.short_description }}
                             </p>
                         </div>
                     </article>
