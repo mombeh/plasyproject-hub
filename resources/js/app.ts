@@ -30,6 +30,9 @@ void createInertiaApp({
             case name.startsWith('Learn/'):
                 return null;
 
+            case name.startsWith('Services/'):
+                return null;
+
             case name.startsWith('auth/'):
                 return AuthLayout;
 
