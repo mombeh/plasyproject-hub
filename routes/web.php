@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\CourseCategoryController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseModuleController;
+use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LearningController;
 use App\Http\Controllers\Admin\LearningResourceController as AdminLearningResourceController;
 use App\Http\Controllers\Admin\LessonController;
@@ -218,6 +219,14 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])->group(functio
         ->name('admin.service-enquiries.update');
     Route::delete('dashboard/service-enquiries/{serviceEnquiry}', [ServiceEnquiryController::class, 'destroy'])
         ->name('admin.service-enquiries.destroy');
+
+    // Homepage Content Management
+    Route::get('dashboard/homepage', [HomepageController::class, 'edit'])
+        ->name('admin.homepage.edit');
+    Route::put('dashboard/homepage', [HomepageController::class, 'update'])
+        ->name('admin.homepage.update');
+    Route::patch('dashboard/homepage/sections/{homepageSection}', [HomepageController::class, 'updateSection'])
+        ->name('admin.homepage.sections.update');
 
     Route::patch('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'update'])
         ->name('enquiries.update');

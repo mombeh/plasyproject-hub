@@ -3,6 +3,33 @@ import PublicNavigation from '@/components/PublicNavigation.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { login } from '@/routes';
 
+interface HomepageSettings {
+    hero_heading: string;
+    hero_subtitle: string;
+    hero_primary_cta_text: string;
+    hero_primary_cta_url: string;
+    hero_secondary_cta_text: string;
+    hero_secondary_cta_url: string;
+    hero_image: string | null;
+    about_heading: string;
+    about_description: string;
+    about_button_text: string;
+    about_button_url: string;
+    promo_heading: string;
+    promo_description: string;
+    promo_button_text: string;
+    promo_button_url: string;
+}
+
+interface HomepageSection {
+    id: number;
+    section_key: string;
+    heading: string;
+    description: string | null;
+    is_visible: boolean;
+    sort_order: number;
+}
+
 interface LatestArticle {
     id: number;
     title: string;
@@ -43,11 +70,43 @@ interface FeaturedService {
 }
 
 const props = defineProps<{
+    homepageSettings: HomepageSettings;
+    visibleSections: string[];
+    sections: HomepageSection[];
     latestArticles: LatestArticle[];
     portfolioProjects: PortfolioProject[];
     featuredCourses: FeaturedCourse[];
     featuredServices: FeaturedService[];
 }>();
+
+const {
+    hero_heading = 'Turning ideas into structured work',
+    hero_subtitle = 'A professional portfolio and learning hub for practical project management, workplace productivity and professional development.',
+    hero_primary_cta_text = 'Explore the Portfolio',
+    hero_primary_cta_url = '#portfolio',
+    hero_secondary_cta_text = 'Start Learning',
+    hero_secondary_cta_url = '#learn',
+    hero_image,
+    about_heading = 'Bringing structure, knowledge and people together.',
+    about_description = 'PlasyProject Hub is the professional portfolio and learning platform of Sirri Placidus, a Project Manager and Operations Coordinator based in Yaoundé, Cameroon.',
+    about_button_text = 'Connect and learn more',
+    about_button_url = '#contact',
+    promo_heading = 'Have a project or learning goal?',
+    promo_description = "Let's discuss how consulting, training or mentorship can support your next step.",
+    promo_button_text = 'Get in Touch',
+    promo_button_url = '#contact',
+} = props.homepageSettings;
+
+const isSectionVisible = (key: string): boolean =>
+    props.visibleSections.includes(key);
+
+const sectionByKey = (key: string): HomepageSection | undefined =>
+    props.sections.find((s) => s.section_key === key);
+
+const projectsSection = sectionByKey('projects');
+const learningSection = sectionByKey('learning');
+const servicesSection = sectionByKey('services');
+const articlesSection = sectionByKey('articles');
 
 const navigation = [
     { label: 'Home', href: '#home' },
@@ -76,6 +135,7 @@ const featuredServicesList = props.featuredServices;
         <main>
             <!-- Hero -->
             <section
+                v-if="isSectionVisible('hero')"
                 id="home"
                 class="relative overflow-hidden bg-[#17243A] text-white"
             >
@@ -102,31 +162,27 @@ const featuredServicesList = props.featuredServices;
                         <h1
                             class="max-w-2xl text-4xl leading-[1.15] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
                         >
-                            Turning ideas into
-                            <span class="text-[#D6B77A]">structured work</span>
-                            and delivered projects.
+                            {{ hero_heading }}
                         </h1>
 
                         <p
                             class="mt-7 max-w-xl text-base leading-8 text-white/70"
                         >
-                            A professional portfolio and learning hub for
-                            practical project management, workplace productivity
-                            and professional development.
+                            {{ hero_subtitle }}
                         </p>
 
                         <div class="mt-10 flex flex-wrap gap-4">
                             <a
-                                href="#portfolio"
+                                :href="hero_primary_cta_url"
                                 class="rounded-full bg-[#D6B77A] px-7 py-3.5 text-sm font-semibold text-[#17243A] transition hover:bg-[#E8D2A8]"
                             >
-                                Explore the Portfolio →
+                                {{ hero_primary_cta_text }} →
                             </a>
                             <a
-                                href="#learn"
+                                :href="hero_secondary_cta_url"
                                 class="rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                             >
-                                Start Learning
+                                {{ hero_secondary_cta_text }}
                             </a>
                         </div>
 
@@ -220,6 +276,7 @@ const featuredServicesList = props.featuredServices;
 
             <!-- About -->
             <section
+                v-if="isSectionVisible('about')"
                 id="about"
                 class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28"
             >
@@ -233,35 +290,30 @@ const featuredServicesList = props.featuredServices;
                         <h2
                             class="mt-5 max-w-xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
                         >
-                            Bringing structure, knowledge and people together.
+                            {{ about_heading }}
                         </h2>
                     </div>
 
                     <div>
                         <p class="text-base leading-8 text-[#697386]">
-                            PlasyProject Hub is the professional portfolio and
-                            learning platform of Sirri Placidus, a Project
-                            Manager and Operations Coordinator based in Yaoundé,
-                            Cameroon.
-                        </p>
-                        <p class="mt-5 text-base leading-8 text-[#697386]">
-                            It brings together practical project experience,
-                            educational resources and professional support to
-                            help individuals and organizations improve how they
-                            plan, organize and deliver work.
+                            {{ about_description }}
                         </p>
                         <a
-                            href="#contact"
+                            :href="about_button_url"
                             class="mt-7 inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
                         >
-                            Connect and learn more →
+                            {{ about_button_text }} →
                         </a>
                     </div>
                 </div>
             </section>
 
             <!-- Portfolio -->
-            <section id="portfolio" class="bg-white py-24 lg:py-28">
+            <section
+                v-if="isSectionVisible('projects')"
+                id="portfolio"
+                class="bg-white py-24 lg:py-28"
+            >
                 <div class="mx-auto max-w-7xl px-5 lg:px-8">
                     <div
                         class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
@@ -275,11 +327,16 @@ const featuredServicesList = props.featuredServices;
                             <h2
                                 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
                             >
-                                Projects & Portfolio
+                                {{
+                                    projectsSection?.heading ??
+                                    'Projects & Portfolio'
+                                }}
                             </h2>
                             <p class="mt-4 max-w-xl leading-7 text-[#697386]">
-                                Examples of project coordination, process
-                                organization and operational support.
+                                {{
+                                    projectsSection?.description ??
+                                    'Examples of project coordination, process organization and operational support.'
+                                }}
                             </p>
                         </div>
                         <span class="text-sm font-medium text-[#697386]">
@@ -367,7 +424,11 @@ const featuredServicesList = props.featuredServices;
             </section>
 
             <!-- Learning -->
-            <section id="learn" class="bg-[#F0EEE8] py-24 lg:py-28">
+            <section
+                v-if="isSectionVisible('learning')"
+                id="learn"
+                class="bg-[#F0EEE8] py-24 lg:py-28"
+            >
                 <div class="mx-auto max-w-7xl px-5 lg:px-8">
                     <div class="max-w-2xl">
                         <span
@@ -378,12 +439,16 @@ const featuredServicesList = props.featuredServices;
                         <h2
                             class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
                         >
-                            Build practical knowledge. Improve everyday work.
+                            {{
+                                learningSection?.heading ??
+                                'Build practical knowledge. Improve everyday work.'
+                            }}
                         </h2>
                         <p class="mt-5 leading-7 text-[#697386]">
-                            Explore accessible learning topics covering project
-                            management and the digital tools used in modern
-                            workplaces.
+                            {{
+                                learningSection?.description ??
+                                'Explore accessible learning topics covering project management and the digital tools used in modern workplaces.'
+                            }}
                         </p>
                     </div>
 
@@ -438,7 +503,11 @@ const featuredServicesList = props.featuredServices;
             </section>
 
             <!-- Latest Articles -->
-            <section id="latest-articles" class="bg-[#FAF9F6] py-24 lg:py-28">
+            <section
+                v-if="isSectionVisible('articles')"
+                id="latest-articles"
+                class="bg-[#FAF9F6] py-24 lg:py-28"
+            >
                 <div class="mx-auto max-w-7xl px-5 lg:px-8">
                     <div
                         class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
@@ -452,11 +521,16 @@ const featuredServicesList = props.featuredServices;
                             <h2
                                 class="text-3xl font-bold text-[#17243A] sm:text-4xl"
                             >
-                                Latest Articles
+                                {{
+                                    articlesSection?.heading ??
+                                    'Latest Articles'
+                                }}
                             </h2>
                             <p class="mt-4 max-w-xl text-[#697386]">
-                                Insights, ideas, and practical knowledge to
-                                support your learning and growth.
+                                {{
+                                    articlesSection?.description ??
+                                    'Insights, ideas, and practical knowledge to support your learning and growth.'
+                                }}
                             </p>
                         </div>
 
@@ -545,6 +619,7 @@ const featuredServicesList = props.featuredServices;
 
             <!-- Services -->
             <section
+                v-if="isSectionVisible('services')"
                 id="services"
                 class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28"
             >
@@ -557,7 +632,10 @@ const featuredServicesList = props.featuredServices;
                     <h2
                         class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
                     >
-                        Practical support for people and organizations.
+                        {{
+                            servicesSection?.heading ??
+                            'Practical support for people and organizations.'
+                        }}
                     </h2>
                 </div>
 
@@ -585,6 +663,7 @@ const featuredServicesList = props.featuredServices;
                 </div>
 
                 <div
+                    v-if="isSectionVisible('promo')"
                     class="mt-10 rounded-3xl bg-[#17243A] px-7 py-12 text-white sm:px-12"
                 >
                     <div
@@ -592,20 +671,19 @@ const featuredServicesList = props.featuredServices;
                     >
                         <div>
                             <h3 class="text-2xl font-semibold">
-                                Have a project or learning goal?
+                                {{ promo_heading }}
                             </h3>
                             <p
                                 class="mt-3 max-w-xl text-sm leading-7 text-white/65"
                             >
-                                Let's discuss how consulting, training or
-                                mentorship can support your next step.
+                                {{ promo_description }}
                             </p>
                         </div>
                         <a
-                            href="#contact"
+                            :href="promo_button_url"
                             class="inline-flex w-fit shrink-0 rounded-full bg-[#D6B77A] px-7 py-3.5 text-sm font-semibold text-[#17243A] transition hover:bg-[#E8D2A8]"
                         >
-                            Get in Touch →
+                            {{ promo_button_text }} →
                         </a>
                     </div>
                 </div>

@@ -9,6 +9,7 @@ import {
     ArrowUpRight,
     Newspaper,
     FolderKanban,
+    Layout,
 } from '@lucide/vue';
 
 type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
@@ -97,6 +98,14 @@ const quickLinks = [
         href: '/dashboard/portfolio',
         action: 'Manage projects',
         icon: FolderKanban,
+    },
+    {
+        title: 'Homepage Content',
+        description:
+            'Manage homepage hero, about, sections and promotional content.',
+        href: '/dashboard/homepage',
+        action: 'Manage homepage',
+        icon: Layout,
     },
 ];
 
