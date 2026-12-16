@@ -22,9 +22,20 @@ interface PortfolioProject {
     category: string | null;
 }
 
+interface FeaturedCourse {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    description: string | null;
+    difficulty: string;
+    category: { id: number; name: string } | null;
+}
+
 defineProps<{
     latestArticles: LatestArticle[];
     portfolioProjects: PortfolioProject[];
+    featuredCourses: FeaturedCourse[];
 }>();
 
 const navigation = [
@@ -34,33 +45,6 @@ const navigation = [
     { label: 'Learn', href: '#learn' },
     { label: 'Services', href: '#services' },
     { label: 'Contact', href: '#contact' },
-];
-
-const learningTopics = [
-    {
-        number: '01',
-        title: 'Project Management',
-        description:
-            'Understand project initiation, scope, planning, scheduling, budgeting, risks and delivery.',
-    },
-    {
-        number: '02',
-        title: 'Computer Fundamentals',
-        description:
-            'Build confidence with computer basics, digital concepts and everyday computer operations.',
-    },
-    {
-        number: '03',
-        title: 'Digital Productivity',
-        description:
-            'Explore Google Workspace, Trello, Canva and practical workplace productivity tools.',
-    },
-    {
-        number: '04',
-        title: 'Networks & Webmaster Basics',
-        description:
-            'Get introduced to PAN, LAN, MAN, WAN and the fundamentals of managing websites.',
-    },
 ];
 
 const services = [
@@ -413,22 +397,52 @@ const services = [
                         </p>
                     </div>
 
-                    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                        <article
-                            v-for="topic in learningTopics"
-                            :key="topic.number"
-                            class="rounded-2xl bg-white p-7"
+                    <div
+                        v-if="featuredCourses.length"
+                        class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                    >
+                        <Link
+                            v-for="(course, index) in featuredCourses"
+                            :key="course.id"
+                            :href="`/learn/courses/${course.slug}`"
+                            class="block rounded-2xl bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                         >
                             <span class="text-sm font-semibold text-[#B58A45]">
-                                {{ topic.number }}
+                                {{ String(index + 1).padStart(2, '0') }}
                             </span>
-                            <h3 class="mt-6 text-lg font-semibold">
-                                {{ topic.title }}
-                            </h3>
-                            <p class="mt-3 text-sm leading-7 text-[#697386]">
-                                {{ topic.description }}
+                            <p
+                                class="mt-4 text-xs font-semibold tracking-wider text-[#697386] uppercase"
+                            >
+                                {{ course.category?.name || 'Course' }}
+                                · {{ course.difficulty }}
                             </p>
-                        </article>
+                            <h3 class="mt-3 text-lg font-semibold">
+                                {{ course.title }}
+                            </h3>
+                            <p
+                                v-if="course.excerpt || course.description"
+                                class="mt-3 line-clamp-3 text-sm leading-7 text-[#697386]"
+                            >
+                                {{ course.excerpt ?? course.description }}
+                            </p>
+                        </Link>
+                    </div>
+
+                    <p
+                        v-else
+                        class="mt-10 rounded-2xl bg-white p-7 text-sm leading-7 text-[#697386]"
+                    >
+                        New courses are being prepared. Browse the learning
+                        areas in the Learning Hub in the meantime.
+                    </p>
+
+                    <div class="mt-10">
+                        <Link
+                            href="/learn"
+                            class="inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
+                        >
+                            Open the Learning Hub →
+                        </Link>
                     </div>
                 </div>
             </section>
