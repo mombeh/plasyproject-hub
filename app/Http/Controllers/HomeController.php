@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Course;
 use App\Models\Project;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,9 +41,25 @@ class HomeController extends Controller
                 'category',
             ]);
 
+        $featuredCourses = Course::query()
+            ->published()
+            ->with('category:id,name')
+            ->latest('published_at')
+            ->limit(4)
+            ->get([
+                'id',
+                'title',
+                'slug',
+                'excerpt',
+                'description',
+                'difficulty',
+                'course_category_id',
+            ]);
+
         return Inertia::render('Welcome', [
             'latestArticles' => $articles,
             'portfolioProjects' => $portfolioProjects,
+            'featuredCourses' => $featuredCourses,
         ]);
     }
 }

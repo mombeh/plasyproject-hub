@@ -54,10 +54,11 @@ defineOptions({
 
 const quickLinks = [
     {
-        title: 'Learning Hub',
-        description: 'Preview the educational content and learning resources.',
-        href: '/learn',
-        action: 'View learning hub',
+        title: 'Learning Management',
+        description:
+            'Manage courses, categories, lessons and learning resources.',
+        href: '/dashboard/learning',
+        action: 'Manage learning',
         icon: BookOpen,
     },
     {
