@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { Link, usePage } from "@inertiajs/vue3";
+import { computed, ref } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const isAdmin = computed(() => {
@@ -18,16 +18,16 @@ const isAdmin = computed(() => {
 const isMenuOpen = ref(false);
 
 const navigation = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Portfolio", href: "/portfolio" },
-    { label: "Learn", href: "/learn" },
-    { label: "Blog", href: "/blog" },
-    { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Portfolio', href: '/portfolio' },
+    { label: 'Learn', href: '/learn' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Services', href: '/services' },
+    { label: 'Contact', href: '/contact' },
 ];
 
-const currentPath = computed(() => page.url.split("?")[0]);
+const currentPath = computed(() => page.url.split('?')[0]);
 
 const closeMenu = () => {
     isMenuOpen.value = false;
@@ -79,7 +79,7 @@ const closeMenu = () => {
                 :href="isAdmin ? '/dashboard' : '/login'"
                 class="hidden shrink-0 rounded-full bg-[#17233B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B18A45] lg:inline-flex"
             >
-                {{ isAdmin ? "Dashboard" : "Admin Login" }}
+                {{ isAdmin ? 'Dashboard' : 'Admin Login' }}
             </Link>
 
             <!-- Mobile menu toggle -->
@@ -160,7 +160,7 @@ const closeMenu = () => {
                         class="flex items-center justify-center rounded-full bg-[#17233B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#B18A45]"
                         @click="closeMenu"
                     >
-                        {{ isAdmin ? "Dashboard" : "Admin Login" }}
+                        {{ isAdmin ? 'Dashboard' : 'Admin Login' }}
                     </Link>
                 </div>
             </div>

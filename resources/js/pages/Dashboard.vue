@@ -9,6 +9,7 @@ import {
     ArrowUpRight,
     Newspaper,
     FolderKanban,
+    Layout,
 } from '@lucide/vue';
 
 type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
@@ -70,6 +71,14 @@ const quickLinks = [
         icon: Globe,
     },
     {
+        title: 'Service Management',
+        description:
+            'Create, edit, publish, and manage services and categories.',
+        href: '/dashboard/services',
+        action: 'Manage services',
+        icon: Globe,
+    },
+    {
         title: 'Contact',
         description: 'Preview the public contact page and enquiry form.',
         href: '/contact',
@@ -89,6 +98,14 @@ const quickLinks = [
         href: '/dashboard/portfolio',
         action: 'Manage projects',
         icon: FolderKanban,
+    },
+    {
+        title: 'Homepage Content',
+        description:
+            'Manage homepage hero, about, sections and promotional content.',
+        href: '/dashboard/homepage',
+        action: 'Manage homepage',
+        icon: Layout,
     },
 ];
 

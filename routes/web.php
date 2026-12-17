@@ -6,10 +6,14 @@ use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\CourseCategoryController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseModuleController;
+use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LearningController;
 use App\Http\Controllers\Admin\LearningResourceController as AdminLearningResourceController;
 use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ServiceCategoryController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Http\Controllers\Admin\ServiceEnquiryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -17,6 +21,8 @@ use App\Http\Controllers\LearnController;
 use App\Http\Controllers\LearningResourceController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PublicArticleController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ServiceEnquiryController as PublicServiceEnquiryController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -33,7 +39,11 @@ Route::get('/learn/courses/{course:slug}/lessons/{lesson:slug}', [LearnControlle
     ->name('learn.lessons.show');
 Route::get('/learn/resources/{learningResource}/download', [LearningResourceController::class, 'download'])
     ->name('learn.resources.download');
-Route::inertia('/services', 'Services')->name('services');
+Route::get('/services', [ServiceController::class, 'index'])->name('services');
+Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
+Route::post('/services/{service}/enquiries', [PublicServiceEnquiryController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('services.enquiries.store');
 
 Route::get('/blog', [PublicArticleController::class, 'index'])
     ->name('blog.index');
@@ -166,6 +176,57 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])->group(functio
         ->name('admin.learning.resources.publish');
     Route::post('dashboard/learning/resources/{learningResource}/unpublish', [AdminLearningResourceController::class, 'unpublish'])
         ->name('admin.learning.resources.unpublish');
+
+    // Service Management
+    Route::get('dashboard/services', [AdminServiceController::class, 'index'])
+        ->name('admin.services.index');
+    Route::get('dashboard/services/create', [AdminServiceController::class, 'create'])
+        ->name('admin.services.create');
+    Route::post('dashboard/services', [AdminServiceController::class, 'store'])
+        ->name('admin.services.store');
+
+    Route::get('dashboard/services/categories', [ServiceCategoryController::class, 'index'])
+        ->name('admin.services.categories.index');
+    Route::post('dashboard/services/categories', [ServiceCategoryController::class, 'store'])
+        ->name('admin.services.categories.store');
+    Route::put('dashboard/services/categories/{serviceCategory}', [ServiceCategoryController::class, 'update'])
+        ->name('admin.services.categories.update');
+    Route::delete('dashboard/services/categories/{serviceCategory}', [ServiceCategoryController::class, 'destroy'])
+        ->name('admin.services.categories.destroy');
+
+    Route::get('dashboard/services/{service}', [AdminServiceController::class, 'show'])
+        ->name('admin.services.show');
+    Route::get('dashboard/services/{service}/preview', [AdminServiceController::class, 'preview'])
+        ->name('admin.services.preview');
+    Route::post('dashboard/services/{service}/publish', [AdminServiceController::class, 'publish'])
+        ->name('admin.services.publish');
+    Route::post('dashboard/services/{service}/unpublish', [AdminServiceController::class, 'unpublish'])
+        ->name('admin.services.unpublish');
+    Route::patch('dashboard/services/{service}/featured', [AdminServiceController::class, 'toggleFeatured'])
+        ->name('admin.services.toggle-featured');
+    Route::get('dashboard/services/{service}/edit', [AdminServiceController::class, 'edit'])
+        ->name('admin.services.edit');
+    Route::put('dashboard/services/{service}', [AdminServiceController::class, 'update'])
+        ->name('admin.services.update');
+    Route::delete('dashboard/services/{service}', [AdminServiceController::class, 'destroy'])
+        ->name('admin.services.destroy');
+
+    Route::get('dashboard/service-enquiries', [ServiceEnquiryController::class, 'index'])
+        ->name('admin.service-enquiries.index');
+    Route::get('dashboard/service-enquiries/{serviceEnquiry}', [ServiceEnquiryController::class, 'show'])
+        ->name('admin.service-enquiries.show');
+    Route::patch('dashboard/service-enquiries/{serviceEnquiry}', [ServiceEnquiryController::class, 'update'])
+        ->name('admin.service-enquiries.update');
+    Route::delete('dashboard/service-enquiries/{serviceEnquiry}', [ServiceEnquiryController::class, 'destroy'])
+        ->name('admin.service-enquiries.destroy');
+
+    // Homepage Content Management
+    Route::get('dashboard/homepage', [HomepageController::class, 'edit'])
+        ->name('admin.homepage.edit');
+    Route::put('dashboard/homepage', [HomepageController::class, 'update'])
+        ->name('admin.homepage.update');
+    Route::patch('dashboard/homepage/sections/{homepageSection}', [HomepageController::class, 'updateSection'])
+        ->name('admin.homepage.sections.update');
 
     Route::patch('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'update'])
         ->name('enquiries.update');

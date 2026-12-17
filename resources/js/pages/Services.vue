@@ -1,108 +1,66 @@
 <script setup lang="ts">
-import PublicNavigation from "@/components/PublicNavigation.vue";
-import { Head, Link } from "@inertiajs/vue3";
+import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link } from '@inertiajs/vue3';
 
-const individualServices = [
-    {
-        number: "01",
-        title: "CV & Cover Letter Coaching",
-        description:
-            "Get practical guidance on presenting your qualifications, experience, and skills clearly when applying for opportunities.",
-        items: [
-            "CV improvement guidance",
-            "Cover letter preparation",
-            "Professional presentation",
-        ],
-    },
-    {
-        number: "02",
-        title: "Project Management Tool Training",
-        description:
-            "Develop practical skills in using tools that help organize tasks, track progress, and manage everyday project activities.",
-        items: [
-            "Task organization",
-            "Project tracking",
-            "Digital productivity tools",
-        ],
-    },
-    {
-        number: "03",
-        title: "Internship Readiness Mentorship",
-        description:
-            "Prepare for professional environments by developing workplace awareness, organization, and practical working habits.",
-        items: [
-            "Workplace readiness",
-            "Professional communication",
-            "Task management",
-        ],
-    },
-];
+interface ServiceCategory {
+    id: number;
+    name: string;
+    slug: string;
+    description: string | null;
+    services: Service[];
+}
 
-const organizationalServices = [
-    {
-        number: "01",
-        title: "SOP Design & Documentation",
-        description:
-            "Structure organizational procedures into clear documentation that supports consistent operations.",
-        items: [
-            "Standard Operating Procedures",
-            "Process documentation",
-            "Operational guidelines",
-        ],
-    },
-    {
-        number: "02",
-        title: "Master Task Trackers",
-        description:
-            "Set up structured task-tracking systems that help teams organize responsibilities and monitor ongoing work.",
-        items: [
-            "Task tracking templates",
-            "Responsibility organization",
-            "Progress monitoring",
-        ],
-    },
-    {
-        number: "03",
-        title: "Training Center Coordination",
-        description:
-            "Support the organization of training activities, administrative workflows, and day-to-day coordination.",
-        items: [
-            "Activity coordination",
-            "Administrative workflows",
-            "Attendance organization",
-        ],
-    },
-    {
-        number: "04",
-        title: "Digital Workflow Setup",
-        description:
-            "Help vocational centers, schools, and SMEs organize basic digital processes using practical tools.",
-        items: [
-            "Digital record organization",
-            "Google Workspace setup",
-            "Workflow improvement",
-        ],
-    },
-];
+interface Service {
+    id: number;
+    title: string;
+    slug: string;
+    short_description: string | null;
+    cover_image: string | null;
+    cover_image_url: string | null;
+    starting_price: string | null;
+    estimated_duration: string | null;
+    is_featured: boolean;
+}
+
+interface FeaturedService {
+    id: number;
+    title: string;
+    slug: string;
+    short_description: string | null;
+    cover_image_url: string | null;
+    starting_price: string | null;
+    estimated_duration: string | null;
+}
+
+defineProps<{
+    categories: ServiceCategory[];
+    featuredServices: FeaturedService[];
+}>();
 
 const process = [
     {
-        number: "01",
-        title: "Discuss",
-        description: "Share your needs, challenges, and objectives.",
+        number: '01',
+        title: 'Discuss',
+        description: 'Share your needs, challenges, and objectives.',
     },
     {
-        number: "02",
-        title: "Understand",
+        number: '02',
+        title: 'Understand',
         description:
-            "Identify the support or service that fits your situation.",
+            'Identify the support or service that fits your situation.',
     },
     {
-        number: "03",
-        title: "Plan",
-        description: "Agree on the scope and practical next steps.",
+        number: '03',
+        title: 'Plan',
+        description: 'Agree on the scope and practical next steps.',
     },
 ];
+
+function imageUrl(path: string): string {
+    return path.startsWith('http://') || path.startsWith('https://')
+        ? path
+        : `/storage/${path}`;
+}
 </script>
 
 <template>
@@ -137,7 +95,7 @@ const process = [
                     </p>
 
                     <a
-                        href="#individual"
+                        href="#services"
                         class="mt-9 inline-flex rounded-full bg-[#D8B978] px-7 py-4 font-semibold text-[#17233B] transition hover:bg-white"
                     >
                         Explore Services
@@ -172,110 +130,164 @@ const process = [
                 </div>
             </section>
 
-            <!-- Individual Services -->
-            <section id="individual" class="bg-white px-6 py-20 lg:px-10">
+            <!-- Featured Services -->
+            <section
+                v-if="featuredServices.length"
+                id="featured"
+                class="bg-white px-6 py-20 lg:px-10"
+            >
                 <div class="mx-auto max-w-7xl">
-                    <div class="mb-12">
+                    <div class="mb-12 text-center">
                         <p
                             class="text-sm font-semibold tracking-[0.2em] text-[#B18A45] uppercase"
                         >
-                            For Individuals
+                            Featured Services
                         </p>
                         <h2 class="mt-3 text-3xl font-bold md:text-4xl">
-                            Mentorship & Career Support
+                            Recommended for you
                         </h2>
-                        <p class="mt-4 max-w-2xl leading-7 text-[#17233B]/65">
-                            Practical support for students, graduates, and
-                            individuals preparing for professional
-                            opportunities.
-                        </p>
                     </div>
 
                     <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                         <article
-                            v-for="service in individualServices"
-                            :key="service.number"
-                            class="rounded-2xl border border-[#17233B]/10 bg-[#FAF9F6] p-7"
+                            v-for="service in featuredServices"
+                            :key="service.id"
+                            class="rounded-2xl border border-[#17233B]/10 bg-[#FAF9F6] p-7 transition hover:-translate-y-1 hover:shadow-lg"
                         >
-                            <span class="text-3xl font-bold text-[#B18A45]/60">
-                                {{ service.number }}
+                            <span
+                                class="mb-4 block inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700"
+                            >
+                                Featured
                             </span>
 
-                            <h3 class="mt-5 text-xl font-bold">
+                            <img
+                                v-if="service.cover_image_url"
+                                :src="service.cover_image_url"
+                                :alt="service.title"
+                                class="mb-5 h-40 w-full rounded-xl object-cover"
+                                loading="lazy"
+                            />
+
+                            <h3 class="mb-3 text-xl font-bold">
                                 {{ service.title }}
                             </h3>
 
-                            <p class="mt-4 text-sm leading-7 text-[#17233B]/70">
-                                {{ service.description }}
+                            <p
+                                v-if="service.short_description"
+                                class="mb-4 line-clamp-3 text-sm leading-7 text-[#17233B]/70"
+                            >
+                                {{ service.short_description }}
                             </p>
 
-                            <ul
-                                class="mt-6 space-y-3 border-t border-[#17233B]/10 pt-5"
+                            <div
+                                class="mt-auto border-t border-[#17233B]/10 pt-4"
                             >
-                                <li
-                                    v-for="item in service.items"
-                                    :key="item"
-                                    class="flex gap-3 text-sm text-[#17233B]/70"
+                                <Link
+                                    :href="`/services/${service.slug}`"
+                                    class="inline-flex font-semibold text-[#B18A45] transition hover:text-[#17233B]"
                                 >
-                                    <span class="text-[#B18A45]">●</span>
-                                    {{ item }}
-                                </li>
-                            </ul>
+                                    View service →
+                                </Link>
+                            </div>
                         </article>
                     </div>
                 </div>
             </section>
 
-            <!-- Organizational Services -->
-            <section id="organizations" class="px-6 py-20 lg:px-10">
+            <!-- Services by Category -->
+            <section id="services" class="bg-[#FAF9F6] px-6 py-20 lg:px-10">
                 <div class="mx-auto max-w-7xl">
-                    <div class="mb-12">
-                        <p
-                            class="text-sm font-semibold tracking-[0.2em] text-[#B18A45] uppercase"
-                        >
-                            For Organizations
-                        </p>
-                        <h2 class="mt-3 text-3xl font-bold md:text-4xl">
-                            Operations & Workflow Support
-                        </h2>
-                        <p class="mt-4 max-w-2xl leading-7 text-[#17233B]/65">
-                            Practical organizational support for vocational
-                            centers, schools, and small and medium-sized
-                            enterprises.
+                    <div
+                        v-if="categories.length === 0"
+                        class="py-16 text-center"
+                    >
+                        <h3 class="text-xl font-bold text-[#17233B]">
+                            No services available yet
+                        </h3>
+                        <p class="mt-2 text-[#17233B]/60">
+                            New services are being added. Please check back
+                            soon.
                         </p>
                     </div>
 
-                    <div class="grid gap-6 md:grid-cols-2">
-                        <article
-                            v-for="service in organizationalServices"
-                            :key="service.number"
-                            class="rounded-2xl border border-[#17233B]/10 bg-white p-7 shadow-sm"
+                    <div v-else class="space-y-16">
+                        <template
+                            v-for="category in categories"
+                            :key="category.id"
                         >
-                            <span class="text-3xl font-bold text-[#B18A45]/60">
-                                {{ service.number }}
-                            </span>
-
-                            <h3 class="mt-5 text-xl font-bold">
-                                {{ service.title }}
-                            </h3>
-
-                            <p class="mt-4 text-sm leading-7 text-[#17233B]/70">
-                                {{ service.description }}
-                            </p>
-
-                            <ul
-                                class="mt-6 space-y-3 border-t border-[#17233B]/10 pt-5"
+                            <div
+                                v-if="category.services.length > 0"
+                                class="space-y-6"
                             >
-                                <li
-                                    v-for="item in service.items"
-                                    :key="item"
-                                    class="flex gap-3 text-sm text-[#17233B]/70"
+                                <div
+                                    class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between"
                                 >
-                                    <span class="text-[#B18A45]">●</span>
-                                    {{ item }}
-                                </li>
-                            </ul>
-                        </article>
+                                    <div>
+                                        <span
+                                            class="text-xs font-bold tracking-[0.2em] text-[#B18A45] uppercase"
+                                        >
+                                            {{ category.name }}
+                                        </span>
+                                        <h2
+                                            class="mt-1 text-3xl font-bold md:text-4xl"
+                                        >
+                                            {{
+                                                category.name ===
+                                                'Individual Services'
+                                                    ? 'For Individuals'
+                                                    : 'For Organizations'
+                                            }}
+                                        </h2>
+                                        <p
+                                            v-if="category.description"
+                                            class="mt-3 max-w-2xl leading-7 text-[#17233B]/65"
+                                        >
+                                            {{ category.description }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+                                >
+                                    <article
+                                        v-for="service in category.services"
+                                        :key="service.id"
+                                        class="rounded-2xl border border-[#17233B]/10 bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg"
+                                    >
+                                        <img
+                                            v-if="service.cover_image_url"
+                                            :src="service.cover_image_url"
+                                            :alt="service.title"
+                                            class="mb-5 h-40 w-full rounded-xl object-cover"
+                                            loading="lazy"
+                                        />
+
+                                        <h3 class="mb-3 text-xl font-bold">
+                                            {{ service.title }}
+                                        </h3>
+
+                                        <p
+                                            v-if="service.short_description"
+                                            class="mb-4 line-clamp-3 text-sm leading-7 text-[#17233B]/70"
+                                        >
+                                            {{ service.short_description }}
+                                        </p>
+
+                                        <div
+                                            class="mt-auto border-t border-[#17233B]/10 pt-4"
+                                        >
+                                            <Link
+                                                :href="`/services/${service.slug}`"
+                                                class="inline-flex font-semibold text-[#B18A45] transition hover:text-[#17233B]"
+                                            >
+                                                View service →
+                                            </Link>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </template>
                     </div>
                 </div>
             </section>
@@ -296,12 +308,12 @@ const process = [
 
                     <div class="grid gap-8 md:grid-cols-3">
                         <article
-                            v-for="step in process"
-                            :key="step.number"
+                            v-for="(step, index) in process"
+                            :key="index"
                             class="border-t border-[#D8B978]/50 pt-6"
                         >
                             <span class="text-sm font-bold text-[#D8B978]">
-                                STEP {{ step.number }}
+                                STEP {{ index + 1 }}
                             </span>
                             <h3 class="mt-4 text-2xl font-bold">
                                 {{ step.title }}
