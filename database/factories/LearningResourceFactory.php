@@ -5,14 +5,9 @@ namespace Database\Factories;
 use App\Models\LearningResource;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<LearningResource>
- */
 class LearningResourceFactory extends Factory
 {
-    /**
-     * @return array<string, mixed>
-     */
+    /** @extends Factory<LearningResource> */
     public function definition(): array
     {
         return [
@@ -20,6 +15,7 @@ class LearningResourceFactory extends Factory
             'course_id' => null,
             'lesson_id' => null,
             'course_category_id' => null,
+            'resource_category_id' => null,
             'title' => fake()->sentence(3),
             'description' => fake()->sentence(),
             'file_path' => 'learning-resources/guide.pdf',
@@ -29,6 +25,7 @@ class LearningResourceFactory extends Factory
             'file_size' => 1024,
             'sort_order' => 0,
             'status' => 'draft',
+            'resource_type' => 'learning',
         ];
     }
 
@@ -36,6 +33,20 @@ class LearningResourceFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => 'published',
+        ]);
+    }
+
+    public function general(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'resource_type' => 'general',
+        ]);
+    }
+
+    public function learning(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'resource_type' => 'learning',
         ]);
     }
 }

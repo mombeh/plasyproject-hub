@@ -10,7 +10,9 @@ use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LearningController;
 use App\Http\Controllers\Admin\LearningResourceController as AdminLearningResourceController;
 use App\Http\Controllers\Admin\LessonController;
+use App\Http\Controllers\Admin\ProfessionalDocumentController as AdminProfessionalDocumentController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ResourceCategoryController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\ServiceEnquiryController;
@@ -20,6 +22,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LearnController;
 use App\Http\Controllers\LearningResourceController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProfessionalDocumentController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ServiceEnquiryController as PublicServiceEnquiryController;
@@ -44,6 +47,13 @@ Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name
 Route::post('/services/{service}/enquiries', [PublicServiceEnquiryController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('services.enquiries.store');
+
+Route::get('/resources', [LearnController::class, 'resources'])->name('resources');
+Route::get('/resources/{learningResource}/download', [LearningResourceController::class, 'download'])
+    ->name('resources.download');
+
+Route::get('/cv/download', [ProfessionalDocumentController::class, 'downloadCv'])
+    ->name('cv.download');
 
 Route::get('/blog', [PublicArticleController::class, 'index'])
     ->name('blog.index');
@@ -227,6 +237,40 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])->group(functio
         ->name('admin.homepage.update');
     Route::patch('dashboard/homepage/sections/{homepageSection}', [HomepageController::class, 'updateSection'])
         ->name('admin.homepage.sections.update');
+
+    // Professional Documents (CV, Portfolio, etc.)
+    Route::get('dashboard/documents', [AdminProfessionalDocumentController::class, 'index'])
+        ->name('admin.documents.index');
+    Route::get('dashboard/documents/create', [AdminProfessionalDocumentController::class, 'create'])
+        ->name('admin.documents.create');
+    Route::post('dashboard/documents', [AdminProfessionalDocumentController::class, 'store'])
+        ->name('admin.documents.store');
+    Route::get('dashboard/documents/{professionalDocument}/edit', [AdminProfessionalDocumentController::class, 'edit'])
+        ->name('admin.documents.edit');
+    Route::put('dashboard/documents/{professionalDocument}', [AdminProfessionalDocumentController::class, 'update'])
+        ->name('admin.documents.update');
+    Route::delete('dashboard/documents/{professionalDocument}', [AdminProfessionalDocumentController::class, 'destroy'])
+        ->name('admin.documents.destroy');
+    Route::post('dashboard/documents/{professionalDocument}/publish', [AdminProfessionalDocumentController::class, 'publish'])
+        ->name('admin.documents.publish');
+    Route::post('dashboard/documents/{professionalDocument}/unpublish', [AdminProfessionalDocumentController::class, 'unpublish'])
+        ->name('admin.documents.unpublish');
+    Route::post('dashboard/documents/{professionalDocument}/primary-cv', [AdminProfessionalDocumentController::class, 'setPrimaryCv'])
+        ->name('admin.documents.primary-cv');
+
+    // Resource Categories
+    Route::get('dashboard/resources/categories', [ResourceCategoryController::class, 'index'])
+        ->name('admin.resources.categories.index');
+    Route::get('dashboard/resources/categories/create', [ResourceCategoryController::class, 'create'])
+        ->name('admin.resources.categories.create');
+    Route::post('dashboard/resources/categories', [ResourceCategoryController::class, 'store'])
+        ->name('admin.resources.categories.store');
+    Route::get('dashboard/resources/categories/{resourceCategory}/edit', [ResourceCategoryController::class, 'edit'])
+        ->name('admin.resources.categories.edit');
+    Route::put('dashboard/resources/categories/{resourceCategory}', [ResourceCategoryController::class, 'update'])
+        ->name('admin.resources.categories.update');
+    Route::delete('dashboard/resources/categories/{resourceCategory}', [ResourceCategoryController::class, 'destroy'])
+        ->name('admin.resources.categories.destroy');
 
     Route::patch('dashboard/enquiries/{contactEnquiry}', [ContactEnquiryController::class, 'update'])
         ->name('enquiries.update');

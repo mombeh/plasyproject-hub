@@ -69,6 +69,15 @@ interface FeaturedService {
     estimated_duration: string | null;
 }
 
+interface PrimaryCv {
+    id: number;
+    title: string;
+    slug: string;
+    original_filename: string | null;
+    file_type: string | null;
+    file_size: number | null;
+}
+
 const props = defineProps<{
     homepageSettings: HomepageSettings;
     visibleSections: string[];
@@ -77,6 +86,7 @@ const props = defineProps<{
     portfolioProjects: PortfolioProject[];
     featuredCourses: FeaturedCourse[];
     featuredServices: FeaturedService[];
+    primaryCv: PrimaryCv | null;
 }>();
 
 const {
@@ -183,6 +193,26 @@ const featuredServicesList = props.featuredServices;
                                 class="rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                             >
                                 {{ hero_secondary_cta_text }}
+                            </a>
+                            <a
+                                v-if="primaryCv"
+                                :href="`/cv/download`"
+                                class="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                            >
+                                <svg
+                                    class="size-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    />
+                                </svg>
+                                Download CV
                             </a>
                         </div>
 
@@ -298,12 +328,34 @@ const featuredServicesList = props.featuredServices;
                         <p class="text-base leading-8 text-[#697386]">
                             {{ about_description }}
                         </p>
-                        <a
-                            :href="about_button_url"
-                            class="mt-7 inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
-                        >
-                            {{ about_button_text }} →
-                        </a>
+                        <div class="mt-7 flex flex-wrap gap-4">
+                            <a
+                                :href="about_button_url"
+                                class="inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
+                            >
+                                {{ about_button_text }} →
+                            </a>
+                            <a
+                                v-if="primaryCv"
+                                :href="`/cv/download`"
+                                class="inline-flex items-center gap-2 rounded-full border border-[#B58A45] px-5 py-2.5 text-sm font-semibold text-[#B58A45] transition hover:bg-[#B58A45]/10"
+                            >
+                                <svg
+                                    class="size-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    />
+                                </svg>
+                                Download CV
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>

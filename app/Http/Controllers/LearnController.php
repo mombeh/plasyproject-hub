@@ -158,4 +158,25 @@ class LearnController extends Controller
             && $course->published_at !== null
             && $course->published_at->lte(now());
     }
+
+    public function resources(): Response
+    {
+        $categories = \App\Models\ResourceCategory::query()
+            ->visible()
+            ->get(['id', 'name', 'slug', 'description']);
+
+        $resources = LearningResource::query()
+            ->published()
+            ->general()
+            ->with(['resourceCategory:id,name,slug', 'course:id,title,slug'])
+            ->orderBy('sort_order')
+            ->latest('updated_at')
+            ->paginate(12)
+            ->withQueryString();
+
+        return Inertia::render('Resources/Index', [
+            'categories' => $categories,
+            'resources' => $resources,
+        ]);
+    }
 }

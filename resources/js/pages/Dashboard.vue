@@ -10,6 +10,7 @@ import {
     Newspaper,
     FolderKanban,
     Layout,
+    FileText,
 } from '@lucide/vue';
 
 type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
@@ -106,6 +107,14 @@ const quickLinks = [
         href: '/dashboard/homepage',
         action: 'Manage homepage',
         icon: Layout,
+    },
+    {
+        title: 'Documents &amp; Resources',
+        description:
+            'Manage professional documents (CV, portfolio), resource library, and categories.',
+        href: '/dashboard/documents',
+        action: 'Manage documents',
+        icon: FileText,
     },
 ];
 
