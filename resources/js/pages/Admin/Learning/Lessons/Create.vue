@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send } from '@lucide/vue';
-import type { JSONContent } from '@tiptap/core';
-import ArticleEditor from '@/components/ArticleEditor.vue';
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send } from "@lucide/vue";
+import type { JSONContent } from "@tiptap/core";
+import ArticleEditor from "@/components/ArticleEditor.vue";
 
 interface Course {
     id: number;
@@ -27,24 +27,24 @@ const form = useForm<{
     video_url: string;
     estimated_minutes: number | null;
     sort_order: number | null;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     published_at: string;
 }>({
-    title: '',
-    slug: '',
-    excerpt: '',
+    title: "",
+    slug: "",
+    excerpt: "",
     content: {
-        type: 'doc',
-        content: [{ type: 'paragraph' }],
+        type: "doc",
+        content: [{ type: "paragraph" }],
     },
-    video_url: '',
+    video_url: "",
     estimated_minutes: null,
     sort_order: null,
-    status: 'draft',
-    published_at: '',
+    status: "draft",
+    published_at: "",
 });
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
 
     form.post(
@@ -53,7 +53,7 @@ function submit(status: 'draft' | 'published') {
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>
