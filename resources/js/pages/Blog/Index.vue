@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import PublicNavigation from '@/components/PublicNavigation.vue';
+import { Head, Link } from "@inertiajs/vue3";
+import PublicNavigation from "@/components/PublicNavigation.vue";
 
 interface Article {
     id: number;
@@ -35,12 +35,12 @@ defineProps<{
 }>();
 
 function formatDate(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
+        day: "numeric",
+        month: "long",
+        year: "numeric",
     });
 }
 </script>
@@ -86,7 +86,7 @@ function formatDate(date: string | null): string {
 
                     <p class="mt-5 text-sm text-white/55">
                         {{ articles.total }}
-                        {{ articles.total === 1 ? 'article' : 'articles' }}
+                        {{ articles.total === 1 ? "article" : "articles" }}
                         published
                     </p>
                 </div>
@@ -223,7 +223,7 @@ function formatDate(date: string | null): string {
                                         >
                                             {{
                                                 article.author?.name ||
-                                                'PlasyProject Hub'
+                                                "PlasyProject Hub"
                                             }}
                                         </span>
                                     </div>
