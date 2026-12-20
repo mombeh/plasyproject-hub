@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link } from "@inertiajs/vue3";
 import {
     ArrowLeft,
     BookOpen,
@@ -8,7 +8,7 @@ import {
     Layers,
     FileDown,
     PlayCircle,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
 interface Stats {
     categories: number;
@@ -27,7 +27,7 @@ interface RecentCourse {
     title: string;
     slug: string;
     difficulty: string;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
     updated_at: string;
@@ -44,36 +44,36 @@ defineProps<{
 
 const sections = [
     {
-        title: 'Courses',
+        title: "Courses",
         description:
-            'Create courses and manage modules, lessons and publishing.',
-        href: '/dashboard/learning/courses',
-        action: 'Manage courses',
+            "Create courses and manage modules, lessons and publishing.",
+        href: "/dashboard/learning/courses",
+        action: "Manage courses",
         icon: GraduationCap,
     },
     {
-        title: 'Categories',
-        description: 'Organize courses into learning areas and categories.',
-        href: '/dashboard/learning/categories',
-        action: 'Manage categories',
+        title: "Categories",
+        description: "Organize courses into learning areas and categories.",
+        href: "/dashboard/learning/categories",
+        action: "Manage categories",
         icon: FolderOpen,
     },
     {
-        title: 'Learning Resources',
-        description: 'Upload and manage downloadable learning materials.',
-        href: '/dashboard/learning/resources',
-        action: 'Manage resources',
+        title: "Learning Resources",
+        description: "Upload and manage downloadable learning materials.",
+        href: "/dashboard/learning/resources",
+        action: "Manage resources",
         icon: FileDown,
     },
 ];
 
 function formatDate(date: string | null): string {
-    if (!date) return '—';
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
+        day: "numeric",
+        month: "short",
+        year: "numeric",
     });
 }
 </script>
@@ -247,7 +247,7 @@ function formatDate(date: string | null): string {
                             {{ course.title }}
                         </Link>
                         <p class="mt-1 text-xs text-muted-foreground">
-                            {{ course.category?.name || 'Uncategorized' }}
+                            {{ course.category?.name || "Uncategorized" }}
                             · {{ course.difficulty }} · Updated
                             {{ formatDate(course.updated_at) }}
                         </p>
@@ -261,9 +261,9 @@ function formatDate(date: string | null): string {
                         "
                     >
                         {{
-                            course.status === 'published'
-                                ? 'Published'
-                                : 'Draft'
+                            course.status === "published"
+                                ? "Published"
+                                : "Draft"
                         }}
                     </span>
                 </li>
