@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import ArticleContent from '@/components/ArticleContent.vue';
-import type { JSONContent } from '@tiptap/core';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import ArticleContent from "@/components/ArticleContent.vue";
+import type { JSONContent } from "@tiptap/core";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface Category {
     id: number;
@@ -72,7 +72,7 @@ const metaDescription = (props.lesson.excerpt ?? props.lesson.title).slice(
 );
 
 function formatFileSize(bytes: number | null): string {
-    if (!bytes) return '';
+    if (!bytes) return "";
 
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -204,7 +204,7 @@ function formatFileSize(bytes: number | null): string {
                                     </template>
                                     <template v-else>
                                         {{
-                                            resource.original_filename || 'File'
+                                            resource.original_filename || "File"
                                         }}
                                         <span v-if="resource.file_size">
                                             ·
@@ -251,7 +251,7 @@ function formatFileSize(bytes: number | null): string {
                                     </template>
                                     <template v-else>
                                         {{
-                                            resource.original_filename || 'File'
+                                            resource.original_filename || "File"
                                         }}
                                         <span v-if="resource.file_size">
                                             ·
