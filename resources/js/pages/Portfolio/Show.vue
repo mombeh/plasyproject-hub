@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface Project {
     id: number;
@@ -43,18 +43,18 @@ const metaDescription = (
 ).slice(0, 160);
 
 function imageUrl(path: string): string {
-    return path.startsWith('http://') || path.startsWith('https://')
+    return path.startsWith("http://") || path.startsWith("https://")
         ? path
         : `/storage/${path}`;
 }
 
 function formatDate(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
+        day: "numeric",
+        month: "long",
+        year: "numeric",
     });
 }
 </script>
