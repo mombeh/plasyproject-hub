@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ref } from "vue";
 import {
     Search,
     Download,
@@ -11,8 +11,8 @@ import {
     FileImage,
     ExternalLink,
     Filter,
-} from '@lucide/vue';
-import PublicNavigation from '@/components/PublicNavigation.vue';
+} from "@lucide/vue";
+import PublicNavigation from "@/components/PublicNavigation.vue";
 
 interface ResourceCategory {
     id: number;
@@ -58,14 +58,14 @@ const searchForm = useForm<{
     search: string;
     category: string | null;
 }>({
-    search: '',
+    search: "",
     category: null,
 });
 
 const selectedCategory = ref<string | null>(null);
 
 function formatFileSize(bytes: number | null): string {
-    if (!bytes) return '—';
+    if (!bytes) return "—";
 
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -77,12 +77,12 @@ function getFileIcon(type: string | null): object {
     if (!type) return FileText;
 
     const t = type.toLowerCase();
-    if (['pdf'].includes(t)) return FileText;
-    if (['doc', 'docx', 'txt', 'rtf'].includes(t)) return FileText;
-    if (['xls', 'xlsx', 'csv', 'ods'].includes(t)) return FileSpreadsheet;
-    if (['ppt', 'pptx', 'odp'].includes(t)) return FileCode;
-    if (['mp4', 'mov', 'avi', 'webm'].includes(t)) return FileVideo;
-    if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(t))
+    if (["pdf"].includes(t)) return FileText;
+    if (["doc", "docx", "txt", "rtf"].includes(t)) return FileText;
+    if (["xls", "xlsx", "csv", "ods"].includes(t)) return FileSpreadsheet;
+    if (["ppt", "pptx", "odp"].includes(t)) return FileCode;
+    if (["mp4", "mov", "avi", "webm"].includes(t)) return FileVideo;
+    if (["jpg", "jpeg", "png", "gif", "webp", "svg"].includes(t))
         return FileImage;
 
     return FileText;
@@ -90,27 +90,27 @@ function getFileIcon(type: string | null): object {
 
 function downloadResource(resource: LearningResource): void {
     if (resource.external_url) {
-        window.open(resource.external_url, '_blank', 'noopener,noreferrer');
+        window.open(resource.external_url, "_blank", "noopener,noreferrer");
     } else {
         window.location.href = `/resources/${resource.id}/download`;
     }
 }
 
 function clearFilters(): void {
-    searchForm.search = '';
+    searchForm.search = "";
     searchForm.category = null;
     selectedCategory.value = null;
 }
 
 function submitSearch(): void {
-    searchForm.get('/resources', {
+    searchForm.get("/resources", {
         preserveScroll: true,
         replace: true,
     });
 }
 
 function formatType(type: string | null): string {
-    if (!type) return 'File';
+    if (!type) return "File";
     return type.toUpperCase();
 }
 </script>
@@ -189,7 +189,7 @@ function formatType(type: string | null): string {
                     >
                         <p class="text-sm text-muted-foreground">
                             Showing results for:
-                            <strong>{{ searchForm.search || 'all' }}</strong>
+                            <strong>{{ searchForm.search || "all" }}</strong>
                             <span v-if="searchForm.category">
                                 in
                                 <strong>{{
@@ -284,8 +284,8 @@ function formatType(type: string | null): string {
                                     <Download class="size-4" />
                                     {{
                                         resource.external_url
-                                            ? 'Open Link'
-                                            : 'Download'
+                                            ? "Open Link"
+                                            : "Download"
                                     }}
                                 </button>
                             </div>
@@ -303,8 +303,8 @@ function formatType(type: string | null): string {
                     <p class="mx-auto max-w-md text-muted-foreground">
                         {{
                             searchForm.search || searchForm.category
-                                ? 'Try adjusting your search or filter criteria.'
-                                : 'No downloadable resources are currently available. Check back soon!'
+                                ? "Try adjusting your search or filter criteria."
+                                : "No downloadable resources are currently available. Check back soon!"
                         }}
                     </p>
                     <button
