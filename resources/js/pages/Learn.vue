@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface Category {
     id: number;
@@ -45,26 +45,26 @@ defineProps<{
 
 const learningApproach = [
     {
-        number: '01',
-        title: 'Understand',
-        description: 'Start with the concepts and the reason they matter.',
+        number: "01",
+        title: "Understand",
+        description: "Start with the concepts and the reason they matter.",
     },
     {
-        number: '02',
-        title: 'Apply',
+        number: "02",
+        title: "Apply",
         description:
-            'Connect what you learn to practical examples and activities.',
+            "Connect what you learn to practical examples and activities.",
     },
     {
-        number: '03',
-        title: 'Improve',
+        number: "03",
+        title: "Improve",
         description:
-            'Build confidence through practice and continuous learning.',
+            "Build confidence through practice and continuous learning.",
     },
 ];
 
 function formatFileSize(bytes: number | null): string {
-    if (!bytes) return '';
+    if (!bytes) return "";
 
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -168,7 +168,7 @@ function formatFileSize(bytes: number | null): string {
                                     {{ course.excerpt }}
                                 </p>
                                 <p class="mt-3 text-xs text-[#17233B]/50">
-                                    {{ course.category?.name || 'General' }}
+                                    {{ course.category?.name || "General" }}
                                     · {{ course.difficulty }}
                                     <span v-if="course.estimated_duration">
                                         ·
@@ -206,7 +206,7 @@ function formatFileSize(bytes: number | null): string {
                                     <span
                                         class="text-xs font-bold tracking-[0.2em] text-[#B18A45] uppercase"
                                     >
-                                        {{ course.category?.name || 'Course' }}
+                                        {{ course.category?.name || "Course" }}
                                     </span>
                                 </div>
 
@@ -252,8 +252,8 @@ function formatFileSize(bytes: number | null): string {
                                             {{ course.modules_count }}
                                             {{
                                                 course.modules_count === 1
-                                                    ? 'module'
-                                                    : 'modules'
+                                                    ? "module"
+                                                    : "modules"
                                             }}
                                         </span>
                                         <span v-if="course.estimated_duration">
@@ -317,7 +317,7 @@ function formatFileSize(bytes: number | null): string {
                                 <span
                                     class="text-3xl font-bold text-[#B18A45]/60"
                                 >
-                                    {{ String(index + 1).padStart(2, '0') }}
+                                    {{ String(index + 1).padStart(2, "0") }}
                                 </span>
                                 <span
                                     class="text-right text-[10px] font-bold tracking-[0.15em] text-[#9A773C] uppercase"
@@ -366,15 +366,15 @@ function formatFileSize(bytes: number | null): string {
                                 {{ category.courses_count }}
                                 {{
                                     category.courses_count === 1
-                                        ? 'course'
-                                        : 'courses'
+                                        ? "course"
+                                        : "courses"
                                 }}
                                 ·
                                 {{ category.resources_count }}
                                 {{
                                     category.resources_count === 1
-                                        ? 'resource'
-                                        : 'resources'
+                                        ? "resource"
+                                        : "resources"
                                 }}
                             </p>
                         </article>
@@ -430,7 +430,7 @@ function formatFileSize(bytes: number | null): string {
                                     External resource
                                 </template>
                                 <template v-else>
-                                    {{ resource.original_filename || 'File' }}
+                                    {{ resource.original_filename || "File" }}
                                     <span v-if="resource.file_type">
                                         ·
                                         {{ resource.file_type.toUpperCase() }}
