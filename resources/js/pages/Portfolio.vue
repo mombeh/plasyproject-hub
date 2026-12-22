@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface Project {
     id: number;
@@ -159,7 +159,7 @@ defineProps<{
                                 <span
                                     class="text-3xl font-bold text-[#B18A45]/60"
                                 >
-                                    {{ String(index + 1).padStart(2, '0') }}
+                                    {{ String(index + 1).padStart(2, "0") }}
                                 </span>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span
