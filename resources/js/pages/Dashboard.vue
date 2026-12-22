@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { dashboard } from '@/routes';
+import { computed, ref } from "vue";
+import { Head, Link, router } from "@inertiajs/vue3";
+import { dashboard } from "@/routes";
 import {
     BookOpen,
     Globe,
@@ -11,9 +11,9 @@ import {
     FolderKanban,
     Layout,
     FileText,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
-type EnquiryStatus = 'new' | 'read' | 'replied' | 'archived';
+type EnquiryStatus = "new" | "read" | "replied" | "archived";
 
 interface Enquiry {
     id: number;
@@ -47,7 +47,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Dashboard',
+                title: "Dashboard",
                 href: dashboard(),
             },
         ],
@@ -56,80 +56,80 @@ defineOptions({
 
 const quickLinks = [
     {
-        title: 'Learning Management',
+        title: "Learning Management",
         description:
-            'Manage courses, categories, lessons and learning resources.',
-        href: '/dashboard/learning',
-        action: 'Manage learning',
+            "Manage courses, categories, lessons and learning resources.",
+        href: "/dashboard/learning",
+        action: "Manage learning",
         icon: BookOpen,
     },
     {
-        title: 'Services',
+        title: "Services",
         description:
-            'Review the services offered to individuals and organizations.',
-        href: '/services',
-        action: 'View services',
+            "Review the services offered to individuals and organizations.",
+        href: "/services",
+        action: "View services",
         icon: Globe,
     },
     {
-        title: 'Service Management',
+        title: "Service Management",
         description:
-            'Create, edit, publish, and manage services and categories.',
-        href: '/dashboard/services',
-        action: 'Manage services',
+            "Create, edit, publish, and manage services and categories.",
+        href: "/dashboard/services",
+        action: "Manage services",
         icon: Globe,
     },
     {
-        title: 'Contact',
-        description: 'Preview the public contact page and enquiry form.',
-        href: '/contact',
-        action: 'View contact page',
+        title: "Contact",
+        description: "Preview the public contact page and enquiry form.",
+        href: "/contact",
+        action: "View contact page",
         icon: Mail,
     },
     {
-        title: 'Blog Management',
-        description: 'Create, edit, publish, and manage articles.',
-        href: '/dashboard/blog',
-        action: 'Manage articles',
+        title: "Blog Management",
+        description: "Create, edit, publish, and manage articles.",
+        href: "/dashboard/blog",
+        action: "Manage articles",
         icon: Newspaper,
     },
     {
-        title: 'Portfolio',
-        description: 'Create, edit, publish, and manage portfolio projects.',
-        href: '/dashboard/portfolio',
-        action: 'Manage projects',
+        title: "Portfolio",
+        description: "Create, edit, publish, and manage portfolio projects.",
+        href: "/dashboard/portfolio",
+        action: "Manage projects",
         icon: FolderKanban,
     },
     {
-        title: 'Homepage Content',
+        title: "Homepage Content",
         description:
-            'Manage homepage hero, about, sections and promotional content.',
-        href: '/dashboard/homepage',
-        action: 'Manage homepage',
+            "Manage homepage hero, about, sections and promotional content.",
+        href: "/dashboard/homepage",
+        action: "Manage homepage",
         icon: Layout,
     },
     {
-        title: 'Documents &amp; Resources',
+        title: "Documents &amp; Resources",
         description:
-            'Manage professional documents (CV, portfolio), resource library, and categories.',
-        href: '/dashboard/documents',
-        action: 'Manage documents',
+            "Manage professional documents (CV, portfolio), resource library, and categories.",
+        href: "/dashboard/documents",
+        action: "Manage documents",
         icon: FileText,
     },
 ];
 
-const search = ref('');
-const selectedStatus = ref('all');
+const search = ref("");
+const selectedStatus = ref("all");
 const selectedEnquiry = ref<Enquiry | null>(null);
 const updatingId = ref<number | null>(null);
 const deletingId = ref<number | null>(null);
 const enquiryToDelete = ref<Enquiry | null>(null);
 
 const statuses: { value: EnquiryStatus; label: string }[] = [
-    { value: 'new', label: 'New' },
-    { value: 'read', label: 'Read' },
-    { value: 'replied', label: 'Replied' },
-    { value: 'archived', label: 'Archived' },
+    { value: "new", label: "New" },
+    { value: "read", label: "Read" },
+    { value: "replied", label: "Replied" },
+    { value: "archived", label: "Archived" },
 ];
 
 const filteredEnquiries = computed(() => {
@@ -137,7 +137,7 @@ const filteredEnquiries = computed(() => {
 
     return props.enquiries.filter((enquiry) => {
         const matchesStatus =
-            selectedStatus.value === 'all' ||
+            selectedStatus.value === "all" ||
             enquiry.status === selectedStatus.value;
 
         const matchesSearch =
@@ -155,23 +155,23 @@ const filteredEnquiries = computed(() => {
 });
 
 const statisticCards = computed(() => [
-    { label: 'Total enquiries', value: props.stats.total },
-    { label: 'New', value: props.stats.new },
-    { label: 'Read', value: props.stats.read },
-    { label: 'Replied', value: props.stats.replied },
-    { label: 'Archived', value: props.stats.archived },
+    { label: "Total enquiries", value: props.stats.total },
+    { label: "New", value: props.stats.new },
+    { label: "Read", value: props.stats.read },
+    { label: "Replied", value: props.stats.replied },
+    { label: "Archived", value: props.stats.archived },
 ]);
 
 function formatDate(date: string | null): string {
-    if (!date) return 'Not available';
+    if (!date) return "Not available";
 
     const parsed = new Date(date);
 
-    if (Number.isNaN(parsed.getTime())) return 'Not available';
+    if (Number.isNaN(parsed.getTime())) return "Not available";
 
-    return new Intl.DateTimeFormat('en-GB', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
+    return new Intl.DateTimeFormat("en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
     }).format(parsed);
 }
 
@@ -408,7 +408,7 @@ function confirmDeleteEnquiry() {
                             {{
                                 selectedEnquiry.emailed_at
                                     ? `Sent ${formatDate(selectedEnquiry.emailed_at)}`
-                                    : 'Not confirmed as sent'
+                                    : "Not confirmed as sent"
                             }}
                         </p>
                     </div>
@@ -519,8 +519,8 @@ function confirmDeleteEnquiry() {
                                     >
                                         {{
                                             deletingId === enquiry.id
-                                                ? 'Deleting...'
-                                                : 'Delete'
+                                                ? "Deleting..."
+                                                : "Delete"
                                         }}
                                     </button>
                                 </div>
@@ -653,8 +653,8 @@ function confirmDeleteEnquiry() {
                     >
                         {{
                             deletingId !== null
-                                ? 'Deleting...'
-                                : 'Yes, delete enquiry'
+                                ? "Deleting..."
+                                : "Yes, delete enquiry"
                         }}
                     </button>
                 </div>
