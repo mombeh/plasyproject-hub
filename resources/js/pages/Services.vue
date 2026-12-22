@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface ServiceCategory {
     id: number;
@@ -39,25 +39,25 @@ defineProps<{
 
 const process = [
     {
-        number: '01',
-        title: 'Discuss',
-        description: 'Share your needs, challenges, and objectives.',
+        number: "01",
+        title: "Discuss",
+        description: "Share your needs, challenges, and objectives.",
     },
     {
-        number: '02',
-        title: 'Understand',
+        number: "02",
+        title: "Understand",
         description:
-            'Identify the support or service that fits your situation.',
+            "Identify the support or service that fits your situation.",
     },
     {
-        number: '03',
-        title: 'Plan',
-        description: 'Agree on the scope and practical next steps.',
+        number: "03",
+        title: "Plan",
+        description: "Agree on the scope and practical next steps.",
     },
 ];
 
 function imageUrl(path: string): string {
-    return path.startsWith('http://') || path.startsWith('https://')
+    return path.startsWith("http://") || path.startsWith("https://")
         ? path
         : `/storage/${path}`;
 }
@@ -233,9 +233,9 @@ function imageUrl(path: string): string {
                                         >
                                             {{
                                                 category.name ===
-                                                'Individual Services'
-                                                    ? 'For Individuals'
-                                                    : 'For Organizations'
+                                                "Individual Services"
+                                                    ? "For Individuals"
+                                                    : "For Organizations"
                                             }}
                                         </h2>
                                         <p
