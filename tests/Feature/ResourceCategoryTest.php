@@ -44,45 +44,49 @@ test('administrators can create, edit and delete resource categories', function 
 
     $this->actingAs($admin)
         ->post('/dashboard/resources/categories', [
-            'name' => 'Project Management',
-            'slug' => 'project-management',
-            'description' => 'Templates and guides for project management.',
+            'name' => 'Print Templates',
+            'slug' => 'print-templates',
+            'description' => 'Printable project templates.',
             'sort_order' => 1,
             'is_visible' => true,
         ])
         ->assertRedirect(route('admin.resources.categories.index'));
 
-    $category = ResourceCategory::query()->where('slug', 'project-management')->firstOrFail();
+    $category = ResourceCategory::query()->where('slug', 'print-templates')->firstOrFail();
 
-    expect($category->name)->toBe('Project Management');
+    expect($category->name)->toBe('Print Templates');
 
     $this->actingAs($admin)
         ->put("/dashboard/resources/categories/{$category->id}", [
-            'name' => 'Project Management Templates',
-            'slug' => 'project-management-templates',
+            'name' => 'Print Templates & Forms',
+            'slug' => 'print-templates-forms',
             'description' => 'Updated description.',
             'sort_order' => 2,
             'is_visible' => true,
         ])
         ->assertRedirect(route('admin.resources.categories.index'));
 
-    expect($category->refresh()->name)->toBe('Project Management Templates');
+    expect($category->refresh()->name)->toBe('Print Templates & Forms');
+
+    $this->actingAs($admin)
+        ->get('/dashboard/resources/categories')
+        ->assertOk();
 
     $this->actingAs($admin)
         ->delete("/dashboard/resources/categories/{$category->id}")
         ->assertRedirect(route('admin.resources.categories.index'));
 
-    expect(ResourceCategory::query()->count())->toBe(0);
+    $this->assertDatabaseMissing('resource_categories', ['id' => $category->id]);
 });
 
 test('categories with associated resources cannot be deleted', function () {
     $admin = resourceAdmin();
-    $category = ResourceCategory::factory()->create(['name' => 'Templates']);
+    $category = ResourceCategory::factory()->create(['name' => 'Print Templates']);
     LearningResource::factory()->create(['resource_category_id' => $category->id]);
 
     $this->actingAs($admin)
         ->delete("/dashboard/resources/categories/{$category->id}")
         ->assertSessionHasErrors('category');
 
-    expect(ResourceCategory::query()->count())->toBe(1);
+    expect(ResourceCategory::query()->where('id', $category->id)->exists())->toBeTrue();
 });

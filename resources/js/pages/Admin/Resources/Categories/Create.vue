@@ -46,7 +46,9 @@ const inputClass =
         </div>
 
         <form @submit.prevent="submit" class="space-y-6">
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6"
+            >
                 <h2 class="mb-5 font-semibold text-foreground">
                     Category information
                 </h2>
@@ -93,7 +95,8 @@ const inputClass =
                             :class="inputClass"
                         />
                         <p class="mt-1 text-xs text-muted-foreground">
-                            URL-friendly identifier. Only lowercase letters, numbers, and hyphens.
+                            URL-friendly identifier. Only lowercase letters,
+                            numbers, and hyphens.
                         </p>
                         <p
                             v-if="form.errors.slug"
@@ -149,7 +152,9 @@ const inputClass =
                             </p>
                         </div>
 
-                        <label class="flex items-center gap-3 text-sm font-medium">
+                        <label
+                            class="flex items-center gap-3 text-sm font-medium"
+                        >
                             <input
                                 v-model="form.is_visible"
                                 type="checkbox"

@@ -122,12 +122,15 @@ const inputClass =
                 Edit Professional Document
             </h1>
             <p class="mt-1 text-sm text-muted-foreground">
-                Update "{{ document.title }}". Uploading a new file replaces the current one.
+                Update "{{ document.title }}". Uploading a new file replaces the
+                current one.
             </p>
         </div>
 
         <form @submit.prevent="submit('draft')" class="space-y-8">
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6"
+            >
                 <h2 class="mb-5 font-semibold text-foreground">
                     Document information
                 </h2>
@@ -234,7 +237,9 @@ const inputClass =
                             v-if="document.file_path"
                             class="text-sm text-muted-foreground"
                         >
-                            {{ document.original_filename || document.file_path }}
+                            {{
+                                document.original_filename || document.file_path
+                            }}
                             · {{ formatFileSize(document.file_size) }}
                         </p>
                         <p v-else class="text-sm text-muted-foreground">
@@ -249,7 +254,9 @@ const inputClass =
                         >
                             Replace with new file
                         </label>
-                        <div class="rounded-lg border border-dashed border-input bg-muted/30 p-5 text-center">
+                        <div
+                            class="rounded-lg border border-dashed border-input bg-muted/30 p-5 text-center"
+                        >
                             <input
                                 id="file"
                                 type="file"
@@ -330,19 +337,25 @@ const inputClass =
                     </div>
 
                     <div class="space-y-3">
-                        <label class="flex items-center gap-3 text-sm font-medium">
+                        <label
+                            class="flex items-center gap-3 text-sm font-medium"
+                        >
                             <input
                                 v-model="form.is_primary_cv"
                                 type="checkbox"
                                 class="size-4 rounded border-input accent-primary"
                             />
                             Primary CV
-                            <span class="text-xs font-normal text-muted-foreground">
+                            <span
+                                class="text-xs font-normal text-muted-foreground"
+                            >
                                 Only one published CV can be primary at a time.
                             </span>
                         </label>
 
-                        <label class="flex items-center gap-3 text-sm font-medium">
+                        <label
+                            class="flex items-center gap-3 text-sm font-medium"
+                        >
                             <input
                                 v-model="form.is_featured"
                                 type="checkbox"
@@ -354,7 +367,9 @@ const inputClass =
                 </div>
             </div>
 
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 sm:p-6"
+            >
                 <h2 class="mb-5 font-semibold text-foreground">
                     Publishing settings
                 </h2>

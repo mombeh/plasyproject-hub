@@ -56,7 +56,7 @@ Route::get('/resources/{learningResource}/download', [LearningResourceController
 Route::get('/cv/download', [ProfessionalDocumentController::class, 'downloadCv'])
     ->name('cv.download');
 
-Route::get('/documents/{professionalDocument}/download', [ProfessionalDocumentController::class, 'download'])
+Route::get('/documents/{document}/download', [ProfessionalDocumentController::class, 'download'])
     ->name('documents.download');
 
 Route::get('/blog', [PublicArticleController::class, 'index'])
@@ -249,17 +249,17 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])->group(functio
         ->name('admin.documents.create');
     Route::post('dashboard/documents', [AdminProfessionalDocumentController::class, 'store'])
         ->name('admin.documents.store');
-    Route::get('dashboard/documents/{professionalDocument}/edit', [AdminProfessionalDocumentController::class, 'edit'])
+    Route::get('dashboard/documents/{document}/edit', [AdminProfessionalDocumentController::class, 'edit'])
         ->name('admin.documents.edit');
-    Route::put('dashboard/documents/{professionalDocument}', [AdminProfessionalDocumentController::class, 'update'])
+    Route::put('dashboard/documents/{document}', [AdminProfessionalDocumentController::class, 'update'])
         ->name('admin.documents.update');
-    Route::delete('dashboard/documents/{professionalDocument}', [AdminProfessionalDocumentController::class, 'destroy'])
+    Route::delete('dashboard/documents/{document}', [AdminProfessionalDocumentController::class, 'destroy'])
         ->name('admin.documents.destroy');
-    Route::post('dashboard/documents/{professionalDocument}/publish', [AdminProfessionalDocumentController::class, 'publish'])
+    Route::post('dashboard/documents/{document}/publish', [AdminProfessionalDocumentController::class, 'publish'])
         ->name('admin.documents.publish');
-    Route::post('dashboard/documents/{professionalDocument}/unpublish', [AdminProfessionalDocumentController::class, 'unpublish'])
+    Route::post('dashboard/documents/{document}/unpublish', [AdminProfessionalDocumentController::class, 'unpublish'])
         ->name('admin.documents.unpublish');
-    Route::post('dashboard/documents/{professionalDocument}/primary-cv', [AdminProfessionalDocumentController::class, 'setPrimaryCv'])
+    Route::post('dashboard/documents/{document}/primary-cv', [AdminProfessionalDocumentController::class, 'setPrimaryCv'])
         ->name('admin.documents.primary-cv');
 
     // Resource Categories

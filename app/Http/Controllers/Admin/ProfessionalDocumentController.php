@@ -81,7 +81,7 @@ class ProfessionalDocumentController extends Controller
         DB::transaction(function () use ($request, $document) {
             $data = $request->validated();
 
-            $data['slug'] = $this->uniqueSlug($data['slug'] ?? $document->slug, $document->id);
+            $data['slug'] = $this->uniqueSlug($data['slug'] ?? $document->slug ?? Str::slug($data['title']), $document->id);
 
             if ($request->hasFile('file')) {
                 if ($document->file_path) {
@@ -132,12 +132,10 @@ class ProfessionalDocumentController extends Controller
 
     public function publish(ProfessionalDocument $document): RedirectResponse
     {
-        \Illuminate\Support\Facades\Log::debug('publish called', ['id' => $document->id, 'before' => $document->status]);
-        $updated = $document->update([
+        $document->update([
             'status' => 'published',
             'published_at' => $document->published_at ?? now(),
         ]);
-        \Illuminate\Support\Facades\Log::debug('publish updated', ['updated' => $updated, 'after' => $document->status, 'fresh' => $document->fresh()->status]);
 
         return back()->with('success', 'Document published successfully.');
     }

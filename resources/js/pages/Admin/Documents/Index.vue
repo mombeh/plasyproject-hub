@@ -269,9 +269,7 @@ function setPrimaryCv(document: ProfessionalDocument): void {
                                         <Download class="size-4" />
                                     </a>
                                     <button
-                                        v-if="
-                                            document.document_type === 'cv'
-                                        "
+                                        v-if="document.document_type === 'cv'"
                                         type="button"
                                         @click="setPrimaryCv(document)"
                                         class="text-muted-foreground transition hover:text-[#B58A45]"

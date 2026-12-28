@@ -17,7 +17,7 @@ function validDocumentData(array $overrides = []): array
         'slug' => '',
         'description' => 'A professional curriculum vitae.',
         'document_type' => 'cv',
-        'file' => UploadedFile::fake()->create('cv.pdf', 100, 'application/pdf'),
+        'file' => UploadedFile::fake()->create('cv.pdf', 1, 'application/pdf'),
         'is_primary_cv' => false,
         'is_featured' => false,
         'sort_order' => 0,
@@ -74,7 +74,7 @@ test('administrators can upload a cv', function () {
         ->and($document->document_type)->toBe('cv')
         ->and($document->original_filename)->toBe('cv.pdf')
         ->and($document->file_type)->toBe('pdf')
-        ->and($document->file_size)->toBe(100)
+        ->and($document->file_size)->toBe(1024)
         ->and($document->file_path)->not->toBeNull();
 
     Storage::disk('public')->assertExists($document->file_path);

@@ -81,7 +81,10 @@ const footerNavItems: NavItem[] = [
 
         <SidebarContent>
             <NavMain :items="mainNavItems" />
-            <NavMain :items="documentsNavItems" groupLabel="Documents and Resources" />
+            <NavMain
+                :items="documentsNavItems"
+                groupLabel="Documents and Resources"
+            />
         </SidebarContent>
 
         <SidebarFooter>

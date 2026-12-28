@@ -33,7 +33,13 @@ const props = defineProps<{
 }>();
 
 function deleteCategory(category: ResourceCategory): void {
-    if (!confirm('Are you sure you want to delete "' + category.name + '"? This action cannot be undone.')) {
+    if (
+        !confirm(
+            'Are you sure you want to delete "' +
+                category.name +
+                '"? This action cannot be undone.',
+        )
+    ) {
         return;
     }
 
@@ -56,13 +62,18 @@ function deleteCategory(category: ResourceCategory): void {
                 Back to dashboard
             </Link>
 
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div
+                class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+            >
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-foreground">
+                    <h1
+                        class="text-2xl font-bold tracking-tight text-foreground"
+                    >
                         Resource Categories
                     </h1>
                     <p class="mt-1 text-sm text-muted-foreground">
-                        Organize downloadable resources into categories for easier browsing.
+                        Organize downloadable resources into categories for
+                        easier browsing.
                     </p>
                 </div>
 
@@ -76,16 +87,21 @@ function deleteCategory(category: ResourceCategory): void {
             </div>
         </div>
 
-        <div v-if="flash?.success" class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+        <div
+            v-if="flash?.success"
+            class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+        >
             {{ flash.success }}
         </div>
 
-        <div class="overflow-hidden rounded-xl border border-sidebar-border bg-card">
+        <div
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card"
+        >
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[600px] text-left text-sm">
                     <thead class="border-b border-sidebar-border bg-muted/40">
                         <tr>
-                            <th class="px-5 py-3 font-medium w-10">Order</th>
+                            <th class="w-10 px-5 py-3 font-medium">Order</th>
                             <th class="px-5 py-3 font-medium">Name</th>
                             <th class="px-5 py-3 font-medium">Slug</th>
                             <th class="px-5 py-3 font-medium">Visibility</th>
@@ -101,7 +117,9 @@ function deleteCategory(category: ResourceCategory): void {
                             class="border-b border-sidebar-border last:border-0"
                         >
                             <td class="px-5 py-4">
-                                <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+                                <span
+                                    class="inline-flex items-center gap-1.5 text-muted-foreground"
+                                >
                                     <ArrowUpDown class="size-3.5" />
                                     {{ category.sort_order }}
                                 </span>
@@ -117,7 +135,9 @@ function deleteCategory(category: ResourceCategory): void {
                                     {{ category.description }}
                                 </p>
                             </td>
-                            <td class="px-5 py-4 text-muted-foreground font-mono text-sm">
+                            <td
+                                class="px-5 py-4 font-mono text-sm text-muted-foreground"
+                            >
                                 {{ category.slug }}
                             </td>
                             <td class="px-5 py-4">
@@ -130,12 +150,16 @@ function deleteCategory(category: ResourceCategory): void {
                                     "
                                 >
                                     {{
-                                        category.is_visible ? 'Visible' : 'Hidden'
+                                        category.is_visible
+                                            ? 'Visible'
+                                            : 'Hidden'
                                     }}
                                 </span>
                             </td>
                             <td class="px-5 py-4">
-                                <div class="flex items-center justify-end gap-3">
+                                <div
+                                    class="flex items-center justify-end gap-3"
+                                >
                                     <Link
                                         :href="`/dashboard/resources/categories/${category.id}/edit`"
                                         class="text-muted-foreground transition hover:text-primary"
@@ -155,8 +179,12 @@ function deleteCategory(category: ResourceCategory): void {
                             </td>
                         </tr>
                         <tr v-if="categories.data.length === 0">
-                            <td colspan="5" class="px-5 py-12 text-center text-muted-foreground">
-                                No resource categories yet. Create your first category.
+                            <td
+                                colspan="5"
+                                class="px-5 py-12 text-center text-muted-foreground"
+                            >
+                                No resource categories yet. Create your first
+                                category.
                             </td>
                         </tr>
                     </tbody>
