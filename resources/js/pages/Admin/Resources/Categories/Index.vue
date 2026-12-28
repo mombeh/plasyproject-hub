@@ -1,4 +1,4 @@
-<script setup lang="ts>
+<script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ArrowLeft, Plus, Pencil, Trash2, ArrowUpDown } from '@lucide/vue';
 

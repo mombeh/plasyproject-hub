@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
+import { resources } from '@/routes';
 
 const page = usePage();
 const isAdmin = computed(() => {
@@ -22,6 +23,7 @@ const navigation = [
     { label: 'About', href: '/about' },
     { label: 'Portfolio', href: '/portfolio' },
     { label: 'Learn', href: '/learn' },
+    { label: 'Resources', href: resources() },
     { label: 'Blog', href: '/blog' },
     { label: 'Services', href: '/services' },
     { label: 'Contact', href: '/contact' },

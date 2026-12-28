@@ -268,9 +268,8 @@ function setPrimaryCv(document: ProfessionalDocument): void {
                                     >
                                         <Download class="size-4" />
                                     </a>
-                                    <button
+                                    <                                        button
                                         v-if="
-                                            document.status === 'draft' &&
                                             document.document_type === 'cv'
                                         "
                                         type="button"

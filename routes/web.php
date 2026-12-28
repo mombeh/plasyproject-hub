@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ContactEnquiryController;
 use App\Http\Controllers\Admin\CourseCategoryController;
@@ -30,7 +31,7 @@ use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
-Route::inertia('/about', 'About')->name('about');
+Route::get('/about', AboutController::class)->name('about');
 Route::get('/portfolio', [PortfolioController::class, 'index'])
     ->name('portfolio');
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])
@@ -54,6 +55,9 @@ Route::get('/resources/{learningResource}/download', [LearningResourceController
 
 Route::get('/cv/download', [ProfessionalDocumentController::class, 'downloadCv'])
     ->name('cv.download');
+
+Route::get('/documents/{professionalDocument}/download', [ProfessionalDocumentController::class, 'download'])
+    ->name('documents.download');
 
 Route::get('/blog', [PublicArticleController::class, 'index'])
     ->name('blog.index');
