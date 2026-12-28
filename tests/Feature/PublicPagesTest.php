@@ -13,6 +13,7 @@ test('all public pages render successfully with expected inertia components', fu
     'about' => ['/about', 'About'],
     'portfolio' => ['/portfolio', 'Portfolio'],
     'learn' => ['/learn', 'Learn'],
+    'resources' => ['/resources', 'Resources/Index'],
     'services' => ['/services', 'Services'],
     'contact' => ['/contact', 'Contact'],
 ]);
