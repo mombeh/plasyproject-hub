@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import {
-    Award,
     Download,
     FileText,
     Globe,
@@ -38,11 +37,6 @@ const documentsNavItems: NavItem[] = [
         title: 'Professional Documents',
         href: adminRoutes.documents.index(),
         icon: FileText,
-    },
-    {
-        title: 'CV Management',
-        href: adminRoutes.documents.index(),
-        icon: Award,
     },
     {
         title: 'Resource Library',

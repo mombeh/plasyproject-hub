@@ -100,9 +100,15 @@ class LearningResource extends Model
     }
 
     /** @return BelongsTo<CourseCategory, $this> */
-    public function courseCategory(): BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(CourseCategory::class, 'course_category_id');
+    }
+
+    /** @return BelongsTo<CourseCategory, $this> */
+    public function courseCategory(): BelongsTo
+    {
+        return $this->category();
     }
 
     /** @return BelongsTo<ResourceCategory, $this> */
