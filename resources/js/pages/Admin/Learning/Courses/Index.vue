@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from "@inertiajs/vue3";
 import {
     Plus,
     Pencil,
@@ -10,14 +10,14 @@ import {
     Send,
     Star,
     Layers,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
 interface Course {
     id: number;
     title: string;
     slug: string;
     difficulty: string;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
     updated_at: string;
@@ -48,12 +48,12 @@ defineProps<{
 }>();
 
 function formatDate(date: string | null): string {
-    if (!date) return '—';
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
+        day: "numeric",
+        month: "short",
+        year: "numeric",
     });
 }
 
@@ -190,7 +190,7 @@ function toggleFeatured(course: Course) {
                             </td>
 
                             <td class="px-5 py-4 text-muted-foreground">
-                                {{ course.category?.name || 'Uncategorized' }}
+                                {{ course.category?.name || "Uncategorized" }}
                             </td>
 
                             <td class="px-5 py-4 text-muted-foreground">
@@ -208,9 +208,9 @@ function toggleFeatured(course: Course) {
                                     "
                                 >
                                     {{
-                                        course.status === 'published'
-                                            ? 'Published'
-                                            : 'Draft'
+                                        course.status === "published"
+                                            ? "Published"
+                                            : "Draft"
                                     }}
                                 </span>
                             </td>

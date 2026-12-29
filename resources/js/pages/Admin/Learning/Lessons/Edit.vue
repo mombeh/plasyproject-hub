@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send } from '@lucide/vue';
-import type { JSONContent } from '@tiptap/core';
-import ArticleEditor from '@/components/ArticleEditor.vue';
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send } from "@lucide/vue";
+import type { JSONContent } from "@tiptap/core";
+import ArticleEditor from "@/components/ArticleEditor.vue";
 
 interface Course {
     id: number;
@@ -23,7 +23,7 @@ interface Lesson {
     video_url: string | null;
     estimated_minutes: number | null;
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     published_at: string | null;
 }
 
@@ -34,10 +34,10 @@ const props = defineProps<{
 }>();
 
 function toDatetimeLocalValue(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     const parsed = new Date(date);
-    const pad = (value: number) => String(value).padStart(2, '0');
+    const pad = (value: number) => String(value).padStart(2, "0");
 
     return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
 }
@@ -50,24 +50,24 @@ const form = useForm<{
     video_url: string;
     estimated_minutes: number | null;
     sort_order: number | null;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     published_at: string;
 }>({
     title: props.lesson.title,
     slug: props.lesson.slug,
-    excerpt: props.lesson.excerpt ?? '',
+    excerpt: props.lesson.excerpt ?? "",
     content: props.lesson.content ?? {
-        type: 'doc',
-        content: [{ type: 'paragraph' }],
+        type: "doc",
+        content: [{ type: "paragraph" }],
     },
-    video_url: props.lesson.video_url ?? '',
+    video_url: props.lesson.video_url ?? "",
     estimated_minutes: props.lesson.estimated_minutes,
     sort_order: props.lesson.sort_order,
     status: props.lesson.status,
     published_at: toDatetimeLocalValue(props.lesson.published_at),
 });
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
 
     form.put(
@@ -76,7 +76,7 @@ function submit(status: 'draft' | 'published') {
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send, X, Image as ImageIcon } from '@lucide/vue';
+import { ref } from "vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send, X, Image as ImageIcon } from "@lucide/vue";
 
 interface CategoryOption {
     id: number;
@@ -17,14 +17,14 @@ interface Course {
     cover_image: string | null;
     cover_image_url: string | null;
     course_category_id: number | null;
-    difficulty: 'beginner' | 'intermediate' | 'advanced';
+    difficulty: "beginner" | "intermediate" | "advanced";
     estimated_duration: string | null;
     learning_objectives: string | null;
     prerequisites: string | null;
     target_audience: string | null;
     technologies: string[] | null;
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
 }
@@ -34,13 +34,13 @@ const props = defineProps<{
     categories: CategoryOption[];
 }>();
 
-const technologiesInput = ref((props.course.technologies ?? []).join(', '));
+const technologiesInput = ref((props.course.technologies ?? []).join(", "));
 
 function toDatetimeLocalValue(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     const parsed = new Date(date);
-    const pad = (value: number) => String(value).padStart(2, '0');
+    const pad = (value: number) => String(value).padStart(2, "0");
 
     return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
 }
@@ -53,29 +53,29 @@ const form = useForm<{
     cover_image: File | null;
     remove_cover_image: boolean;
     course_category_id: number | null;
-    difficulty: 'beginner' | 'intermediate' | 'advanced';
+    difficulty: "beginner" | "intermediate" | "advanced";
     estimated_duration: string;
     learning_objectives: string;
     prerequisites: string;
     target_audience: string;
     technologies: string[];
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string;
 }>({
     title: props.course.title,
     slug: props.course.slug,
-    excerpt: props.course.excerpt ?? '',
-    description: props.course.description ?? '',
+    excerpt: props.course.excerpt ?? "",
+    description: props.course.description ?? "",
     cover_image: null,
     remove_cover_image: false,
     course_category_id: props.course.course_category_id,
     difficulty: props.course.difficulty,
-    estimated_duration: props.course.estimated_duration ?? '',
-    learning_objectives: props.course.learning_objectives ?? '',
-    prerequisites: props.course.prerequisites ?? '',
-    target_audience: props.course.target_audience ?? '',
+    estimated_duration: props.course.estimated_duration ?? "",
+    learning_objectives: props.course.learning_objectives ?? "",
+    prerequisites: props.course.prerequisites ?? "",
+    target_audience: props.course.target_audience ?? "",
     technologies: props.course.technologies ?? [],
     sort_order: props.course.sort_order,
     status: props.course.status,
@@ -100,23 +100,23 @@ function removeCoverImage() {
     coverImagePreview.value = null;
 }
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
     form.technologies = technologiesInput.value
-        .split(',')
+        .split(",")
         .map((technology) => technology.trim())
         .filter(Boolean);
 
     form.transform((data) => ({
         ...data,
-        _method: 'put',
+        _method: "put",
     })).post(`/dashboard/learning/courses/${props.course.id}`, {
         forceFormData: true,
     });
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>

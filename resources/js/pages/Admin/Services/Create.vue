@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send, X, Image as ImageIcon } from '@lucide/vue';
+import { ref } from "vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send, X, Image as ImageIcon } from "@lucide/vue";
 
 interface CategoryOption {
     id: number;
@@ -13,7 +13,7 @@ const props = defineProps<{
     categories: CategoryOption[];
 }>();
 
-const technologiesInput = ref('');
+const technologiesInput = ref("");
 
 const form = useForm<{
     title: string;
@@ -34,40 +34,40 @@ const form = useForm<{
     technologies: string[];
     starting_price: string;
     external_url: string;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string;
 }>({
-    title: '',
-    slug: '',
+    title: "",
+    slug: "",
     service_category_id: null,
-    short_description: '',
-    description: '',
+    short_description: "",
+    description: "",
     cover_image: null,
     remove_cover_image: false,
     sort_order: null,
-    what_offers: '',
-    problems_addressed: '',
-    target_audience: '',
-    included: '',
-    deliverables: '',
-    requirements: '',
-    estimated_duration: '',
+    what_offers: "",
+    problems_addressed: "",
+    target_audience: "",
+    included: "",
+    deliverables: "",
+    requirements: "",
+    estimated_duration: "",
     technologies: [],
-    starting_price: '',
-    external_url: '',
-    status: 'draft',
+    starting_price: "",
+    external_url: "",
+    status: "draft",
     is_featured: false,
-    published_at: '',
+    published_at: "",
 });
 
 const coverImagePreview = ref<string | null>(null);
 
 function toDatetimeLocalValue(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     const parsed = new Date(date);
-    const pad = (value: number) => String(value).padStart(2, '0');
+    const pad = (value: number) => String(value).padStart(2, "0");
 
     return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
 }
@@ -87,20 +87,20 @@ function removeCoverImage() {
     coverImagePreview.value = null;
 }
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
     form.technologies = technologiesInput.value
-        .split(',')
+        .split(",")
         .map((technology) => technology.trim())
         .filter(Boolean);
 
-    form.post('/dashboard/services', {
+    form.post("/dashboard/services", {
         forceFormData: true,
     });
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>

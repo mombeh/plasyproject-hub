@@ -22,8 +22,10 @@ class UpdateLearningResourceRequest extends FormRequest
             'file' => ['nullable', 'file', 'max:10240', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,csv,odt,ods,odp,zip,jpg,jpeg,png,gif,webp'],
             'external_url' => ['nullable', 'url', 'max:2048'],
             'course_category_id' => ['nullable', 'integer', 'exists:course_categories,id'],
+            'resource_category_id' => ['nullable', 'integer', 'exists:resource_categories,id'],
             'course_id' => ['nullable', 'integer', 'exists:courses,id'],
             'lesson_id' => ['nullable', 'integer', 'exists:lessons,id'],
+            'resource_type' => ['nullable', Rule::in(['learning', 'general'])],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:10000'],
             'status' => ['required', Rule::in(['draft', 'published'])],
         ];

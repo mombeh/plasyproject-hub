@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send, X, Image as ImageIcon } from '@lucide/vue';
+import { ref } from "vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send, X, Image as ImageIcon } from "@lucide/vue";
 
 interface CategoryOption {
     id: number;
@@ -29,7 +29,7 @@ interface Service {
     technologies: string[] | null;
     starting_price: string | null;
     external_url: string | null;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
 }
@@ -39,19 +39,19 @@ const props = defineProps<{
     categories: CategoryOption[];
 }>();
 
-const technologiesInput = ref((props.service.technologies ?? []).join(', '));
+const technologiesInput = ref((props.service.technologies ?? []).join(", "));
 
 function toDatetimeLocalValue(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     const parsed = new Date(date);
-    const pad = (value: number) => String(value).padStart(2, '0');
+    const pad = (value: number) => String(value).padStart(2, "0");
 
     return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
 }
 
 function imageUrl(path: string): string {
-    return path.startsWith('http://') || path.startsWith('https://')
+    return path.startsWith("http://") || path.startsWith("https://")
         ? path
         : `/storage/${path}`;
 }
@@ -75,28 +75,28 @@ const form = useForm<{
     technologies: string[];
     starting_price: string;
     external_url: string;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string;
 }>({
     title: props.service.title,
     slug: props.service.slug,
     service_category_id: props.service.service_category_id,
-    short_description: props.service.short_description ?? '',
-    description: props.service.description ?? '',
+    short_description: props.service.short_description ?? "",
+    description: props.service.description ?? "",
     cover_image: null,
     remove_cover_image: false,
     sort_order: props.service.sort_order,
-    what_offers: props.service.what_offers ?? '',
-    problems_addressed: props.service.problems_addressed ?? '',
-    target_audience: props.service.target_audience ?? '',
-    included: props.service.included ?? '',
-    deliverables: props.service.deliverables ?? '',
-    requirements: props.service.requirements ?? '',
-    estimated_duration: props.service.estimated_duration ?? '',
+    what_offers: props.service.what_offers ?? "",
+    problems_addressed: props.service.problems_addressed ?? "",
+    target_audience: props.service.target_audience ?? "",
+    included: props.service.included ?? "",
+    deliverables: props.service.deliverables ?? "",
+    requirements: props.service.requirements ?? "",
+    estimated_duration: props.service.estimated_duration ?? "",
     technologies: props.service.technologies ?? [],
-    starting_price: props.service.starting_price ?? '',
-    external_url: props.service.external_url ?? '',
+    starting_price: props.service.starting_price ?? "",
+    external_url: props.service.external_url ?? "",
     status: props.service.status,
     is_featured: props.service.is_featured,
     published_at: toDatetimeLocalValue(props.service.published_at),
@@ -119,23 +119,23 @@ function removeCoverImage() {
     coverImagePreview.value = null;
 }
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
     form.technologies = technologiesInput.value
-        .split(',')
+        .split(",")
         .map((technology) => technology.trim())
         .filter(Boolean);
 
     form.transform((data) => ({
         ...data,
-        _method: 'put',
+        _method: "put",
     })).post(`/dashboard/services/${props.service.id}`, {
         forceFormData: true,
     });
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>
@@ -469,7 +469,7 @@ const inputClass =
                             class="text-sm text-muted-foreground"
                         >
                             {{
-                                service.cover_image.startsWith('http')
+                                service.cover_image.startsWith("http")
                                     ? service.cover_image
                                     : `/storage/${service.cover_image}`
                             }}

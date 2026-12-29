@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import ArticleContent from '@/components/ArticleContent.vue';
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
-import type { JSONContent } from '@tiptap/core';
+import ArticleContent from "@/components/ArticleContent.vue";
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
+import type { JSONContent } from "@tiptap/core";
 
 interface Article {
     id: number;
@@ -19,12 +19,12 @@ interface Article {
 defineProps<{ article: Article }>();
 
 function formatDate(date: string | null): string {
-    if (!date) return '';
+    if (!date) return "";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
+        day: "numeric",
+        month: "long",
+        year: "numeric",
     });
 }
 </script>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Save, Send, X, Image as ImageIcon } from '@lucide/vue';
+import { ref } from "vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import { ArrowLeft, Save, Send, X, Image as ImageIcon } from "@lucide/vue";
 
 interface CategoryOption {
     id: number;
@@ -12,7 +12,7 @@ defineProps<{
     categories: CategoryOption[];
 }>();
 
-const technologiesInput = ref('');
+const technologiesInput = ref("");
 
 const form = useForm<{
     title: string;
@@ -21,33 +21,33 @@ const form = useForm<{
     description: string;
     cover_image: File | null;
     course_category_id: number | null;
-    difficulty: 'beginner' | 'intermediate' | 'advanced';
+    difficulty: "beginner" | "intermediate" | "advanced";
     estimated_duration: string;
     learning_objectives: string;
     prerequisites: string;
     target_audience: string;
     technologies: string[];
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string;
 }>({
-    title: '',
-    slug: '',
-    excerpt: '',
-    description: '',
+    title: "",
+    slug: "",
+    excerpt: "",
+    description: "",
     cover_image: null,
     course_category_id: null,
-    difficulty: 'beginner',
-    estimated_duration: '',
-    learning_objectives: '',
-    prerequisites: '',
-    target_audience: '',
+    difficulty: "beginner",
+    estimated_duration: "",
+    learning_objectives: "",
+    prerequisites: "",
+    target_audience: "",
     technologies: [],
     sort_order: 0,
-    status: 'draft',
+    status: "draft",
     is_featured: false,
-    published_at: '',
+    published_at: "",
 });
 
 const coverImagePreview = ref<string | null>(null);
@@ -65,20 +65,20 @@ function removeCoverImage() {
     coverImagePreview.value = null;
 }
 
-function submit(status: 'draft' | 'published') {
+function submit(status: "draft" | "published") {
     form.status = status;
     form.technologies = technologiesInput.value
-        .split(',')
+        .split(",")
         .map((technology) => technology.trim())
         .filter(Boolean);
 
-    form.post('/dashboard/learning/courses', {
+    form.post("/dashboard/learning/courses", {
         forceFormData: true,
     });
 }
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 </script>
 
 <template>

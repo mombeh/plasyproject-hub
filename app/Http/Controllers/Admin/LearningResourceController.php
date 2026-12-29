@@ -138,15 +138,17 @@ class LearningResourceController extends Controller
         return back()->with('success', 'Resource unpublished successfully.');
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function formProps(): array
     {
         return [
             'categories' => CourseCategory::query()->orderBy('sort_order')->orderBy('id')->get(['id', 'name']),
+            'resourceCategories' => \App\Models\ResourceCategory::query()->visible()->get(['id', 'name']),
             'courses' => Course::query()->orderBy('title')->get(['id', 'title']),
             'lessons' => Lesson::query()->orderBy('title')->get(['id', 'title', 'course_id']),
+            'resourceTypes' => [
+                'learning' => 'Learning Resource (Course/Lesson)',
+                'general' => 'General Resource (Standalone)',
+            ],
         ];
     }
 

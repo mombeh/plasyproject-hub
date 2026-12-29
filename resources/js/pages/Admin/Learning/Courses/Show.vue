@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { computed, ref } from "vue";
+import { Head, Link, router, useForm } from "@inertiajs/vue3";
 import {
     ArrowLeft,
     ArrowDown,
@@ -13,7 +13,7 @@ import {
     Star,
     Trash2,
     X,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
 interface Lesson {
     id: number;
@@ -22,7 +22,7 @@ interface Lesson {
     excerpt: string | null;
     estimated_minutes: number | null;
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     published_at: string | null;
     course_module_id: number;
     resources?: unknown[];
@@ -33,7 +33,7 @@ interface CourseModule {
     title: string;
     description: string | null;
     sort_order: number;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     lessons: Lesson[];
 }
 
@@ -44,7 +44,7 @@ interface Course {
     excerpt: string | null;
     difficulty: string;
     estimated_duration: string | null;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
     category: { id: number; name: string; slug: string } | null;
@@ -59,21 +59,21 @@ const props = defineProps<{
 }>();
 
 const inputClass =
-    'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 
 const moduleForm = useForm({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     sort_order: null as number | null,
-    status: 'draft' as 'draft' | 'published',
+    status: "draft" as "draft" | "published",
 });
 
 const editingModuleId = ref<number | null>(null);
 const moduleEditForm = useForm({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     sort_order: 0,
-    status: 'draft' as 'draft' | 'published',
+    status: "draft" as "draft" | "published",
 });
 
 const lessonCount = computed(() =>
@@ -93,7 +93,7 @@ function submitModule() {
 function startEditModule(module: CourseModule) {
     editingModuleId.value = module.id;
     moduleEditForm.title = module.title;
-    moduleEditForm.description = module.description ?? '';
+    moduleEditForm.description = module.description ?? "";
     moduleEditForm.sort_order = module.sort_order;
     moduleEditForm.status = module.status;
     moduleEditForm.clearErrors();
@@ -266,9 +266,9 @@ function deleteCourse() {
                             "
                         >
                             {{
-                                course.status === 'published'
-                                    ? 'Published'
-                                    : 'Draft'
+                                course.status === "published"
+                                    ? "Published"
+                                    : "Draft"
                             }}
                         </span>
                         <span
@@ -280,9 +280,9 @@ function deleteCourse() {
                         </span>
                     </div>
                     <p class="mt-1 text-sm text-muted-foreground">
-                        {{ course.category?.name || 'Uncategorized' }} ·
+                        {{ course.category?.name || "Uncategorized" }} ·
                         {{ course.difficulty }} ·
-                        {{ course.estimated_duration || 'Duration not set' }}
+                        {{ course.estimated_duration || "Duration not set" }}
                         · {{ course.modules.length }} modules ·
                         {{ lessonCount }} lessons
                     </p>
@@ -350,7 +350,7 @@ function deleteCourse() {
                             class="size-4"
                             :fill="course.is_featured ? 'currentColor' : 'none'"
                         />
-                        {{ course.is_featured ? 'Featured' : 'Feature' }}
+                        {{ course.is_featured ? "Featured" : "Feature" }}
                     </button>
                     <button
                         type="button"
@@ -489,9 +489,9 @@ function deleteCourse() {
                                     "
                                 >
                                     {{
-                                        module.status === 'published'
-                                            ? 'Published'
-                                            : 'Draft'
+                                        module.status === "published"
+                                            ? "Published"
+                                            : "Draft"
                                     }}
                                 </span>
                             </div>
@@ -668,7 +668,7 @@ function deleteCourse() {
                                     {{
                                         lesson.estimated_minutes
                                             ? `${lesson.estimated_minutes} min`
-                                            : 'No time estimate'
+                                            : "No time estimate"
                                     }}
                                 </p>
                             </div>
@@ -683,9 +683,9 @@ function deleteCourse() {
                                     "
                                 >
                                     {{
-                                        lesson.status === 'published'
-                                            ? 'Published'
-                                            : 'Draft'
+                                        lesson.status === "published"
+                                            ? "Published"
+                                            : "Draft"
                                     }}
                                 </span>
                                 <button

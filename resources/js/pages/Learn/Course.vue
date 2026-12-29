@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { computed } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { computed } from "vue";
+import { Head, Link } from "@inertiajs/vue3";
 
 interface Category {
     id: number;
@@ -76,7 +76,7 @@ const lessonCount = computed(() =>
 );
 
 function formatFileSize(bytes: number | null): string {
-    if (!bytes) return '';
+    if (!bytes) return "";
 
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -159,10 +159,10 @@ function formatFileSize(bytes: number | null): string {
                             <p class="mt-6 text-sm text-white/55">
                                 {{ modules.length }}
                                 {{
-                                    modules.length === 1 ? 'module' : 'modules'
+                                    modules.length === 1 ? "module" : "modules"
                                 }}
                                 · {{ lessonCount }}
-                                {{ lessonCount === 1 ? 'lesson' : 'lessons' }}
+                                {{ lessonCount === 1 ? "lesson" : "lessons" }}
                                 <span v-if="course.estimated_duration">
                                     · {{ course.estimated_duration }}
                                 </span>
@@ -289,7 +289,7 @@ function formatFileSize(bytes: number | null): string {
                                                     {{
                                                         lesson.estimated_minutes
                                                             ? `${lesson.estimated_minutes} min`
-                                                            : ''
+                                                            : ""
                                                     }}
                                                 </span>
                                             </Link>
@@ -366,7 +366,7 @@ function formatFileSize(bytes: number | null): string {
                                         <template v-else>
                                             {{
                                                 resource.original_filename ||
-                                                'File'
+                                                "File"
                                             }}
                                             <span v-if="resource.file_size">
                                                 ·

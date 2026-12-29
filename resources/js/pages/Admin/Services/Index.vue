@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from "@inertiajs/vue3";
 import {
     Plus,
     Pencil,
@@ -8,7 +8,7 @@ import {
     EyeOff,
     Send,
     Star,
-} from '@lucide/vue';
+} from "@lucide/vue";
 
 interface Service {
     id: number;
@@ -16,7 +16,7 @@ interface Service {
     slug: string;
     short_description: string | null;
     category: { id: number; name: string } | null;
-    status: 'draft' | 'published';
+    status: "draft" | "published";
     is_featured: boolean;
     published_at: string | null;
     updated_at: string;
@@ -44,12 +44,12 @@ defineProps<{
 }>();
 
 function formatDate(date: string | null): string {
-    if (!date) return '—';
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
+        day: "numeric",
+        month: "short",
+        year: "numeric",
     });
 }
 
@@ -177,7 +177,7 @@ function toggleFeatured(service: Service) {
                             </p>
                         </td>
                         <td class="px-5 py-4 text-muted-foreground">
-                            {{ service.category?.name || 'Uncategorized' }}
+                            {{ service.category?.name || "Uncategorized" }}
                         </td>
                         <td class="px-5 py-4">
                             <span
@@ -189,9 +189,9 @@ function toggleFeatured(service: Service) {
                                 "
                             >
                                 {{
-                                    service.status === 'published'
-                                        ? 'Published'
-                                        : 'Draft'
+                                    service.status === "published"
+                                        ? "Published"
+                                        : "Draft"
                                 }}
                             </span>
                         </td>
@@ -212,7 +212,7 @@ function toggleFeatured(service: Service) {
                                             : 'none'
                                     "
                                 />
-                                {{ service.is_featured ? 'Featured' : '' }}
+                                {{ service.is_featured ? "Featured" : "" }}
                             </span>
                         </td>
                         <td class="px-5 py-4 text-muted-foreground">

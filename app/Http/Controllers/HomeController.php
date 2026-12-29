@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Course;
 use App\Models\HomepageSection;
 use App\Models\HomepageSettings;
+use App\Models\ProfessionalDocument;
 use App\Models\Project;
 use App\Models\Service;
 use Inertia\Inertia;
@@ -106,6 +107,18 @@ class HomeController extends Controller
                 ]);
         }
 
+        $primaryCv = ProfessionalDocument::query()
+            ->published()
+            ->primaryCv()
+            ->first([
+                'id',
+                'title',
+                'slug',
+                'original_filename',
+                'file_type',
+                'file_size',
+            ]);
+
         return Inertia::render('Welcome', [
             'homepageSettings' => $settings,
             'visibleSections' => $visibleSections,
@@ -114,6 +127,7 @@ class HomeController extends Controller
             'portfolioProjects' => $portfolioProjects,
             'featuredCourses' => $featuredCourses,
             'featuredServices' => $featuredServices,
+            'primaryCv' => $primaryCv,
         ]);
     }
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import PublicNavigation from '@/components/PublicNavigation.vue';
-import { Head, Link } from '@inertiajs/vue3';
-import { login } from '@/routes';
+import PublicNavigation from "@/components/PublicNavigation.vue";
+import { Head, Link } from "@inertiajs/vue3";
+import { login } from "@/routes";
 
 interface HomepageSettings {
     hero_heading: string;
@@ -69,6 +69,15 @@ interface FeaturedService {
     estimated_duration: string | null;
 }
 
+interface PrimaryCv {
+    id: number;
+    title: string;
+    slug: string;
+    original_filename: string | null;
+    file_type: string | null;
+    file_size: number | null;
+}
+
 const props = defineProps<{
     homepageSettings: HomepageSettings;
     visibleSections: string[];
@@ -77,24 +86,25 @@ const props = defineProps<{
     portfolioProjects: PortfolioProject[];
     featuredCourses: FeaturedCourse[];
     featuredServices: FeaturedService[];
+    primaryCv: PrimaryCv | null;
 }>();
 
 const {
-    hero_heading = 'Turning ideas into structured work',
-    hero_subtitle = 'A professional portfolio and learning hub for practical project management, workplace productivity and professional development.',
-    hero_primary_cta_text = 'Explore the Portfolio',
-    hero_primary_cta_url = '#portfolio',
-    hero_secondary_cta_text = 'Start Learning',
-    hero_secondary_cta_url = '#learn',
+    hero_heading = "Turning ideas into structured work",
+    hero_subtitle = "A professional portfolio and learning hub for practical project management, workplace productivity and professional development.",
+    hero_primary_cta_text = "Explore the Portfolio",
+    hero_primary_cta_url = "#portfolio",
+    hero_secondary_cta_text = "Start Learning",
+    hero_secondary_cta_url = "#learn",
     hero_image,
-    about_heading = 'Bringing structure, knowledge and people together.',
-    about_description = 'PlasyProject Hub is the professional portfolio and learning platform of Sirri Placidus, a Project Manager and Operations Coordinator based in Yaoundé, Cameroon.',
-    about_button_text = 'Connect and learn more',
-    about_button_url = '#contact',
-    promo_heading = 'Have a project or learning goal?',
+    about_heading = "Bringing structure, knowledge and people together.",
+    about_description = "PlasyProject Hub is the professional portfolio and learning platform of Sirri Placidus, a Project Manager and Operations Coordinator based in Yaoundé, Cameroon.",
+    about_button_text = "Connect and learn more",
+    about_button_url = "#contact",
+    promo_heading = "Have a project or learning goal?",
     promo_description = "Let's discuss how consulting, training or mentorship can support your next step.",
-    promo_button_text = 'Get in Touch',
-    promo_button_url = '#contact',
+    promo_button_text = "Get in Touch",
+    promo_button_url = "#contact",
 } = props.homepageSettings;
 
 const isSectionVisible = (key: string): boolean =>
@@ -103,18 +113,18 @@ const isSectionVisible = (key: string): boolean =>
 const sectionByKey = (key: string): HomepageSection | undefined =>
     props.sections.find((s) => s.section_key === key);
 
-const projectsSection = sectionByKey('projects');
-const learningSection = sectionByKey('learning');
-const servicesSection = sectionByKey('services');
-const articlesSection = sectionByKey('articles');
+const projectsSection = sectionByKey("projects");
+const learningSection = sectionByKey("learning");
+const servicesSection = sectionByKey("services");
+const articlesSection = sectionByKey("articles");
 
 const navigation = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Portfolio', href: '#portfolio' },
-    { label: 'Learn', href: '#learn' },
-    { label: 'Services', href: '#services' },
-    { label: 'Contact', href: '#contact' },
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Portfolio", href: "#portfolio" },
+    { label: "Learn", href: "#learn" },
+    { label: "Services", href: "#services" },
+    { label: "Contact", href: "#contact" },
 ];
 
 const featuredServicesList = props.featuredServices;
@@ -183,6 +193,26 @@ const featuredServicesList = props.featuredServices;
                                 class="rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                             >
                                 {{ hero_secondary_cta_text }}
+                            </a>
+                            <a
+                                v-if="primaryCv"
+                                :href="`/cv/download`"
+                                class="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                            >
+                                <svg
+                                    class="size-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    />
+                                </svg>
+                                Download CV
                             </a>
                         </div>
 
@@ -298,12 +328,34 @@ const featuredServicesList = props.featuredServices;
                         <p class="text-base leading-8 text-[#697386]">
                             {{ about_description }}
                         </p>
-                        <a
-                            :href="about_button_url"
-                            class="mt-7 inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
-                        >
-                            {{ about_button_text }} →
-                        </a>
+                        <div class="mt-7 flex flex-wrap gap-4">
+                            <a
+                                :href="about_button_url"
+                                class="inline-flex font-semibold text-[#17243A] transition hover:text-[#B58A45]"
+                            >
+                                {{ about_button_text }} →
+                            </a>
+                            <a
+                                v-if="primaryCv"
+                                :href="`/cv/download`"
+                                class="inline-flex items-center gap-2 rounded-full border border-[#B58A45] px-5 py-2.5 text-sm font-semibold text-[#B58A45] transition hover:bg-[#B58A45]/10"
+                            >
+                                <svg
+                                    class="size-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    />
+                                </svg>
+                                Download CV
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -329,13 +381,13 @@ const featuredServicesList = props.featuredServices;
                             >
                                 {{
                                     projectsSection?.heading ??
-                                    'Projects & Portfolio'
+                                    "Projects & Portfolio"
                                 }}
                             </h2>
                             <p class="mt-4 max-w-xl leading-7 text-[#697386]">
                                 {{
                                     projectsSection?.description ??
-                                    'Examples of project coordination, process organization and operational support.'
+                                    "Examples of project coordination, process organization and operational support."
                                 }}
                             </p>
                         </div>
@@ -343,7 +395,7 @@ const featuredServicesList = props.featuredServices;
                             {{
                                 String(portfolioProjects.length).padStart(
                                     2,
-                                    '0',
+                                    "0",
                                 )
                             }}
                             Case Studies
@@ -367,7 +419,7 @@ const featuredServicesList = props.featuredServices;
                                     <span
                                         class="text-sm font-semibold text-[#B58A45]"
                                     >
-                                        {{ String(index + 1).padStart(2, '0') }}
+                                        {{ String(index + 1).padStart(2, "0") }}
                                     </span>
                                     <span
                                         v-if="project.category"
@@ -387,7 +439,7 @@ const featuredServicesList = props.featuredServices;
                                     {{
                                         project.excerpt ??
                                         project.description ??
-                                        ''
+                                        ""
                                     }}
                                 </p>
                                 <span
@@ -441,13 +493,13 @@ const featuredServicesList = props.featuredServices;
                         >
                             {{
                                 learningSection?.heading ??
-                                'Build practical knowledge. Improve everyday work.'
+                                "Build practical knowledge. Improve everyday work."
                             }}
                         </h2>
                         <p class="mt-5 leading-7 text-[#697386]">
                             {{
                                 learningSection?.description ??
-                                'Explore accessible learning topics covering project management and the digital tools used in modern workplaces.'
+                                "Explore accessible learning topics covering project management and the digital tools used in modern workplaces."
                             }}
                         </p>
                     </div>
@@ -463,12 +515,12 @@ const featuredServicesList = props.featuredServices;
                             class="block rounded-2xl bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                         >
                             <span class="text-sm font-semibold text-[#B58A45]">
-                                {{ String(index + 1).padStart(2, '0') }}
+                                {{ String(index + 1).padStart(2, "0") }}
                             </span>
                             <p
                                 class="mt-4 text-xs font-semibold tracking-wider text-[#697386] uppercase"
                             >
-                                {{ course.category?.name || 'Course' }}
+                                {{ course.category?.name || "Course" }}
                                 · {{ course.difficulty }}
                             </p>
                             <h3 class="mt-3 text-lg font-semibold">
@@ -523,13 +575,13 @@ const featuredServicesList = props.featuredServices;
                             >
                                 {{
                                     articlesSection?.heading ??
-                                    'Latest Articles'
+                                    "Latest Articles"
                                 }}
                             </h2>
                             <p class="mt-4 max-w-xl text-[#697386]">
                                 {{
                                     articlesSection?.description ??
-                                    'Insights, ideas, and practical knowledge to support your learning and growth.'
+                                    "Insights, ideas, and practical knowledge to support your learning and growth."
                                 }}
                             </p>
                         </div>
@@ -571,7 +623,7 @@ const featuredServicesList = props.featuredServices;
                                     <p
                                         class="mb-3 text-xs font-semibold tracking-wider text-[#B58A45] uppercase"
                                     >
-                                        {{ article.category || 'Article' }}
+                                        {{ article.category || "Article" }}
                                     </p>
 
                                     <h3
@@ -594,10 +646,10 @@ const featuredServicesList = props.featuredServices;
                                         {{
                                             new Date(
                                                 article.published_at,
-                                            ).toLocaleDateString('en-US', {
-                                                month: 'long',
-                                                day: 'numeric',
-                                                year: 'numeric',
+                                            ).toLocaleDateString("en-US", {
+                                                month: "long",
+                                                day: "numeric",
+                                                year: "numeric",
                                             })
                                         }}
                                     </time>
@@ -634,7 +686,7 @@ const featuredServicesList = props.featuredServices;
                     >
                         {{
                             servicesSection?.heading ??
-                            'Practical support for people and organizations.'
+                            "Practical support for people and organizations."
                         }}
                     </h2>
                 </div>
