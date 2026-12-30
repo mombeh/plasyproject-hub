@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from "@inertiajs/vue3";
+import { toast } from "vue-sonner";
+import { useConfirm } from "@/composables/useConfirm";
 import {
     ArrowLeft,
     Eye,
@@ -51,14 +53,34 @@ function formatDate(date: string | null): string {
     });
 }
 
-function deleteService() {
-    if (!confirm(`Are you sure you want to delete "${props.service.title}"?`)) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteService(): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${props.service.title}?`,
+        description: 'This action will permanently delete this service. This operation cannot be undone.',
+        confirmLabel: 'Delete service',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/services/${props.service.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Service deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this service. Please try again.')
+        },
+    })
 }
 
 function publishService() {

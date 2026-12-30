@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import { ArrowLeft, Pencil, Plus, Trash2, X } from '@lucide/vue';
 
 interface Category {
@@ -84,18 +86,34 @@ function submitEdit(id: number) {
         });
 }
 
-function deleteCategory(category: Category) {
-    if (
-        !confirm(
-            `Are you sure you want to delete "${category.name}"? Courses assigned to it will prevent deletion.`,
-        )
-    ) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteCategory(category: Category): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${category.name}?`,
+        description: 'This action will permanently delete this category. This operation cannot be undone.',
+        confirmLabel: 'Delete category',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/learning/categories/${category.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Category deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this category. Please try again.')
+        },
+    })
 }
 </script>
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import {
     ArrowLeft,
     Download,
@@ -55,14 +57,34 @@ function formatFileSize(bytes: number | null): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function deleteResource(resource: LearningResource) {
-    if (!confirm(`Are you sure you want to delete "${resource.title}"?`)) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteResource(resource: LearningResource): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${resource.title}?`,
+        description: 'This action will permanently delete this resource. This operation cannot be undone.',
+        confirmLabel: 'Delete resource',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/learning/resources/${resource.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Resource deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this resource. Please try again.')
+        },
+    })
 }
 
 function publishResource(resource: LearningResource) {

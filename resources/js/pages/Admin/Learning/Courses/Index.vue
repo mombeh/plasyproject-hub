@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from "@inertiajs/vue3";
+import { toast } from "vue-sonner";
+import { useConfirm } from "@/composables/useConfirm";
 import {
     Plus,
     Pencil,
@@ -57,14 +59,34 @@ function formatDate(date: string | null): string {
     });
 }
 
-function deleteCourse(course: Course) {
-    if (!confirm(`Are you sure you want to delete "${course.title}"?`)) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteCourse(course: Course): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${course.title}?`,
+        description: 'This action will permanently delete this course. This operation cannot be undone.',
+        confirmLabel: 'Delete course',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/learning/courses/${course.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Course deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this course. Please try again.')
+        },
+    })
 }
 
 function publishCourse(course: Course) {

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import {
     Plus,
     Pencil,
@@ -57,15 +59,37 @@ function formatDate(date: string | null): string {
     });
 }
 
-function deleteProject(project: Project) {
-    if (!confirm(`Are you sure you want to delete "${project.title}"?`)) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteProject(project: Project): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${project.title}?`,
+        description: 'This action will permanently delete this project. This operation cannot be undone.',
+        confirmLabel: 'Delete project',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/portfolio/${project.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Project deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this project. Please try again.')
+        },
+    })
 }
+
+
 
 function publishProject(project: Project) {
     router.post(

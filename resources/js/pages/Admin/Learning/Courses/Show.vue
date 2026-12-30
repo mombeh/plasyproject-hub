@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { Head, Link, router, useForm } from "@inertiajs/vue3";
+import { toast } from "vue-sonner";
+import { useConfirm } from "@/composables/useConfirm";
 import {
     ArrowLeft,
     ArrowDown,
@@ -111,19 +113,37 @@ function submitModuleEdit(moduleId: number) {
     );
 }
 
-function deleteModule(module: CourseModule) {
-    if (
-        !confirm(
-            `Delete module "${module.title}"? Its lessons will also be deleted.`,
-        )
-    ) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteModule(module: CourseModule): Promise<void> {
+    const ok = await confirm({
+        title: `Delete module "${module.title}"?`,
+        description: 'Its lessons will also be deleted. This operation cannot be undone.',
+        confirmLabel: 'Delete module',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(
         `/dashboard/learning/courses/${props.course.id}/modules/${module.id}`,
-        { preserveScroll: true },
-    );
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                setLoading(false)
+                state.open = false
+                toast.success('Module deleted successfully.')
+            },
+            onError: () => {
+                setLoading(false)
+                state.open = false
+                toast.error('Unable to delete this module. Please try again.')
+            },
+        },
+    )
 }
 
 function publishModule(module: CourseModule) {
@@ -157,13 +177,35 @@ function moveModule(index: number, direction: -1 | 1) {
     );
 }
 
-function deleteLesson(module: CourseModule, lesson: Lesson) {
-    if (!confirm(`Delete lesson "${lesson.title}"?`)) return;
+async function deleteLesson(module: CourseModule, lesson: Lesson): Promise<void> {
+    const ok = await confirm({
+        title: `Delete lesson "${lesson.title}"?`,
+        description: 'This action will permanently delete this lesson. This operation cannot be undone.',
+        confirmLabel: 'Delete lesson',
+        destructive: true,
+    })
 
+    if (!ok) {
+        return
+    }
+
+    setLoading(true)
     router.delete(
         `/dashboard/learning/courses/${props.course.id}/modules/${module.id}/lessons/${lesson.id}`,
-        { preserveScroll: true },
-    );
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                setLoading(false)
+                state.open = false
+                toast.success('Lesson deleted successfully.')
+            },
+            onError: () => {
+                setLoading(false)
+                state.open = false
+                toast.error('Unable to delete this lesson. Please try again.')
+            },
+        },
+    )
 }
 
 function publishLesson(module: CourseModule, lesson: Lesson) {
@@ -221,16 +263,31 @@ function toggleFeatured() {
     );
 }
 
-function deleteCourse() {
-    if (
-        !confirm(
-            `Delete course "${props.course.title}"? Its modules and lessons will also be deleted.`,
-        )
-    ) {
-        return;
+async function deleteCourse(): Promise<void> {
+    const ok = await confirm({
+        title: `Delete course "${props.course.title}"?`,
+        description: 'Its modules and lessons will also be deleted. This operation cannot be undone.',
+        confirmLabel: 'Delete course',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
-    router.delete(`/dashboard/learning/courses/${props.course.id}`);
+    setLoading(true)
+    router.delete(`/dashboard/learning/courses/${props.course.id}`, {
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Course deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this course. Please try again.')
+        },
+    })
 }
 </script>
 
