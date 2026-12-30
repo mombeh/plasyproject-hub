@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import { Plus, Pencil, Trash2, ExternalLink } from '@lucide/vue';
 
 interface Article {
@@ -47,14 +49,34 @@ function formatDate(date: string | null): string {
     });
 }
 
-function deleteArticle(article: Article) {
-    if (!confirm(`Are you sure you want to delete "${article.title}"?`)) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteArticle(article: Article): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${article.title}?`,
+        description: 'This action will permanently delete this article. This operation cannot be undone.',
+        confirmLabel: 'Delete article',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/blog/${article.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Article deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this article. Please try again.')
+        },
+    })
 }
 </script>
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import {
     ArrowLeft,
     Download,
@@ -60,6 +62,8 @@ const documentTypes = {
     other: 'Other Professional Document',
 };
 
+const { confirm, setLoading, state } = useConfirm();
+
 function formatFileSize(bytes: number | null): string {
     if (!bytes) return '—';
 
@@ -81,14 +85,32 @@ function getTypeIcon(type: string): object {
     return icons[type] || FileText;
 }
 
-function deleteDocument(document: ProfessionalDocument): void {
-    if (!confirm(`Are you sure you want to delete "${document.title}"?`)) {
-        return;
+async function deleteDocument(document: ProfessionalDocument): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${document.title}?`,
+        description: `This action will permanently delete this document. This operation cannot be undone.`,
+        confirmLabel: 'Delete document',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/documents/${document.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Document deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this document. Please try again.')
+        },
+    })
 }
 
 function publishDocument(document: ProfessionalDocument): void {
@@ -107,20 +129,36 @@ function unpublishDocument(document: ProfessionalDocument): void {
     );
 }
 
-function setPrimaryCv(document: ProfessionalDocument): void {
-    if (
-        !confirm(
-            `Set "${document.title}" as the primary CV? This will remove primary status from any other CV.`,
-        )
-    ) {
-        return;
+async function setPrimaryCv(document: ProfessionalDocument): Promise<void> {
+    const ok = await confirm({
+        title: `Set "${document.title}" as the primary CV?`,
+        description: `This will remove primary status from any other CV.`,
+        confirmLabel: 'Set as primary',
+        destructive: false,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.post(
         `/dashboard/documents/${document.id}/primary-cv`,
         {},
-        { preserveScroll: true },
-    );
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                setLoading(false)
+                state.open = false
+                toast.success('Primary CV updated successfully.')
+            },
+            onError: () => {
+                setLoading(false)
+                state.open = false
+                toast.error('Unable to update the primary CV. Please try again.')
+            },
+        },
+    )
 }
 </script>
 

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import { Plus, Pencil, Trash2 } from '@lucide/vue';
 
 interface ServiceCategory {
@@ -24,18 +26,34 @@ const props = defineProps<{
 const inputClass =
     'w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary';
 
-function deleteCategory(category: ServiceCategory) {
-    if (
-        !confirm(
-            `Are you sure you want to delete "${category.name}"? This cannot be undone.`,
-        )
-    ) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteCategory(category: ServiceCategory): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${category.name}?`,
+        description: 'This action will permanently delete this category. This operation cannot be undone.',
+        confirmLabel: 'Delete category',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/services/categories/${category.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Category deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this category. Please try again.')
+        },
+    })
 }
 
 const form = useForm<{

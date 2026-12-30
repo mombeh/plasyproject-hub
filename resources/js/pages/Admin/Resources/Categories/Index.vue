@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import { ArrowLeft, Plus, Pencil, Trash2, ArrowUpDown } from '@lucide/vue';
 
 interface ResourceCategory {
@@ -32,20 +34,34 @@ const props = defineProps<{
     };
 }>();
 
-function deleteCategory(category: ResourceCategory): void {
-    if (
-        !confirm(
-            'Are you sure you want to delete "' +
-                category.name +
-                '"? This action cannot be undone.',
-        )
-    ) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteCategory(category: ResourceCategory): Promise<void> {
+    const ok = await confirm({
+        title: `Delete ${category.name}?`,
+        description: 'This action will permanently delete this category. This operation cannot be undone.',
+        confirmLabel: 'Delete category',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/resources/categories/${category.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Category deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this category. Please try again.')
+        },
+    })
 }
 </script>
 

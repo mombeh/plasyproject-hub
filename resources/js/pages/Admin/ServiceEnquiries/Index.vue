@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue-sonner';
+import { useConfirm } from '@/composables/useConfirm';
 import { ArrowLeft, Mail, Trash2 } from '@lucide/vue';
 
 interface ServiceEnquiry {
@@ -59,18 +61,34 @@ function statusBadgeClass(status: string): string {
     return classes[status] ?? 'bg-muted text-muted-foreground';
 }
 
-function deleteEnquiry(enquiry: ServiceEnquiry) {
-    if (
-        !confirm(
-            `Are you sure you want to delete the enquiry "${enquiry.subject}"?`,
-        )
-    ) {
-        return;
+const { confirm, setLoading, state } = useConfirm();
+
+async function deleteEnquiry(enquiry: ServiceEnquiry): Promise<void> {
+    const ok = await confirm({
+        title: `Delete enquiry "${enquiry.subject}"?`,
+        description: 'This action will permanently delete this enquiry. This operation cannot be undone.',
+        confirmLabel: 'Delete enquiry',
+        destructive: true,
+    })
+
+    if (!ok) {
+        return
     }
 
+    setLoading(true)
     router.delete(`/dashboard/service-enquiries/${enquiry.id}`, {
         preserveScroll: true,
-    });
+        onSuccess: () => {
+            setLoading(false)
+            state.open = false
+            toast.success('Enquiry deleted successfully.')
+        },
+        onError: () => {
+            setLoading(false)
+            state.open = false
+            toast.error('Unable to delete this enquiry. Please try again.')
+        },
+    })
 }
 
 function updateStatus(enquiry: ServiceEnquiry, status: string) {
