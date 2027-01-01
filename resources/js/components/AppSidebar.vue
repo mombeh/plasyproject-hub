@@ -1,16 +1,10 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import {
-    Download,
-    FileText,
-    Globe,
-    LayoutGrid,
-    Layers,
-} from '@lucide/vue';
-import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
-import NavMain from '@/components/NavMain.vue';
-import NavUser from '@/components/NavUser.vue';
+import { Link } from "@inertiajs/vue3";
+import { Download, FileText, Globe, LayoutGrid, Layers } from "@lucide/vue";
+import AppLogo from "@/components/AppLogo.vue";
+import NavFooter from "@/components/NavFooter.vue";
+import NavMain from "@/components/NavMain.vue";
+import NavUser from "@/components/NavUser.vue";
 import {
     Sidebar,
     SidebarContent,
@@ -19,14 +13,14 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import adminRoutes from '@/routes/admin';
-import type { NavItem } from '@/types';
+} from "@/components/ui/sidebar";
+import { dashboard } from "@/routes";
+import adminRoutes from "@/routes/admin";
+import type { NavItem } from "@/types";
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: "Dashboard",
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -34,17 +28,17 @@ const mainNavItems: NavItem[] = [
 
 const documentsNavItems: NavItem[] = [
     {
-        title: 'Professional Documents',
+        title: "Professional Documents",
         href: adminRoutes.documents.index(),
         icon: FileText,
     },
     {
-        title: 'Resource Library',
+        title: "Resource Library",
         href: adminRoutes.learning.resources.index(),
         icon: Download,
     },
     {
-        title: 'Resource Categories',
+        title: "Resource Categories",
         href: adminRoutes.resources.categories.index(),
         icon: Layers,
     },
@@ -52,8 +46,8 @@ const documentsNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Visit Website',
-        href: '/',
+        title: "Visit Website",
+        href: "/",
         icon: Globe,
     },
 ];
